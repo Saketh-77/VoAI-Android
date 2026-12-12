@@ -1,0 +1,85 @@
+# Spec Delta
+
+## Purpose
+How the app listens and speaks, and when it stops listening.
+
+## ADDED Requirements
+
+### Requirement: Listens and passes on what was said
+The app SHALL stream microphone audio to the server while listening and give the core each finished sentence with its language.
+
+#### Scenario: A question
+- **WHEN** the user asks something
+- **THEN** the core receives the words and the language
+
+#### Scenario: Voice input unavailable
+- **WHEN** the server cannot take speech
+- **THEN** the app says so and the controls still work
+
+#### Scenario: No permission
+- **WHEN** microphone access is refused
+- **THEN** the app says so and how to allow it
+
+### Requirement: Speaks exactly what the core says
+The app SHALL speak the core's words unchanged, with the server's voice and, when that fails, the device's.
+
+#### Scenario: Server voice
+- **WHEN** the server can speak
+- **THEN** the reply is played from it
+
+#### Scenario: No server voice
+- **WHEN** the server voice fails or is too slow
+- **THEN** the device speaks the same words
+
+#### Scenario: Loud enough
+- **WHEN** a reply is played while the app is listening
+- **THEN** echo cancellation turns it down as little as the phone allows
+
+### Requirement: Stops when the user speaks
+The app SHALL stop speaking when the core asks it to, not merely because the user starts to speak, and SHALL not take its own voice for a question.
+
+#### Scenario: Barge-in
+- **WHEN** the user says "stop" during a reply
+- **THEN** the app stops speaking and listens
+
+#### Scenario: Another question
+- **WHEN** the user asks something else during a reply
+- **THEN** the reply is finished, then the question is answered
+
+#### Scenario: Own voice
+- **WHEN** the microphone picks up the reply
+- **THEN** it is not answered as a question
+
+### Requirement: Does not listen when unused
+The app SHALL stop listening when it leaves the screen, and after 2 quiet minutes on screen, so that an app left open calls no paid service.
+
+#### Scenario: Left the screen
+- **WHEN** the app is in the background or the phone is locked
+- **THEN** the microphone and the stream are closed
+
+#### Scenario: Quiet
+- **WHEN** nothing is said for 2 minutes
+- **THEN** the stream is closed, the app says once that the microphone is muted, and the phone may lock
+
+#### Scenario: Start again
+- **WHEN** listening has stopped and the user taps the screen or a button
+- **THEN** it listens again
+
+### Requirement: Keeps listening between questions
+The app SHALL keep the speech stream open as the web app does: asking for the language by the name the server knows, opening it again without a sound when it drops, and reporting it only when it will not come back at once.
+
+#### Scenario: Next question
+- **WHEN** a question has been answered
+- **THEN** the next one is heard without a tap
+
+#### Scenario: Language known
+- **WHEN** the core names a language, such as Telugu
+- **THEN** the stream is opened again at once as `te-IN`, with no cue
+
+#### Scenario: Stream drops
+- **WHEN** the server or the network closes the stream
+- **THEN** it is opened again after 1 s, doubling to at most 15 s, with no cue and no spoken notice
+
+#### Scenario: Key missing
+- **WHEN** the server says its speech key is missing or wrong
+- **THEN** it is not tried again, and the app says voice input is unavailable

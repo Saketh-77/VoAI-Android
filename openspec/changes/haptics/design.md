@@ -1,0 +1,63 @@
+# Design: haptics
+
+## Context
+Source: `source-2026-12-09.md` in this change, the owner's text of 9 December. The design is that of VoAI-iOS; only the phone's parts differ. `VoAI-core` 1.3.0 has the cue vocabulary.
+
+## Design decisions
+
+### D1. VibrationEffect waveforms (Agreed)
+`createWaveform(timings, amplitudes)`
+Each cue's pulses and strengths come from the core. A phone without amplitude control plays them at full strength.
+
+### D2. The core says when, the app says how (Agreed)
+`core: ports.haptic(cue), ports.stopHaptics()`
+Cues that follow from an answer or instruction are decided once for iOS and Android.
+
+### D3. Aim cues are decided on the phone (Agreed)
+`cue = f(tilt, text box)`
+They follow the sensors many times a second.
+
+### D4. The motor never overlaps; the microphone may stay open while the app speaks (Agreed)
+`motor XOR (mic opening | speaker)`
+The source says microphone and speaker never run together, which would end interrupting by voice.
+
+### D5. Tilt counts only when the phone faces down (Agreed)
+`tilted = 15° < angle from flat <= 45°, from the gravity sensor`
+A strip on a table is photographed with the phone flat; a strip in the hand with the phone upright, which is never a fault.
+
+### D6. The printed text stands for the strip (Agreed)
+`box = union of the text lines ML Kit finds`
+It gives centre and size. Glare and the wrong side are not detected.
+
+### D7. Aiming comes before the photo, and is bounded (Agreed)
+`wait for speech to end; repeat cue until centred for 1 s or 10 s pass; photo; captured; working while reading`
+As on iOS. Only the first photo on a camera screen is aimed, and nothing on a phone that cannot vibrate.
+
+## High-level architecture flow
+```
+core: haptic(cue) ----\
+                       +--> CueGate (120 ms, 150 ms) --> Vibrator
+camera, gravity sensor -/          ^
+                          voice and microphone report to it
+```
+
+## Low-level component design
+- `Haptics`: the only user of the motor.
+- `CueGate`: knows when the app speaks.
+- `AimGuide`: sensor and camera signals to cue names.
+
+## Data contracts
+The cue names and patterns are the vocabulary in `VoAI-core`.
+
+## Tool schemas
+None.
+
+## Agent flow
+None.
+
+## Open decisions
+None.
+
+## Risks
+- Motors differ far more on Android than on iPhone; on cheap phones short pulses may not be felt.
+- Aiming adds 1 to 10 seconds to each photo.
