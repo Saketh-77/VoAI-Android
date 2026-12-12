@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what Android itself shows. Every screen sentence comes from VoAI-core. -->
+<resources>
+    <string name="app_name">VoAI</string>
+    <string name="shortcut_read">Read my medicine</string>
+    <string name="load_failed">VoAI could not start. Please update Android System WebView from the Play Store, then open VoAI again.</string>
+</resources>

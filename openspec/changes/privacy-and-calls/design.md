@@ -34,4 +34,5 @@ None.
 - Whether an emergency call should be placed without the second press. It needs a permission and a decision by the owner.
 
 ## Risks
+- Opening the dialler puts the app in the background, which ends the session and cuts off a sentence being spoken.
 - The server logs the words and label text it is sent. That is the server's behaviour and is stated in its contract.

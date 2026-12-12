@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="read"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_read">
+        <intent
+            android:action="io.github.saketh77.voai.READ"
+            android:targetPackage="io.github.saketh77.voai"
+            android:targetClass="io.github.saketh77.voai.MainActivity" />
+    </shortcut>
+</shortcuts>

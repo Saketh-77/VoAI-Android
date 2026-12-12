@@ -1,0 +1,63 @@
+// The microphone: 16 kHz sound, in pieces of about 100 ms, for the speech stream.
+package io.github.saketh77.voai
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioRecord
+import android.media.MediaRecorder
+import android.media.audiofx.AcousticEchoCanceler
+import kotlin.concurrent.thread
+
+private const val RATE = 16_000
+private const val PIECE = RATE / 10 * 2 // bytes in 100 ms
+
+class Listener(private val context: Context) {
+    @Volatile private var record: AudioRecord? = null
+    private var echo: AcousticEchoCanceler? = null
+    private var reader: Thread? = null
+
+    /** `audio` gets each piece, off the main thread. False when the microphone does not open. Permission is asked for before. */
+    @SuppressLint("MissingPermission")
+    fun start(audio: (ByteArray) -> Unit): Boolean {
+        stop()
+        val smallest = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        if (smallest <= 0) return false
+        // The voice-communication source cancels the app's own voice, so the microphone can stay open while it speaks.
+        val opened = runCatching {
+            AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(smallest, PIECE * 4))
+        }.getOrNull() ?: return false
+        if (opened.state != AudioRecord.STATE_INITIALIZED || runCatching { opened.startRecording() }.isFailure) {
+            opened.release()
+            return false
+        }
+        if (AcousticEchoCanceler.isAvailable()) echo = AcousticEchoCanceler.create(opened.audioSessionId)?.apply { enabled = true }
+        record = opened
+        reader = thread(name = "voai.microphone") {
+            val piece = ByteArray(PIECE)
+            while (record === opened) {
+                val length = opened.read(piece, 0, piece.size)
+                if (length <= 0) break
+                audio(piece.copyOf(length))
+            }
+        }
+        return true
+    }
+
+    fun stop() {
+        val closing = record ?: return
+        record = null
+        runCatching { closing.stop() }
+        reader?.join(500)
+        echo?.release()
+        echo = null
+        closing.release()
+    }
+
+    /** For a report of quiet replies: how loud the phone is set. */
+    fun volume(): Int {
+        val audio = context.getSystemService(AudioManager::class.java)
+        return audio.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / maxOf(1, audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC))
+    }
+}

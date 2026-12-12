@@ -1,0 +1,573 @@
+{
+ "version": "v1.0.0",
+ "today": {
+  "year": 2026,
+  "month": 11,
+  "day": 28
+ },
+ "cases": [
+  {
+   "name": "expiry in English",
+   "capture": {
+    "reading": {
+     "name": "Dolo 650",
+     "ingredient": "paracetamol",
+     "expiry": {
+      "year": 2027,
+      "month": 2,
+      "day": null
+     },
+     "manufactured": null,
+     "dosage": null,
+     "packCount": null,
+     "composition": null,
+     "generic": null,
+     "maker": null,
+     "warnings": [],
+     "nutrition": [],
+     "texts": [],
+     "entries": [],
+     "labelId": "DOLO650|2027-2",
+     "lines": [
+      {
+       "text": "Dolo 650",
+       "score": 0.99,
+       "box": {
+        "x": 500,
+        "y": 300,
+        "w": 250,
+        "h": 60
+       }
+      }
+     ],
+     "frame": {
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "quality": {
+     "sharpness": 300,
+     "contrast": 60,
+     "brightness": 120,
+     "motion": 2
+    }
+   },
+   "said": [
+    [
+     "When does this expire?",
+     "en-IN"
+    ]
+   ],
+   "spoken": [
+    "The expiry is on February 2027. It is good for about 3 more months. Do you want to know what this medicine is?"
+   ],
+   "view": {
+    "screen": "3",
+    "lang": "en",
+    "asked": "When does this expire?",
+    "spoken": "The expiry is on February 2027. It is good for about 3 more months. Do you want to know what this medicine is?",
+    "tone": "ok",
+    "tiles": {
+     "name": "Dolo 650",
+     "expiry": "In 3 months",
+     "expiryPrinted": "February 2027",
+     "count": null
+    },
+    "risk": false,
+    "step": 0,
+    "readable": null,
+    "direction": null,
+    "cue": null,
+    "attempt": 0,
+    "attempts": 3,
+    "countdown": null,
+    "final": false,
+    "dial": null
+   }
+  },
+  {
+   "name": "expired",
+   "capture": {
+    "reading": {
+     "name": "Dolo 650",
+     "ingredient": "paracetamol",
+     "expiry": {
+      "year": 2026,
+      "month": 8,
+      "day": null
+     },
+     "manufactured": null,
+     "dosage": null,
+     "packCount": null,
+     "composition": null,
+     "generic": null,
+     "maker": null,
+     "warnings": [],
+     "nutrition": [],
+     "texts": [],
+     "entries": [],
+     "labelId": "DOLO650|2026-8",
+     "lines": [
+      {
+       "text": "Dolo 650",
+       "score": 0.99,
+       "box": {
+        "x": 500,
+        "y": 300,
+        "w": 250,
+        "h": 60
+       }
+      }
+     ],
+     "frame": {
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "quality": {
+     "sharpness": 300,
+     "contrast": 60,
+     "brightness": 120,
+     "motion": 2
+    }
+   },
+   "said": [
+    [
+     "When does this expire?",
+     "en-IN"
+    ]
+   ],
+   "spoken": [
+    "Warning: this has expired. Please do not take it. The expiry is on August 2026. Please get a new one.",
+    "Do you understand the risk?"
+   ],
+   "view": {
+    "screen": "4",
+    "lang": "en",
+    "asked": "When does this expire?",
+    "spoken": "Warning: this has expired. Please do not take it. The expiry is on August 2026. Please get a new one.",
+    "tone": "warn",
+    "tiles": {
+     "name": "Dolo 650",
+     "expiry": "3 months ago",
+     "expiryPrinted": "August 2026",
+     "count": null
+    },
+    "risk": true,
+    "step": 0,
+    "readable": null,
+    "direction": null,
+    "cue": null,
+    "attempt": 0,
+    "attempts": 3,
+    "countdown": null,
+    "final": false,
+    "dial": null
+   }
+  },
+  {
+   "name": "expiry in Hindi",
+   "capture": {
+    "reading": {
+     "name": "Dolo 650",
+     "ingredient": "paracetamol",
+     "expiry": {
+      "year": 2027,
+      "month": 2,
+      "day": null
+     },
+     "manufactured": null,
+     "dosage": null,
+     "packCount": null,
+     "composition": null,
+     "generic": null,
+     "maker": null,
+     "warnings": [],
+     "nutrition": [],
+     "texts": [],
+     "entries": [],
+     "labelId": "DOLO650|2027-2",
+     "lines": [
+      {
+       "text": "Dolo 650",
+       "score": 0.99,
+       "box": {
+        "x": 500,
+        "y": 300,
+        "w": 250,
+        "h": 60
+       }
+      }
+     ],
+     "frame": {
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "quality": {
+     "sharpness": 300,
+     "contrast": 60,
+     "brightness": 120,
+     "motion": 2
+    }
+   },
+   "said": [
+    [
+     "इसकी एक्सपायरी कब है",
+     "hi-IN"
+    ]
+   ],
+   "spoken": [
+    "एक्सपायरी तारीख फ़रवरी 2027 है। यह लगभग 3 महीने और ठीक रहेगी। क्या आप जानना चाहते हैं कि यह कौन सी दवा है?"
+   ],
+   "view": {
+    "screen": "3",
+    "lang": "hi",
+    "asked": "इसकी एक्सपायरी कब है",
+    "spoken": "एक्सपायरी तारीख फ़रवरी 2027 है। यह लगभग 3 महीने और ठीक रहेगी। क्या आप जानना चाहते हैं कि यह कौन सी दवा है?",
+    "tone": "ok",
+    "tiles": {
+     "name": "Dolo 650",
+     "expiry": "3 माह में",
+     "expiryPrinted": "फ़रवरी 2027",
+     "count": null
+    },
+    "risk": false,
+    "step": 0,
+    "readable": null,
+    "direction": null,
+    "cue": null,
+    "attempt": 0,
+    "attempts": 3,
+    "countdown": null,
+    "final": false,
+    "dial": null
+   }
+  },
+  {
+   "name": "expiry in Telugu",
+   "capture": {
+    "reading": {
+     "name": "Dolo 650",
+     "ingredient": "paracetamol",
+     "expiry": {
+      "year": 2027,
+      "month": 2,
+      "day": null
+     },
+     "manufactured": null,
+     "dosage": null,
+     "packCount": null,
+     "composition": null,
+     "generic": null,
+     "maker": null,
+     "warnings": [],
+     "nutrition": [],
+     "texts": [],
+     "entries": [],
+     "labelId": "DOLO650|2027-2",
+     "lines": [
+      {
+       "text": "Dolo 650",
+       "score": 0.99,
+       "box": {
+        "x": 500,
+        "y": 300,
+        "w": 250,
+        "h": 60
+       }
+      }
+     ],
+     "frame": {
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "quality": {
+     "sharpness": 300,
+     "contrast": 60,
+     "brightness": 120,
+     "motion": 2
+    }
+   },
+   "said": [
+    [
+     "దీని గడువు ఎప్పుడు ముగుస్తుంది",
+     "te-IN"
+    ]
+   ],
+   "spoken": [
+    "గడువు తేదీ ఫిబ్రవరి 2027. ఇది ఇంకా సుమారు 3 నెలలు బాగుంటుంది. ఇది ఏ మందో తెలుసుకోవాలనుకుంటున్నారా?"
+   ],
+   "view": {
+    "screen": "3",
+    "lang": "te",
+    "asked": "దీని గడువు ఎప్పుడు ముగుస్తుంది",
+    "spoken": "గడువు తేదీ ఫిబ్రవరి 2027. ఇది ఇంకా సుమారు 3 నెలలు బాగుంటుంది. ఇది ఏ మందో తెలుసుకోవాలనుకుంటున్నారా?",
+    "tone": "ok",
+    "tiles": {
+     "name": "Dolo 650",
+     "expiry": "3 నెలల్లో",
+     "expiryPrinted": "ఫిబ్రవరి 2027",
+     "count": null
+    },
+    "risk": false,
+    "step": 0,
+    "readable": null,
+    "direction": null,
+    "cue": null,
+    "attempt": 0,
+    "attempts": 3,
+    "countdown": null,
+    "final": false,
+    "dial": null
+   }
+  },
+  {
+   "name": "expiry in Kannada",
+   "capture": {
+    "reading": {
+     "name": "Dolo 650",
+     "ingredient": "paracetamol",
+     "expiry": {
+      "year": 2026,
+      "month": 8,
+      "day": null
+     },
+     "manufactured": null,
+     "dosage": null,
+     "packCount": null,
+     "composition": null,
+     "generic": null,
+     "maker": null,
+     "warnings": [],
+     "nutrition": [],
+     "texts": [],
+     "entries": [],
+     "labelId": "DOLO650|2026-8",
+     "lines": [
+      {
+       "text": "Dolo 650",
+       "score": 0.99,
+       "box": {
+        "x": 500,
+        "y": 300,
+        "w": 250,
+        "h": 60
+       }
+      }
+     ],
+     "frame": {
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "quality": {
+     "sharpness": 300,
+     "contrast": 60,
+     "brightness": 120,
+     "motion": 2
+    }
+   },
+   "said": [
+    [
+     "ಇದರ ಅವಧಿ ಯಾವಾಗ ಮುಗಿಯುತ್ತದೆ",
+     "kn-IN"
+    ]
+   ],
+   "spoken": [
+    "ಎಚ್ಚರಿಕೆ: ಇದರ ಅವಧಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ಇದನ್ನು ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ. ಅವಧಿ ಮುಗಿಯುವ ದಿನಾಂಕ ಆಗಸ್ಟ್ 2026. ದಯವಿಟ್ಟು ಹೊಸದನ್ನು ತನ್ನಿ.",
+    "ನಿಮಗೆ ಅಪಾಯ ಅರ್ಥವಾಯಿತೇ?"
+   ],
+   "view": {
+    "screen": "4",
+    "lang": "kn",
+    "asked": "ಇದರ ಅವಧಿ ಯಾವಾಗ ಮುಗಿಯುತ್ತದೆ",
+    "spoken": "ಎಚ್ಚರಿಕೆ: ಇದರ ಅವಧಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ಇದನ್ನು ತೆಗೆದುಕೊಳ್ಳಬೇಡಿ. ಅವಧಿ ಮುಗಿಯುವ ದಿನಾಂಕ ಆಗಸ್ಟ್ 2026. ದಯವಿಟ್ಟು ಹೊಸದನ್ನು ತನ್ನಿ.",
+    "tone": "warn",
+    "tiles": {
+     "name": "Dolo 650",
+     "expiry": "3 ತಿಂಗಳುಗಳ ಹಿಂದೆ",
+     "expiryPrinted": "ಆಗಸ್ಟ್ 2026",
+     "count": null
+    },
+    "risk": true,
+    "step": 0,
+    "readable": null,
+    "direction": null,
+    "cue": null,
+    "attempt": 0,
+    "attempts": 3,
+    "countdown": null,
+    "final": false,
+    "dial": null
+   }
+  },
+  {
+   "name": "count",
+   "capture": {
+    "reading": {
+     "name": "Dolo 650",
+     "ingredient": "paracetamol",
+     "expiry": {
+      "year": 2027,
+      "month": 2,
+      "day": null
+     },
+     "manufactured": null,
+     "dosage": null,
+     "packCount": null,
+     "composition": null,
+     "generic": null,
+     "maker": null,
+     "warnings": [],
+     "nutrition": [],
+     "texts": [],
+     "entries": [],
+     "labelId": "DOLO650|2027-2",
+     "lines": [
+      {
+       "text": "Dolo 650",
+       "score": 0.99,
+       "box": {
+        "x": 500,
+        "y": 300,
+        "w": 250,
+        "h": 60
+       }
+      }
+     ],
+     "frame": {
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "quality": {
+     "sharpness": 300,
+     "contrast": 60,
+     "brightness": 120,
+     "motion": 2
+    }
+   },
+   "count": {
+    "count": 6,
+    "empty": 4,
+    "strips": 1,
+    "why": null
+   },
+   "said": [
+    [
+     "How many are left?",
+     "en-IN"
+    ]
+   ],
+   "spoken": [
+    "I can see 6 tablets."
+   ],
+   "view": {
+    "screen": "3",
+    "lang": "en",
+    "asked": "How many are left?",
+    "spoken": "I can see 6 tablets.",
+    "tone": "ok",
+    "tiles": {
+     "name": null,
+     "expiry": null,
+     "expiryPrinted": null,
+     "count": "6"
+    },
+    "risk": false,
+    "step": 0,
+    "readable": null,
+    "direction": null,
+    "cue": null,
+    "attempt": 0,
+    "attempts": 3,
+    "countdown": null,
+    "final": false,
+    "dial": null
+   }
+  },
+  {
+   "name": "emergency",
+   "capture": {
+    "reading": {
+     "name": "Dolo 650",
+     "ingredient": "paracetamol",
+     "expiry": {
+      "year": 2026,
+      "month": 8,
+      "day": null
+     },
+     "manufactured": null,
+     "dosage": null,
+     "packCount": null,
+     "composition": null,
+     "generic": null,
+     "maker": null,
+     "warnings": [],
+     "nutrition": [],
+     "texts": [],
+     "entries": [],
+     "labelId": "DOLO650|2026-8",
+     "lines": [
+      {
+       "text": "Dolo 650",
+       "score": 0.99,
+       "box": {
+        "x": 500,
+        "y": 300,
+        "w": 250,
+        "h": 60
+       }
+      }
+     ],
+     "frame": {
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "quality": {
+     "sharpness": 300,
+     "contrast": 60,
+     "brightness": 120,
+     "motion": 2
+    }
+   },
+   "said": [
+    [
+     "I can not breathe please help",
+     "en-IN"
+    ]
+   ],
+   "spoken": [
+    "If someone is with you, ask them to help you call 108 now. Call 108. Dial 108 from a phone, or ask someone to. The number is 1 0 8.",
+    "Warning: this has expired. Please do not take it.",
+    "Do you understand the risk?"
+   ],
+   "view": {
+    "screen": "4",
+    "lang": "en",
+    "asked": "I can not breathe please help",
+    "spoken": "If someone is with you, ask them to help you call 108 now. Call 108. Dial 108 from a phone, or ask someone to. The number is 1 0 8. Warning: this has expired. Please do not take it.",
+    "tone": "emergency",
+    "tiles": {
+     "name": "Dolo 650",
+     "expiry": "3 months ago",
+     "expiryPrinted": "August 2026",
+     "count": null
+    },
+    "risk": true,
+    "step": 0,
+    "readable": null,
+    "direction": null,
+    "cue": null,
+    "attempt": 0,
+    "attempts": 3,
+    "countdown": null,
+    "final": false,
+    "dial": "108"
+   }
+  }
+ ]
+}
