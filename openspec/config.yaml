@@ -1,0 +1,45 @@
+schema: spec-driven
+
+context: |
+  The Android app of Voice for Eyes: Kotlin and Jetpack Compose, Android 8.0 (API 26) or later.
+  It does what Saketh-77/VoAI-iOS does. Where Android differs, the design says how.
+  Product behaviour comes from a pinned Saketh-77/VoAI-core release and is specified there, not here.
+  The server is sowmya-dev/voice-for-eyes; its contract is docs/api/contract.md in that repository.
+  Ground rules:
+  G1. Every feature change, big or small, is its own OpenSpec change.
+  G2. Each added or modified requirement maps to exactly one task, and each task to exactly one requirement.
+  G3. Every code change, even one line, belongs to a requirement. If it changes behaviour or code an
+      existing requirement covers, that requirement is MODIFIED. Otherwise a requirement is ADDED.
+      MODIFIED needs the requirement in openspec/specs/, so archive the change that added it first.
+      Code for a requirement in a change that is not archived yet is covered by editing that change.
+  G4. Only one agent writes at a time. See "Write lock" in CLAUDE.md.
+  G6. Every design.md has data contracts or schemas, tool schemas, agent flow and design decisions.
+      Decisions are marked Proposed until a human and an agent agree on them after brainstorming.
+  G7. proposal.md says what, design.md says how, tasks.md holds executable tasks, and spec.md holds
+      the scenarios that each task must satisfy.
+  G8. Every design.md explains decisions in pseudo-technical form and plain English, and shows the
+      high-level architecture flow, low-level component interactions and data contracts.
+  G9. Merge and rebase conflicts are resolved by hand, one hunk at a time. For each conflicting hunk: if the
+      current branch touches the line, keep the branch's change; otherwise, if both add on top of each
+      other, keep both; otherwise take main's. Make a backup branch before rebasing, and report
+      anything that was dropped.
+
+rules:
+  proposal:
+    - Say what changes and why. Put no implementation detail here.
+    - One feature per change.
+  specs:
+    - Every requirement has scenarios that cover everything its task must deliver.
+  design:
+    - 'Use these headings: Context, Design decisions, High-level architecture flow, Low-level component design, Data contracts, Tool schemas, Agent flow, Open decisions, Risks. Write "None" where a section does not apply.'
+    - Give each decision a status (Proposed or Agreed), pseudo-technical form and plain English.
+  tasks:
+    - 'Exactly one checkbox task per ADDED or MODIFIED requirement, tagged [Requirement: <exact name>], naming each of its scenarios as the verification.'
+    - No other checkbox tasks.
+
+operations:
+  apply:
+    guidance:
+      - Do not implement a change whose design still has Proposed decisions that affect it.
+      - Take the write lock in CLAUDE.md before editing any file.
+      - Run node openspec/check-rules.js and openspec validate --all --strict before and after.

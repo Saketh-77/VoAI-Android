@@ -1,0 +1,13 @@
+# Local only: the SDK path and the server token
+local.properties
+.agent-write.lock/
+.DS_Store
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+*.apk
+*.aab
+*.keystore
+*.jks
