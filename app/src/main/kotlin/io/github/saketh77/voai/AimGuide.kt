@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 private const val LONGEST = 6_000L
 private const val STEADY = 500L
 private const val HINT = 2_500L
+private const val BETWEEN = 1_500L // the least time between two spoken directions
 
 class AimGuide(context: Context) : SensorEventListener {
     private val sensors = context.getSystemService(SensorManager::class.java)
@@ -30,9 +31,10 @@ class AimGuide(context: Context) : SensorEventListener {
 
     /**
      * Returns when the strip has been centred for half a second, after 6 seconds, or when cancelled. `lost` runs
-     * once if no text has been found after 2.5 seconds, so the person is told what to do.
+     * once if no text has been found after 2.5 seconds, so the person is told what to do. `say` gets the core's
+     * direction lines (haptics D8); a far strip is zoomed into first. The caller sets the zoom back after the photo.
      */
-    suspend fun run(camera: Camera, every: (String) -> Double?, cue: (String) -> Unit, lost: () -> Unit) = coroutineScope {
+    suspend fun run(camera: Camera, every: (String) -> Double?, cue: (String) -> Unit, lost: () -> Unit, say: (String) -> Unit) = coroutineScope {
         val mine = ++turn
         (sensors.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER))?.let { sensors.registerListener(this@AimGuide, it, SensorManager.SENSOR_DELAY_UI) }
         var current: String? = null
@@ -55,12 +57,35 @@ class AimGuide(context: Context) : SensorEventListener {
             var centredSince: Long? = null
             var found = false
             var hinted = false
+            var zoomed = false
+            var spoken: String? = null
+            var spokenAt = 0L
+            var steadySaid = false
             while (mine == turn) {
                 if (SystemClock.elapsedRealtime() - started >= LONGEST) return@coroutineScope cue("stuck")
                 val frame = camera.frames(1).firstOrNull() ?: break
                 val box = textBox(frame)
                 if (mine != turn) break
                 current = aimCue(tilt, box)
+                if (box != null && current != "tilted") {
+                    val direction = aimDirection(box)
+                    if (direction == "closer" && !zoomed) {
+                        // A far strip: zoom in before asking for it to be brought closer. The next frame is the zoomed one.
+                        zoomed = true
+                        camera.setZoom(0.4 / maxOf(box.w, box.h, 0.05))
+                        delay(200)
+                        continue
+                    }
+                    val now = SystemClock.elapsedRealtime()
+                    if (direction != null && direction != spoken && (spoken == null || now - spokenAt >= BETWEEN)) {
+                        say("aim.$direction")
+                        spoken = direction
+                        spokenAt = now
+                    } else if (direction == null && spoken != null && !steadySaid) {
+                        steadySaid = true // only after a direction, so the person knows they found it
+                        say("aim.steady")
+                    }
+                }
                 found = found || box != null
                 if (!found && !hinted && SystemClock.elapsedRealtime() - started >= HINT) {
                     hinted = true

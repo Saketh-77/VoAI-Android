@@ -90,6 +90,14 @@ class Camera(private val context: Context) {
         return frames
     }
 
+    /** 1 is no zoom. Limited to what the camera allows, and to 2: past that the picture is too soft to read. */
+    fun setZoom(factor: Double) {
+        val camera = camera ?: return
+        val range = camera.cameraInfo.zoomState.value
+        val most = minOf(2f, range?.maxZoomRatio ?: 1f)
+        camera.cameraControl.setZoomRatio(factor.toFloat().coerceIn(range?.minZoomRatio?.coerceAtMost(1f) ?: 1f, maxOf(1f, most)))
+    }
+
     fun setTorch(on: Boolean) {
         camera?.takeIf { it.cameraInfo.hasFlashUnit() }?.cameraControl?.enableTorch(on)
     }

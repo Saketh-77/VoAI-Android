@@ -32,6 +32,16 @@ class SensesTest {
         assertEquals(120L, gate.soundWait(2100))
     }
 
+    @Test fun aimDirections() {
+        assertEquals(null, aimDirection(Box(0.3, 0.4, 0.4, 0.2)))
+        assertEquals("closer", aimDirection(Box(0.45, 0.45, 0.1, 0.05)))
+        assertEquals("back", aimDirection(Box(0.05, 0.05, 0.9, 0.9)))
+        assertEquals("right", aimDirection(Box(0.0, 0.4, 0.3, 0.2))) // text on the left: the strip goes right
+        assertEquals("left", aimDirection(Box(0.6, 0.4, 0.35, 0.2)))
+        assertEquals("down", aimDirection(Box(0.3, 0.05, 0.4, 0.2))) // near the top of the picture
+        assertEquals("up", aimDirection(Box(0.3, 0.75, 0.4, 0.2)))
+    }
+
     @Test fun aimCues() {
         val centred = Box(0.3, 0.4, 0.4, 0.2)
         assertEquals("centred", aimCue(0.0, centred))

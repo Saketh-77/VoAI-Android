@@ -33,6 +33,10 @@ It gives centre and size. Glare and the wrong side are not detected.
 `wait for speech to end; repeat cue until centred for 0.5 s or 6 s pass; photo; captured; working while reading`
 As on iOS. After 2.5 s with no text the core's hint is spoken once. Shortened from 1 s and 10 s on 2026-12-13: first reads spent the full 10 s aiming. Only the first photo on a camera screen is aimed, and nothing on a phone that cannot vibrate.
 
+### D8. Spoken directions and zoom while aiming (Agreed)
+`box small & not zoomed -> zoom 0.4/size (max 2x) ; direction(box) changed & 1.5 s since last -> say aim.<dir> ; centred after a direction -> say aim.steady ; after photo -> zoom 1`
+Asked for by the owner on 2026-12-13, on top of the vibration, which stays. Directions are for the medicine, as the core's guidance gives them; "up" means toward the top of the screen, which is unclear with the phone held flat and is to be tried by hand.
+
 ## High-level architecture flow
 ```
 core: haptic(cue) ----\

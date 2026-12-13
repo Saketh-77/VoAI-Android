@@ -70,6 +70,18 @@ While reading, the app SHALL vibrate for the aim signals it can detect, no more 
 - **WHEN** no printed text has been found for 2.5 seconds of aiming
 - **THEN** the app says the core's aiming hint, once
 
+#### Scenario: Spoken direction
+- **WHEN** the text is off the middle of the camera window, too small or too large while aiming
+- **THEN** the app says the core's line for the way the medicine should move: left, right, up, down, closer or back, only when the way changes and at most every 1.5 seconds
+
+#### Scenario: Locked in
+- **WHEN** the text reaches the middle after a direction was spoken
+- **THEN** the app says the core's line to hold it there, once, and the photo is taken as before
+
+#### Scenario: Far strip
+- **WHEN** the text is too small while aiming
+- **THEN** the camera zooms in, up to two times, before the app asks for the medicine to be brought closer, and the zoom is undone after the photo
+
 #### Scenario: Follow-up photos
 - **WHEN** the app takes a further photo of the same view, checks a label again after answering, or has counted down to the photo
 - **THEN** it takes the photo at once, without aim cues
