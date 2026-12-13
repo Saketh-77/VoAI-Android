@@ -18,11 +18,15 @@ The app SHALL take sharp frames from the rear camera when the core asks for a re
 
 #### Scenario: Slow read traced
 - **WHEN** a read ends
-- **THEN** the log says how long the pictures and the reading took
+- **THEN** the log says how long the aiming, the pictures and the reading took
 
 #### Scenario: Dim light
-- **WHEN** the picture is too dark
-- **THEN** the torch is turned on
+- **WHEN** a reading, a count or a look around is asked for in dim light
+- **THEN** the torch is on before the aim is guided and the pictures are taken
+
+#### Scenario: Light off after
+- **WHEN** no further picture is taken for 5 seconds
+- **THEN** the torch the app turned on goes off, unless it was asked for at start
 
 #### Scenario: No permission
 - **WHEN** camera access is refused

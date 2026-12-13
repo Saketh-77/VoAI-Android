@@ -87,9 +87,18 @@ class ServerTest {
     @Test fun aFailedAskOnComingBackKeepsWhatWasKnown() = runBlocking {
         val known = ServerStatus(voice = true, agent = true, cloud = true, visionFallback = true, textReader = "google")
         val applied = mutableListOf<ServerStatus>()
-        watchServer(Stub { 500 to "" }.client, flowOf(true, false, true), known) { applied.add(it) }
+        watchServer(Stub { 500 to "" }.client, flowOf(true, false, true), known, emptyList()) { applied.add(it) }
         // Only the first ask falls back on it: after the network has been away, nothing is assumed.
         assertEquals(listOf(known, ServerStatus.NOTHING, ServerStatus.NOTHING), applied)
+    }
+
+    @Test fun aServerMissedAtStartIsAskedAgain() = runBlocking {
+        var asked = 0
+        val stub = Stub { if (++asked < 3) 500 to "" else 200 to STATUS }
+        val applied = mutableListOf<ServerStatus>()
+        watchServer(stub.client, flowOf(true), waits = listOf(1L, 1L, 1L)) { applied.add(it) }
+        assertEquals(listOf(false, true), applied.map { it.voice })
+        assertEquals(3, asked)
     }
 
     @Test fun failuresAreToldApart() {

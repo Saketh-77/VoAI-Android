@@ -31,7 +31,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-private const val QUIET_MS = 120_000L // after this long unused, listening stops and the phone may lock (voice D2)
+private const val QUIET_MS = 120_000L // after this long unused the phone may lock, which ends the session (voice D2)
 private const val CALL_MS = 30 * 60_000L // how long a session waits for the person to come back from a call (core-bridge D6)
 
 private val APP_CUES = listOf("listening_on", "listening_off", "tilted", "move", "distance", "centred", "stuck", "captured", "working")
@@ -46,7 +46,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         private set
     var listening by mutableStateOf(false)
         private set
-    /** Listening stopped after a quiet spell, until a tap. */
+    /** Something else took the sound: listening stopped until it is back or the screen is tapped. */
     var resting by mutableStateOf(false)
         private set
     var partial by mutableStateOf("")
@@ -75,6 +75,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private val speaker = Speaker(app, haptics, viewModelScope) { listener.onHeadset }
     private val screenReader = ScreenReader(app) { speaker.duck(it) }
     private val aim = AimGuide(app)
+    private val light = Light(
+        viewModelScope,
+        brightness = { camera.frames(1).firstOrNull()?.let { frame -> withContext(Dispatchers.Default) { level(frame) } } },
+        torch = camera::setTorch,
+        keep = { settings.torchAtStart },
+    )
+    private var askedAt: Long? = null // when the person's words arrived, until the app answers aloud
     private val canCall = dialIntent("108").resolveActivity(app.packageManager) != null
 
     /** Everything that runs while the app is on screen. */
@@ -91,6 +98,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private var lastHeard = now()
     private var cameraOn = false
     private var opening = false // the microphone is being opened
+    private var greeted = false
     private var soundTaken = false // another app took the sound while the app was listening
     private var readRequested = false
     private val heldCall = HeldCall(::call)
@@ -140,7 +148,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         cameraOn = allowed(Manifest.permission.CAMERA) && camera.start(owner)
         if (cameraOn) notices -= "cameraDenied" else warn("cameraDenied")
         if (cameraOn && settings.torchAtStart) camera.setTorch(true)
-        if (settings.alwaysListening && !resting) listen()
+        if (!resting) listen()
     }
 
     /** The screen is no longer in front. The dialler leaves the session waiting; anything else ends it. */
@@ -168,6 +176,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         soundTaken = false
         speaker.stop()
         stopHaptics()
+        light.forget()
         camera.stop()
         cameraOn = false
         keepAwake = false
@@ -211,6 +220,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         dialling = false
         resting = false
         readingSaid = false
+        greeted = false
         statusKnown = false
         status = ServerStatus.NOTHING
         view = null
@@ -230,7 +240,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         updateCloudState()
         if (next.voice) {
             notices -= "voiceUnavailable"
-            if (settings.alwaysListening && !listening && !resting) session?.launch { listen() }
+            if (!listening && !resting) session?.launch { listen() }
         } else {
             notices += "voiceUnavailable"
         }
@@ -279,11 +289,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             next = next.copy(cloudHelp = false)
             session?.launch { engine?.allowCloud() }
         }
-        val listeningChanged = next.alwaysListening != settings.alwaysListening
         settings = next
         store.edit().putString("settings", next.encode()).apply()
         updateCloudState()
-        if (listeningChanged) if (next.alwaysListening) wake() else stopListening()
     }
 
     fun hearSample() {
@@ -334,17 +342,28 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             // The cue ends, then silence, then the microphone: the motor would be heard.
             cue("listening_on")
             haptics.quiet()
-            val opened = listener.start(failed = { scope.launch { rest() } }) { piece ->
+            val send: (ByteArray) -> Unit = { piece ->
                 // Over the screen reader's voice the stream gets silence, so its words are not taken as the person's.
                 scope.launch { link.send(if (screenReader.heard() && !listener.inEars()) ByteArray(piece.size) else piece) }
             }
-            if (!opened) return
+            // A microphone that is not ready yet, as can happen just after opening, is tried again.
+            var opened = listener.start(failed = { scope.launch { rest() } }, audio = send)
+            for (again in 1..3) {
+                if (opened) break
+                delay(500)
+                if (session !== scope || away) return
+                opened = listener.start(failed = { scope.launch { rest() } }, audio = send)
+            }
+            if (!opened) return record("""{"stage":"speech","outcome":"error","code":"mic_failed"}""")
             // For a report of quiet replies: how loud the phone is set.
             record("""{"stage":"speech","detail":{"volume":${listener.volume()},"headset":$onHeadset}}""")
             link.listen()
             listening = true
             resting = false
             lastHeard = now()
+            // Said once a session, so a person who cannot see the screen knows it is ready. A shortcut's read speaks for itself.
+            if (!greeted && !readRequested) scope.launch { engine?.say("app.ready") }
+            greeted = true
         } finally {
             opening = false
         }
@@ -412,7 +431,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                     if (engine.isEcho(event.text, speaker.audible) || (speaker.speaking && event.text.isBlank())) return@launch
                     partial = ""
                     lastHeard = now()
-                    if (!settings.alwaysListening) stopListening()
+                    askedAt = now()
                     engine.hear(Utterance(event.text, sttLang = event.language, probability = event.probability))
                 }
                 else -> Unit
@@ -420,21 +439,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /**
-     * The screen is held awake while the app is in use. After a quiet spell listening stops, so an app left open
-     * calls no service, and the phone may lock as usual.
-     */
+    /** The screen is held awake while the app is in use. Left unused, the phone may lock as usual. */
     private suspend fun holdScreenWhileUsed() {
         while (true) {
             delay(5000)
             if (speaker.speaking) lastHeard = now()
-            val used = now() - lastHeard < QUIET_MS
-            keepAwake = used
-            if (used || !listening) continue
-            resting = true
-            stopListening()
-            // Said once: someone who cannot see the screen has to know to tap.
-            strings["muted"]?.let { say(it, view?.lang ?: "en") {} }
+            keepAwake = now() - lastHeard < QUIET_MS
         }
     }
 
@@ -486,7 +496,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private suspend fun guideAim() {
         if (!haptics.supported || !cameraOn) return
         while (speaker.speaking) delay(100)
-        aim.run(camera, every = { patterns[it]?.everyMs }, cue = ::cue)
+        aim.run(camera, every = { patterns[it]?.everyMs }, cue = ::cue, lost = { session?.launch { engine?.say("aim.hint") } })
     }
 
     /** Repeats until the reading is done. */
@@ -504,7 +514,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun say(text: String, language: String, started: () -> Unit): SpeechResult {
         if (away || listener.inCall()) return SpeechResult.CANCELLED // nothing is said into a call
-        val result = speaker.say(text, language, settings.speechRate, server.takeIf { status.voice }, started)
+        val result = speaker.say(text, language, settings.speechRate, server.takeIf { status.voice }) {
+            // For the log: how long the person waited to hear something.
+            askedAt?.let { record("""{"stage":"answer","durationMs":${now() - it}}""") }
+            askedAt = null
+            started()
+        }
         if (result == SpeechResult.UNSPOKEN) notices += "noVoice" else notices -= "noVoice"
         return result
     }
@@ -516,11 +531,14 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         return withContext(Dispatchers.Default) { Photos(frames, server) }
     }
 
-    private suspend fun capture(options: String): String {
+    private suspend fun capture(options: String): String = light.during { read(options) }
+
+    private suspend fun read(options: String): String {
         speaker.tone()
         lastHeard = now()
         val cloud = json.parseToJsonElement(options).jsonObject["cloud"]?.jsonPrimitive?.booleanOrNull
         try {
+            val aiming = now()
             if (aimsBefore(view?.screen, followUp = cloud != null)) guideAim()
             val started = now()
             val photos = photos()
@@ -535,12 +553,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 announceReading()
             }
             showWorking()
-            if (photos.quality.brightness < 35) camera.setTorch(true) // the core's own "dark" limit
             val useServer = cloud ?: true
             val data = engine?.readLabel(photos, useServer && status.textReader == "google") ?: throw Unavailable()
             val seen = json.parseToJsonElement(data) as? JsonObject ?: throw Unavailable()
             // Where a read spends its time, for the server's log.
-            record("""{"stage":"capture","durationMs":${now() - started},"detail":{"picturesMs":${taken - started},"readMs":${now() - taken}}}""")
+            record("""{"stage":"capture","durationMs":${now() - started},"detail":{"aimMs":${started - aiming},"picturesMs":${taken - started},"readMs":${now() - taken}}}""")
             return JsonObject(seen + mapOf("quality" to json.encodeToJsonElement(Quality.serializer(), photos.quality), "frontCamera" to JsonPrimitive(false))).toString()
         } finally {
             working?.cancel()
@@ -552,7 +569,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private suspend fun cloud(request: String): String {
         val body = (json.parseToJsonElement(request) as? JsonObject)?.toMutableMap() ?: throw Unavailable()
         if ((body.remove("image") as? JsonPrimitive)?.booleanOrNull == true) {
-            camera.frames(1).firstOrNull()?.let { frame ->
+            light.during { camera.frames(1).firstOrNull() }?.let { frame ->
                 val picture = withContext(Dispatchers.Default) { jpeg(frame, maxWidth = 768, quality = 80) }
                 body["imageJpeg"] = JsonPrimitive(Base64.getEncoder().encodeToString(picture))
             }
@@ -572,8 +589,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
         ports.capture = ::capture
         ports.countTablets = {
-            val photos = photos()
-            engine?.countPills(photos) ?: throw Unavailable()
+            light.during {
+                val photos = photos()
+                engine?.countPills(photos) ?: throw Unavailable()
+            }
         }
         ports.agent = server::agent
         ports.say = { text, language, started ->

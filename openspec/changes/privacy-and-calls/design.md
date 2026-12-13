@@ -30,7 +30,7 @@ core: dial(number) --> a dialler exists? --> ACTION_DIAL --> true | false
 - `AppSettings`, the permission request and the dial intent.
 
 ## Data contracts
-Settings: speech speed, cloud help, always listening, torch at start.
+Settings: speech speed, cloud help, torch at start.
 
 ## Tool schemas
 None.

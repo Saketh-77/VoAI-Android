@@ -160,7 +160,9 @@ var VoAICore = (() => {
         "lang.changed": "ठीक है, अब मैं हिंदी में बोलूँगा।",
         "lang.fallback": "मैं आपकी भाषा समझता हूँ, लेकिन अभी मैं हिंदी में जवाब दूँगा।",
         "torch.unavailable": "इस डिवाइस पर टॉर्च उपलब्ध नहीं है।",
-        "settings.sample": "मैं इस रफ़्तार से बोलूँगा।"
+        "settings.sample": "मैं इस रफ़्तार से बोलूँगा।",
+        "app.ready": "मैं तैयार हूँ। कोई दवा दिखाइए, या मुझसे सवाल पूछिए।",
+        "aim.hint": "दवा को कैमरे के सामने, लगभग एक हाथ की दूरी पर रखिए।"
       };
     }
   });
@@ -305,7 +307,9 @@ var VoAICore = (() => {
         "lang.changed": "సరే, ఇప్పుడు తెలుగులో మాట్లాడతాను.",
         "lang.fallback": "మీ భాష నాకు అర్థమవుతుంది, కానీ ప్రస్తుతానికి హిందీలో సమాధానం ఇస్తాను.",
         "torch.unavailable": "ఈ పరికరంలో టార్చ్ అందుబాటులో లేదు.",
-        "settings.sample": "నేను ఈ వేగంతో మాట్లాడతాను."
+        "settings.sample": "నేను ఈ వేగంతో మాట్లాడతాను.",
+        "app.ready": "నేను సిద్ధంగా ఉన్నాను. ఒక మందు చూపించండి, లేదా ప్రశ్న అడగండి.",
+        "aim.hint": "మందును కెమెరా ముందు, సుమారు ఒక జానెడు దూరంలో పట్టుకోండి."
       };
     }
   });
@@ -450,7 +454,9 @@ var VoAICore = (() => {
         "lang.changed": "ಸರಿ, ಇನ್ನು ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡುತ್ತೇನೆ.",
         "lang.fallback": "ನಿಮ್ಮ ಭಾಷೆ ನನಗೆ ಅರ್ಥವಾಗುತ್ತದೆ, ಆದರೆ ಈಗ ನಾನು ಹಿಂದಿಯಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ.",
         "torch.unavailable": "ಈ ಸಾಧನದಲ್ಲಿ ಟಾರ್ಚ್ ಲಭ್ಯವಿಲ್ಲ.",
-        "settings.sample": "ನಾನು ಈ ವೇಗದಲ್ಲಿ ಮಾತನಾಡುತ್ತೇನೆ."
+        "settings.sample": "ನಾನು ಈ ವೇಗದಲ್ಲಿ ಮಾತನಾಡುತ್ತೇನೆ.",
+        "app.ready": "ನಾನು ಸಿದ್ಧನಿದ್ದೇನೆ. ಒಂದು ಔಷಧಿ ತೋರಿಸಿ, ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಿ.",
+        "aim.hint": "ಔಷಧಿಯನ್ನು ಕ್ಯಾಮೆರಾ ಮುಂದೆ, ಸುಮಾರು ಒಂದು ಗೇಣು ದೂರದಲ್ಲಿ ಹಿಡಿಯಿರಿ."
       };
     }
   });
@@ -595,7 +601,9 @@ var VoAICore = (() => {
         "lang.changed": "ঠিক আছে, এখন আমি বাংলায় বলব।",
         "lang.fallback": "আমি আপনার ভাষা বুঝতে পারি, কিন্তু এখন হিন্দিতে উত্তর দেব।",
         "torch.unavailable": "এই ডিভাইসে টর্চ পাওয়া যাচ্ছে না।",
-        "settings.sample": "আমি এই গতিতে কথা বলব।"
+        "settings.sample": "আমি এই গতিতে কথা বলব।",
+        "app.ready": "আমি তৈরি। একটি ওষুধ দেখান, অথবা প্রশ্ন করুন।",
+        "aim.hint": "ওষুধটি ক্যামেরার সামনে, প্রায় এক বিঘত দূরে ধরুন।"
       };
     }
   });
@@ -740,7 +748,9 @@ var VoAICore = (() => {
         "lang.changed": "ઠીક છે, હવે હું ગુજરાતીમાં બોલીશ.",
         "lang.fallback": "હું તમારી ભાષા સમજું છું, પણ હમણાં હું હિન્દીમાં જવાબ આપીશ.",
         "torch.unavailable": "આ ડિવાઇસ પર ટૉર્ચ ઉપલબ્ધ નથી.",
-        "settings.sample": "હું આ ઝડપે બોલીશ."
+        "settings.sample": "હું આ ઝડપે બોલીશ.",
+        "app.ready": "હું તૈયાર છું. કોઈ દવા બતાવો, અથવા પ્રશ્ન પૂછો.",
+        "aim.hint": "દવાને કૅમેરાની સામે, લગભગ એક વેંત દૂર રાખો."
       };
     }
   });
@@ -885,7 +895,9 @@ var VoAICore = (() => {
         "lang.changed": "ശരി, ഇനി ഞാൻ മലയാളത്തിൽ സംസാരിക്കാം.",
         "lang.fallback": "നിങ്ങളുടെ ഭാഷ എനിക്ക് മനസ്സിലാകും, പക്ഷേ തൽക്കാലം ഞാൻ ഹിന്ദിയിൽ മറുപടി പറയാം.",
         "torch.unavailable": "ഈ ഉപകരണത്തിൽ ടോർച്ച് ലഭ്യമല്ല.",
-        "settings.sample": "ഞാൻ ഈ വേഗത്തിൽ സംസാരിക്കും."
+        "settings.sample": "ഞാൻ ഈ വേഗത്തിൽ സംസാരിക്കും.",
+        "app.ready": "ഞാൻ തയ്യാറാണ്. ഒരു മരുന്ന് കാണിക്കൂ, അല്ലെങ്കിൽ ചോദ്യം ചോദിക്കൂ.",
+        "aim.hint": "മരുന്ന് ക്യാമറയ്ക്ക് മുന്നിൽ, ഏകദേശം ഒരു ചാൺ അകലെ പിടിക്കൂ."
       };
     }
   });
@@ -1030,7 +1042,9 @@ var VoAICore = (() => {
         "lang.changed": "ठीक आहे, आता मी मराठीत बोलेन.",
         "lang.fallback": "मला तुमची भाषा समजते, पण सध्या मी हिंदीत उत्तर देईन.",
         "torch.unavailable": "या उपकरणावर टॉर्च उपलब्ध नाही.",
-        "settings.sample": "मी या वेगाने बोलेन."
+        "settings.sample": "मी या वेगाने बोलेन.",
+        "app.ready": "मी तयार आहे. एखादं औषध दाखवा, किंवा प्रश्न विचारा.",
+        "aim.hint": "औषध कॅमेऱ्यासमोर, साधारण एका वितीच्या अंतरावर धरा."
       };
     }
   });
@@ -1175,7 +1189,9 @@ var VoAICore = (() => {
         "lang.changed": "ଠିକ୍ ଅଛି, ଏବେ ମୁଁ ଓଡ଼ିଆରେ କହିବି।",
         "lang.fallback": "ମୁଁ ଆପଣଙ୍କ ଭାଷା ବୁଝୁଛି, କିନ୍ତୁ ଏବେ ମୁଁ ହିନ୍ଦୀରେ ଉତ୍ତର ଦେବି।",
         "torch.unavailable": "ଏହି ଡିଭାଇସରେ ଟର୍ଚ୍ଚ ଉପଲବ୍ଧ ନାହିଁ।",
-        "settings.sample": "ମୁଁ ଏହି ଗତିରେ କହିବି।"
+        "settings.sample": "ମୁଁ ଏହି ଗତିରେ କହିବି।",
+        "app.ready": "ମୁଁ ପ୍ରସ୍ତୁତ। ଏକ ଔଷଧ ଦେଖାନ୍ତୁ, କିମ୍ବା ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ।",
+        "aim.hint": "ଔଷଧକୁ କ୍ୟାମେରା ସାମ୍ନାରେ, ପ୍ରାୟ ଏକ ଚାଖଣ୍ଡ ଦୂରରେ ଧରନ୍ତୁ।"
       };
     }
   });
@@ -1320,7 +1336,9 @@ var VoAICore = (() => {
         "lang.changed": "ਠੀਕ ਹੈ, ਹੁਣ ਮੈਂ ਪੰਜਾਬੀ ਵਿੱਚ ਬੋਲਾਂਗਾ।",
         "lang.fallback": "ਮੈਂ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਸਮਝਦਾ ਹਾਂ, ਪਰ ਹਾਲੇ ਮੈਂ ਹਿੰਦੀ ਵਿੱਚ ਜਵਾਬ ਦਿਆਂਗਾ।",
         "torch.unavailable": "ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਟਾਰਚ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
-        "settings.sample": "ਮੈਂ ਇਸ ਰਫ਼ਤਾਰ ਨਾਲ ਬੋਲਾਂਗਾ।"
+        "settings.sample": "ਮੈਂ ਇਸ ਰਫ਼ਤਾਰ ਨਾਲ ਬੋਲਾਂਗਾ।",
+        "app.ready": "ਮੈਂ ਤਿਆਰ ਹਾਂ। ਕੋਈ ਦਵਾਈ ਦਿਖਾਓ, ਜਾਂ ਸਵਾਲ ਪੁੱਛੋ।",
+        "aim.hint": "ਦਵਾਈ ਨੂੰ ਕੈਮਰੇ ਦੇ ਸਾਹਮਣੇ, ਲਗਭਗ ਇੱਕ ਗਿੱਠ ਦੂਰ ਰੱਖੋ।"
       };
     }
   });
@@ -1465,7 +1483,9 @@ var VoAICore = (() => {
         "lang.changed": "சரி, இனி நான் தமிழில் பேசுகிறேன்.",
         "lang.fallback": "உங்கள் மொழி எனக்குப் புரிகிறது, ஆனால் இப்போதைக்கு நான் இந்தியில் பதிலளிப்பேன்.",
         "torch.unavailable": "இந்தச் சாதனத்தில் டார்ச் கிடைக்கவில்லை.",
-        "settings.sample": "நான் இந்த வேகத்தில் பேசுவேன்."
+        "settings.sample": "நான் இந்த வேகத்தில் பேசுவேன்.",
+        "app.ready": "நான் தயார். ஒரு மருந்தைக் காட்டுங்கள், அல்லது கேள்வி கேளுங்கள்.",
+        "aim.hint": "மருந்தை கேமராவின் முன், சுமார் ஒரு சாண் தூரத்தில் பிடியுங்கள்."
       };
     }
   });
@@ -2638,7 +2658,9 @@ var VoAICore = (() => {
     "lang.changed": "Okay, I will speak English.",
     "lang.fallback": "I understand your language, but for now I will answer in Hindi.",
     "torch.unavailable": "The torch is unavailable on this device.",
-    "settings.sample": "This is how fast I will speak."
+    "settings.sample": "This is how fast I will speak.",
+    "app.ready": "I'm ready. Show me a medicine, or ask me a question.",
+    "aim.hint": "Hold the medicine in front of the camera, about a hand away."
   };
   var TEMPLATES = { en };
   var LAZY = {
@@ -3745,6 +3767,7 @@ var VoAICore = (() => {
         ports.using("label_reading");
         const result = await ports.capture(options);
         result.reading = await hub.secondReader(result);
+        const seen = result.reading;
         const known = remembered();
         const reading = mergeReading(known?.reading, result.reading);
         if (known && reading !== result.reading) Object.assign(known, { reading, at: ports.now(), unread: false });
@@ -3761,13 +3784,23 @@ var VoAICore = (() => {
           turnId: state.turn,
           detail: { name: reading.name, expiry: reading.expiry, ...fieldsFound(reading), turns: result.turns, readMs: result.readMs, text: (result.lines ?? []).flat().map((l) => l?.text).filter(Boolean).join(" | ") }
         });
-        return { ...result, reading };
+        return { ...result, reading, seen };
       } catch (error) {
         ports.log({ stage: "label", durationMs: ports.now() - started, outcome: "error", code: error.name, turnId: state.turn });
         return { reading: { ...emptyReading(), lines: [], frame: { width: 1, height: 1 } }, quality: { sharpness: 0, contrast: 0, brightness: 0, motion: 0 } };
       }
     }
     const remembered = () => state.label;
+    async function glance(turn, ctx) {
+      if (!state.label || state.label.unread) return { ...await capture(), ctx };
+      const identified = (r) => Boolean(r.seen?.name || r.seen?.expiry);
+      let result = await capture({ cloud: true });
+      for (let more = 0; more < 2 && !identified(result) && result.seen?.lines?.length && !stale(turn); more += 1) {
+        result = await capture(more ? { cloud: true } : void 0);
+      }
+      const name = result.reading.name;
+      return { ...result, ctx: identified(result) || !name ? ctx : { ...ctx, prefix: [seg2("shelf.about", { name })] } };
+    }
     function newStrip() {
       state.told = /* @__PURE__ */ new Set();
       state.offer = null;
@@ -3807,7 +3840,7 @@ var VoAICore = (() => {
     }
     const countOnce = async () => ports.countTablets ? await ports.countTablets() ?? null : null;
     const labelNow = (fallback) => state.label?.reading ?? fallback;
-    return { capture, remembered, newStrip, readWithBudget, countInBackground, countOnce, labelNow, rememberedCount };
+    return { capture, glance, remembered, newStrip, readWithBudget, countInBackground, countOnce, labelNow, rememberedCount };
   }
 
   // src/offers.js
@@ -3999,7 +4032,7 @@ var VoAICore = (() => {
       let start = ctx.textStart ?? 0;
       if (label?.texts?.length) {
         hub.look(ctx.asked);
-        label = (await hub.capture()).reading;
+        ({ reading: label, ctx } = await hub.glance(turn, ctx));
         if (stale(turn)) return;
         if (hub.remembered() !== known) start = 0;
       }
@@ -4219,7 +4252,7 @@ var VoAICore = (() => {
     const agentOn = () => Boolean(ports.agent) && state.agentDownTurn !== state.turn;
     const hub = { ports, state, stale, today, show, update, remember, sayText, sayCued, agentOn };
     Object.assign(hub, createAgentClient(hub), createLabelSession(hub), createOffers(hub), createRiskCheck(hub), createTaskFlows(hub), createShelfAnswers(hub));
-    const { askRisk, capture, countInBackground, countOnce, decide, labelNow, newStrip, noteTold, offerNext, prompt, readAll, readWithBudget, readyOffer, remembered, rememberedCount, repeatRisk, resumeTask, retry, sayUnseen, shelfQuestion, speak, takePhoto, words: words2 } = hub;
+    const { askRisk, capture, countInBackground, countOnce, decide, labelNow, newStrip, noteTold, offerNext, prompt, readAll, readWithBudget, glance, readyOffer, remembered, rememberedCount, repeatRisk, resumeTask, retry, sayUnseen, shelfQuestion, speak, takePhoto, words: words2 } = hub;
     function look(asked) {
       if (OWN_CAMERA.includes(state.view.screen) && !state.view.final) return;
       show({ screen: "reading", asked });
@@ -4288,11 +4321,11 @@ var VoAICore = (() => {
       const known = remembered();
       if (known && complete(known.reading, today()) && !namesAnotherMedicine(ctx.text, known.reading)) {
         look(ctx.asked);
-        const glance = await capture();
+        const again = await glance(turn, ctx);
         if (stale(turn)) return;
-        if (complete(glance.reading, today())) return finishMedicine(intent, glance.reading, turn, ctx);
+        if (complete(again.reading, today())) return finishMedicine(intent, again.reading, turn, again.ctx);
         state.task = { intent, ctx, attempt: 0, hazy: false, last: null };
-        return retry(state.task, turn, glance);
+        return retry(state.task, turn, again);
       }
       look(ctx.asked);
       const first = await readWithBudget(turn);
@@ -4308,7 +4341,7 @@ var VoAICore = (() => {
       if (stale(turn)) return;
       if (known && !known.unread) {
         look(ctx.asked);
-        await capture();
+        ({ ctx } = await glance(turn, ctx));
         if (stale(turn)) return;
       }
       if (known && state.label === known && typeof known.count === "number" && complete(known.reading, today())) {
@@ -4395,17 +4428,17 @@ var VoAICore = (() => {
       if (intent.aspect === "which_take") return deliver(plan([seg2("rec.none")], false), null, turn, ctx);
       if (["took", "took_more"].includes(intent.aspect) && state.label) Object.assign(state.label, { count: void 0, countSegments: void 0, countTried: false });
       look(ctx.asked);
-      const { reading: label } = await capture();
+      const { reading: label, ctx: told } = await glance(turn, ctx);
       if (stale(turn)) return;
-      if (intent.aspect === "took") return deliver(plan([seg2("took.ack")]), label, turn, ctx);
+      if (intent.aspect === "took") return deliver(plan([seg2("took.ack")]), label, turn, told);
       if (intent.aspect === "took_more") {
         const left = countFrom(await countOnce(), label)?.n ?? null;
         if (stale(turn)) return;
         const counted = left === null ? seg2("more.cant_tell") : left === 1 ? seg2("count.visible_one") : seg2("count.visible", { n: left });
-        return deliver(plan([saidTaken(ctx.text), counted, seg2("more.advise")]), label, turn, { ...ctx, count: left });
+        return deliver(plan([saidTaken(ctx.text), counted, seg2("more.advise")]), label, turn, { ...told, count: left });
       }
       const printed = label.warnings.length ? [seg2("safety.printed", { text: label.warnings.join(". ") }), seg2("safety.ask")] : [seg2("safety.cannot_tell")];
-      return deliver(plan(printed), label, turn, ctx);
+      return deliver(plan(printed), label, turn, told);
     }
     async function cloud(intent, turn, ctx) {
       ports.using(intent.name === "scene" ? "surroundings" : "general_questions");

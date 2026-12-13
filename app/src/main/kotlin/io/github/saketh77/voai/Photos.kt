@@ -121,6 +121,9 @@ fun jpeg(image: Bitmap, maxWidth: Int = Int.MAX_VALUE, quality: Int = 85): ByteA
     ByteArrayOutputStream().also { scaled(image, maxWidth).compress(Bitmap.CompressFormat.JPEG, quality, it) }.toByteArray()
 
 // shortcut: measured at 960 px wide, as on iOS, while the web measures at full size; tune the core's limits on real photos.
+/** How light a picture is, 0 to 255. */
+fun level(image: Bitmap): Double = gray(image).mean
+
 private fun gray(image: Bitmap): Gray {
     val small = scaled(image, 960)
     val colours = IntArray(small.width * small.height)
