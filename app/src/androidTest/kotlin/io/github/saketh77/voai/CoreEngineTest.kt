@@ -219,7 +219,7 @@ class CoreEngineTest {
         assertTrue(engine.isEcho("this has expired", "Warning: this has expired. Please do not take it."))
         engine.heard("దీని ఎక్స్పైరీ ఎంత?", "te-IN")
         assertEquals(listOf("te-IN"), asked.toList())
-        assertEquals("v1.6.2\n", asset("vendor/VERSION"))
+        assertEquals("v1.7.1\n", asset("vendor/VERSION"))
         engine.end()
     }
 }

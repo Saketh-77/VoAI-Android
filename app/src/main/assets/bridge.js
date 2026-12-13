@@ -54,6 +54,7 @@ globalThis.voai = ((make) => {
     capture: async (options) => (await call('capture', options ?? {})) ?? Promise.reject(new Error('capture')),
     countTablets: null,
     agent: null,
+    watchPath: null, // no path camera yet (obstacle-alerts): the core says this phone can't check the path
     say: async (text, lang, onStart) => (await call('say', { text, lang }, onStart)) ?? 'unspoken',
     stopSpeaking: () => get('stopSpeaking'),
     setSpeechLanguage: (lang) => get('setSpeechLanguage', VoAICore.REGISTRY[lang].bcp47),

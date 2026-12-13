@@ -176,7 +176,62 @@ var VoAICore = (() => {
         "aim.down": "इसे नीचे करें।",
         "aim.closer": "इसे पास लाएँ।",
         "aim.back": "इसे थोड़ा पीछे करें।",
-        "aim.steady": "इसे वहीं रोकें।"
+        "aim.steady": "इसे वहीं रोकें।",
+        "path.walk_on": "वॉकिंग मोड चालू है। जब आप रुकेंगे या पूछेंगे कि आगे क्या है, तब मैं रास्ता देखूँगा।",
+        "path.walk_off": "वॉकिंग मोड बंद है।",
+        "path.horizon": "लगभग {n} मीटर आगे रास्ता रुका हुआ है।",
+        "path.mid": "{name} लगभग {n} मीटर आगे है।",
+        "path.near_left": "{name} {n} मीटर पर, बाईं ओर हटें।",
+        "path.near_right": "{name} {n} मीटर पर, दाईं ओर हटें।",
+        "path.near_blocked": "{name} {n} मीटर पर, रास्ता बंद है।",
+        "path.stop": "रुकिए! {name}।",
+        "path.stop_head": "रुकिए! सिर की ऊँचाई पर कुछ है।",
+        "path.stop_drop": "रुकिए! नीचे सीढ़ियाँ हैं।",
+        "path.stop_vehicle": "रुकिए! गाड़ी आ रही है।",
+        "path.crowded": "आगे भीड़ वाला रास्ता है, छड़ी के साथ धीरे चलिए।",
+        "path.nothing": "मुझे आगे कुछ नहीं दिख रहा। अपनी छड़ी का इस्तेमाल करते रहिए।",
+        "path.hold": "फ़ोन को छाती की ऊँचाई पर, सामने की ओर पकड़िए।",
+        "path.dark": "अंधेरा है, इसलिए मैं बस कुछ मीटर तक देख सकता हूँ। अपनी छड़ी का इस्तेमाल करते रहिए।",
+        "path.slow": "यह फ़ोन धीमा है, इसलिए मैं सिर्फ़ 10 मीटर तक चेतावनी दे सकता हूँ।",
+        "path.hot": "फ़ोन बहुत गरम है। रास्ते की जाँच रोक दी गई है।",
+        "path.battery": "बैटरी कम है, इसलिए मैं रास्ता सिर्फ़ आपके पूछने पर देखूँगा।",
+        "path.no_model": "इस फ़ोन पर रास्ते की जाँच इंस्टॉल नहीं है।",
+        "path.camera_busy": "कैमरा अभी दवा पढ़ रहा है। उसके बाद फिर पूछिए।",
+        "path.unavailable": "यह फ़ोन रास्ता नहीं देख सकता।",
+        "path.offline": "रास्ता देखने के लिए मुझे इंटरनेट चाहिए।",
+        "path.cloud_off": "रास्ता देखने के लिए क्लाउड मदद चाहिए। इसे सेटिंग्स में चालू कीजिए।",
+        "path.key_not_set": "सर्वर पर रास्ते की जाँच सेट नहीं है।",
+        "path.down": "रास्ते की जाँच की सेवा अभी काम नहीं कर रही। अपनी छड़ी का इस्तेमाल करते रहिए।",
+        "path.slow_network": "कनेक्शन बहुत धीमा है, इसलिए रास्ता नहीं देख पा रहा। अपनी छड़ी का इस्तेमाल करते रहिए।",
+        "path.rate_limited": "अभी बहुत ज़्यादा जाँचें हो गईं। एक मिनट बाद फिर कोशिश कीजिए।",
+        "pathname.person": "व्यक्ति",
+        "pathname.chair": "कुर्सी",
+        "pathname.table": "मेज़",
+        "pathname.bench": "बेंच",
+        "pathname.couch": "सोफ़ा",
+        "pathname.door": "दरवाज़ा",
+        "pathname.stairs": "सीढ़ियाँ",
+        "pathname.box": "डिब्बा",
+        "pathname.bicycle": "साइकिल",
+        "pathname.motorcycle": "मोटरसाइकिल",
+        "pathname.car": "कार",
+        "pathname.bus": "बस",
+        "pathname.truck": "ट्रक",
+        "pathname.dog": "कुत्ता",
+        "pathname.cat": "बिल्ली",
+        "pathname.cow": "गाय",
+        "pathname.tree": "पेड़",
+        "pathname.pole": "खंभा",
+        "pathname.sign": "बोर्ड",
+        "pathname.bin": "कूड़ेदान",
+        "pathname.plant": "गमला",
+        "pathname.suitcase": "सूटकेस",
+        "pathname.wheelchair": "व्हीलचेयर",
+        "pathname.something": "कुछ",
+        "pathphrase.look": "आगे क्या है|रास्ता देखो|मेरे रास्ते में क्या है",
+        "pathphrase.walk_on": "वॉकिंग मोड चालू करो|चलने का मोड चालू करो",
+        "pathphrase.walk_off": "वॉकिंग मोड बंद करो|चलने का मोड बंद करो",
+        "pathphrase.again": "फिर से देखो"
       };
     }
   });
@@ -337,7 +392,62 @@ var VoAICore = (() => {
         "aim.down": "దీన్ని కిందికి జరపండి.",
         "aim.closer": "దీన్ని దగ్గరగా తీసుకురండి.",
         "aim.back": "దీన్ని కొంచెం వెనక్కి జరపండి.",
-        "aim.steady": "అక్కడే పట్టుకోండి."
+        "aim.steady": "అక్కడే పట్టుకోండి.",
+        "path.walk_on": "నడక మోడ్ ఆన్ అయింది. మీరు ఆగినప్పుడు లేదా ముందు ఏముందని అడిగినప్పుడు దారిని చూస్తాను.",
+        "path.walk_off": "నడక మోడ్ ఆఫ్ అయింది.",
+        "path.horizon": "సుమారు {n} మీటర్ల ముందు దారి అడ్డంగా ఉంది.",
+        "path.mid": "{name} సుమారు {n} మీటర్ల ముందు ఉంది.",
+        "path.near_left": "{name} {n} మీటర్లలో, ఎడమ వైపు జరగండి.",
+        "path.near_right": "{name} {n} మీటర్లలో, కుడి వైపు జరగండి.",
+        "path.near_blocked": "{name} {n} మీటర్లలో, దారి మూసుకుపోయింది.",
+        "path.stop": "ఆగండి! {name}.",
+        "path.stop_head": "ఆగండి! తల ఎత్తులో ఏదో ఉంది.",
+        "path.stop_drop": "ఆగండి! కిందికి మెట్లు ఉన్నాయి.",
+        "path.stop_vehicle": "ఆగండి! వాహనం వస్తోంది.",
+        "path.crowded": "ముందు దారి రద్దీగా ఉంది, కర్రతో నెమ్మదిగా నడవండి.",
+        "path.nothing": "ముందు నాకు ఏమీ కనిపించడం లేదు. మీ కర్రను వాడుతూనే ఉండండి.",
+        "path.hold": "ఫోన్‌ను ఛాతీ ఎత్తులో, ముందుకు చూసేలా పట్టుకోండి.",
+        "path.dark": "చీకటిగా ఉంది, కాబట్టి కొన్ని మీటర్లు మాత్రమే చూడగలను. మీ కర్రను వాడుతూనే ఉండండి.",
+        "path.slow": "ఈ ఫోన్ నెమ్మదిగా ఉంది, కాబట్టి 10 మీటర్ల వరకు మాత్రమే హెచ్చరించగలను.",
+        "path.hot": "ఫోన్ చాలా వేడిగా ఉంది. దారి తనిఖీలు ఆపివేశాను.",
+        "path.battery": "బ్యాటరీ తక్కువగా ఉంది, కాబట్టి మీరు అడిగినప్పుడు మాత్రమే దారిని చూస్తాను.",
+        "path.no_model": "ఈ ఫోన్‌లో దారి తనిఖీలు ఇన్‌స్టాల్ కాలేదు.",
+        "path.camera_busy": "కెమెరా ఇప్పుడు మందును చదువుతోంది. అది అయ్యాక మళ్ళీ అడగండి.",
+        "path.unavailable": "ఈ ఫోన్ దారిని తనిఖీ చేయలేదు.",
+        "path.offline": "దారిని చూడటానికి నాకు ఇంటర్నెట్ కావాలి.",
+        "path.cloud_off": "దారిని చూడటానికి క్లౌడ్ సహాయం కావాలి. దాన్ని సెట్టింగ్స్‌లో ఆన్ చేయండి.",
+        "path.key_not_set": "సర్వర్‌లో దారి తనిఖీలు సెట్ చేయలేదు.",
+        "path.down": "దారి తనిఖీ సేవ ఇప్పుడు పనిచేయడం లేదు. మీ కర్రను వాడుతూనే ఉండండి.",
+        "path.slow_network": "కనెక్షన్ చాలా నెమ్మదిగా ఉంది, దారిని చూడలేకపోతున్నాను. మీ కర్రను వాడుతూనే ఉండండి.",
+        "path.rate_limited": "ఇప్పుడే చాలా తనిఖీలు జరిగాయి. ఒక నిమిషం తర్వాత మళ్ళీ ప్రయత్నించండి.",
+        "pathname.person": "వ్యక్తి",
+        "pathname.chair": "కుర్చీ",
+        "pathname.table": "బల్ల",
+        "pathname.bench": "బెంచి",
+        "pathname.couch": "సోఫా",
+        "pathname.door": "తలుపు",
+        "pathname.stairs": "మెట్లు",
+        "pathname.box": "పెట్టె",
+        "pathname.bicycle": "సైకిల్",
+        "pathname.motorcycle": "మోటార్ సైకిల్",
+        "pathname.car": "కారు",
+        "pathname.bus": "బస్సు",
+        "pathname.truck": "లారీ",
+        "pathname.dog": "కుక్క",
+        "pathname.cat": "పిల్లి",
+        "pathname.cow": "ఆవు",
+        "pathname.tree": "చెట్టు",
+        "pathname.pole": "స్తంభం",
+        "pathname.sign": "బోర్డు",
+        "pathname.bin": "చెత్త డబ్బా",
+        "pathname.plant": "మొక్క",
+        "pathname.suitcase": "సూట్‌కేస్",
+        "pathname.wheelchair": "వీల్‌చైర్",
+        "pathname.something": "ఏదో",
+        "pathphrase.look": "దారి చూడు",
+        "pathphrase.walk_on": "నడక మోడ్ ఆన్ చేయి",
+        "pathphrase.walk_off": "నడక మోడ్ ఆఫ్ చేయి",
+        "pathphrase.again": "మళ్ళీ చూడు"
       };
     }
   });
@@ -498,7 +608,62 @@ var VoAICore = (() => {
         "aim.down": "ಇದನ್ನು ಕೆಳಕ್ಕೆ ಸರಿಸಿ.",
         "aim.closer": "ಇದನ್ನು ಹತ್ತಿರ ತನ್ನಿ.",
         "aim.back": "ಇದನ್ನು ಸ್ವಲ್ಪ ಹಿಂದಕ್ಕೆ ಸರಿಸಿ.",
-        "aim.steady": "ಅಲ್ಲೇ ಹಿಡಿಯಿರಿ."
+        "aim.steady": "ಅಲ್ಲೇ ಹಿಡಿಯಿರಿ.",
+        "path.walk_on": "ನಡಿಗೆ ಮೋಡ್ ಆನ್ ಆಗಿದೆ. ನೀವು ನಿಂತಾಗ ಅಥವಾ ಮುಂದೆ ಏನಿದೆ ಎಂದು ಕೇಳಿದಾಗ ದಾರಿಯನ್ನು ನೋಡುತ್ತೇನೆ.",
+        "path.walk_off": "ನಡಿಗೆ ಮೋಡ್ ಆಫ್ ಆಗಿದೆ.",
+        "path.horizon": "ಸುಮಾರು {n} ಮೀಟರ್ ಮುಂದೆ ದಾರಿ ಅಡ್ಡವಾಗಿದೆ.",
+        "path.mid": "{name} ಸುಮಾರು {n} ಮೀಟರ್ ಮುಂದೆ ಇದೆ.",
+        "path.near_left": "{name} {n} ಮೀಟರ್‌ನಲ್ಲಿ, ಎಡಕ್ಕೆ ಸರಿಯಿರಿ.",
+        "path.near_right": "{name} {n} ಮೀಟರ್‌ನಲ್ಲಿ, ಬಲಕ್ಕೆ ಸರಿಯಿರಿ.",
+        "path.near_blocked": "{name} {n} ಮೀಟರ್‌ನಲ್ಲಿ, ದಾರಿ ಮುಚ್ಚಿದೆ.",
+        "path.stop": "ನಿಲ್ಲಿ! {name}.",
+        "path.stop_head": "ನಿಲ್ಲಿ! ತಲೆಯ ಎತ್ತರದಲ್ಲಿ ಏನೋ ಇದೆ.",
+        "path.stop_drop": "ನಿಲ್ಲಿ! ಕೆಳಗೆ ಮೆಟ್ಟಿಲುಗಳಿವೆ.",
+        "path.stop_vehicle": "ನಿಲ್ಲಿ! ವಾಹನ ಬರುತ್ತಿದೆ.",
+        "path.crowded": "ಮುಂದೆ ದಾರಿ ಜನದಟ್ಟಣೆಯಿಂದ ಕೂಡಿದೆ, ಕೋಲಿನೊಂದಿಗೆ ನಿಧಾನವಾಗಿ ನಡೆಯಿರಿ.",
+        "path.nothing": "ಮುಂದೆ ನನಗೆ ಏನೂ ಕಾಣುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಕೋಲನ್ನು ಬಳಸುತ್ತಲೇ ಇರಿ.",
+        "path.hold": "ಫೋನನ್ನು ಎದೆಯ ಎತ್ತರದಲ್ಲಿ, ಮುಂದಕ್ಕೆ ಮುಖ ಮಾಡಿ ಹಿಡಿಯಿರಿ.",
+        "path.dark": "ಕತ್ತಲಾಗಿದೆ, ಹಾಗಾಗಿ ಕೆಲವೇ ಮೀಟರ್ ಮಾತ್ರ ನೋಡಬಲ್ಲೆ. ನಿಮ್ಮ ಕೋಲನ್ನು ಬಳಸುತ್ತಲೇ ಇರಿ.",
+        "path.slow": "ಈ ಫೋನ್ ನಿಧಾನವಾಗಿದೆ, ಹಾಗಾಗಿ 10 ಮೀಟರ್‌ವರೆಗೆ ಮಾತ್ರ ಎಚ್ಚರಿಸಬಲ್ಲೆ.",
+        "path.hot": "ಫೋನ್ ತುಂಬಾ ಬಿಸಿಯಾಗಿದೆ. ದಾರಿ ಪರಿಶೀಲನೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ.",
+        "path.battery": "ಬ್ಯಾಟರಿ ಕಡಿಮೆ ಇದೆ, ಹಾಗಾಗಿ ನೀವು ಕೇಳಿದಾಗ ಮಾತ್ರ ದಾರಿಯನ್ನು ನೋಡುತ್ತೇನೆ.",
+        "path.no_model": "ಈ ಫೋನಿನಲ್ಲಿ ದಾರಿ ಪರಿಶೀಲನೆ ಸ್ಥಾಪಿಸಿಲ್ಲ.",
+        "path.camera_busy": "ಕ್ಯಾಮೆರಾ ಈಗ ಔಷಧಿಯನ್ನು ಓದುತ್ತಿದೆ. ಅದು ಮುಗಿದ ಮೇಲೆ ಮತ್ತೆ ಕೇಳಿ.",
+        "path.unavailable": "ಈ ಫೋನ್ ದಾರಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+        "path.offline": "ದಾರಿ ನೋಡಲು ನನಗೆ ಇಂಟರ್ನೆಟ್ ಬೇಕು.",
+        "path.cloud_off": "ದಾರಿ ನೋಡಲು ಕ್ಲೌಡ್ ಸಹಾಯ ಬೇಕು. ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿ.",
+        "path.key_not_set": "ಸರ್ವರ್‌ನಲ್ಲಿ ದಾರಿ ಪರಿಶೀಲನೆ ಹೊಂದಿಸಿಲ್ಲ.",
+        "path.down": "ದಾರಿ ಪರಿಶೀಲನೆ ಸೇವೆ ಈಗ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಕೋಲನ್ನು ಬಳಸುತ್ತಲೇ ಇರಿ.",
+        "path.slow_network": "ಸಂಪರ್ಕ ತುಂಬಾ ನಿಧಾನವಾಗಿದೆ, ದಾರಿ ನೋಡಲು ಆಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಕೋಲನ್ನು ಬಳಸುತ್ತಲೇ ಇರಿ.",
+        "path.rate_limited": "ಈಗಷ್ಟೇ ತುಂಬಾ ಪರಿಶೀಲನೆಗಳಾಗಿವೆ. ಒಂದು ನಿಮಿಷದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+        "pathname.person": "ವ್ಯಕ್ತಿ",
+        "pathname.chair": "ಕುರ್ಚಿ",
+        "pathname.table": "ಮೇಜು",
+        "pathname.bench": "ಬೆಂಚು",
+        "pathname.couch": "ಸೋಫಾ",
+        "pathname.door": "ಬಾಗಿಲು",
+        "pathname.stairs": "ಮೆಟ್ಟಿಲುಗಳು",
+        "pathname.box": "ಪೆಟ್ಟಿಗೆ",
+        "pathname.bicycle": "ಸೈಕಲ್",
+        "pathname.motorcycle": "ಮೋಟಾರ್ ಸೈಕಲ್",
+        "pathname.car": "ಕಾರು",
+        "pathname.bus": "ಬಸ್",
+        "pathname.truck": "ಲಾರಿ",
+        "pathname.dog": "ನಾಯಿ",
+        "pathname.cat": "ಬೆಕ್ಕು",
+        "pathname.cow": "ಹಸು",
+        "pathname.tree": "ಮರ",
+        "pathname.pole": "ಕಂಬ",
+        "pathname.sign": "ಫಲಕ",
+        "pathname.bin": "ಕಸದ ಡಬ್ಬಿ",
+        "pathname.plant": "ಗಿಡ",
+        "pathname.suitcase": "ಸೂಟ್‌ಕೇಸ್",
+        "pathname.wheelchair": "ಗಾಲಿಕುರ್ಚಿ",
+        "pathname.something": "ಏನೋ",
+        "pathphrase.look": "ದಾರಿ ನೋಡು",
+        "pathphrase.walk_on": "ನಡಿಗೆ ಮೋಡ್ ಆನ್ ಮಾಡು",
+        "pathphrase.walk_off": "ನಡಿಗೆ ಮೋಡ್ ಆಫ್ ಮಾಡು",
+        "pathphrase.again": "ಮತ್ತೆ ನೋಡು"
       };
     }
   });
@@ -659,7 +824,62 @@ var VoAICore = (() => {
         "aim.down": "এটি নিচে সরান।",
         "aim.closer": "এটি কাছে আনুন।",
         "aim.back": "এটি একটু পিছনে সরান।",
-        "aim.steady": "ওখানেই ধরে রাখুন।"
+        "aim.steady": "ওখানেই ধরে রাখুন।",
+        "path.walk_on": "হাঁটার মোড চালু। আপনি থামলে বা সামনে কী আছে জিজ্ঞেস করলে আমি পথ দেখব।",
+        "path.walk_off": "হাঁটার মোড বন্ধ।",
+        "path.horizon": "প্রায় {n} মিটার সামনে পথ আটকানো।",
+        "path.mid": "{name} প্রায় {n} মিটার সামনে।",
+        "path.near_left": "{name} {n} মিটারে, বাঁ দিকে সরুন।",
+        "path.near_right": "{name} {n} মিটারে, ডান দিকে সরুন।",
+        "path.near_blocked": "{name} {n} মিটারে, পথ বন্ধ।",
+        "path.stop": "থামুন! {name}।",
+        "path.stop_head": "থামুন! মাথার উচ্চতায় কিছু আছে।",
+        "path.stop_drop": "থামুন! নিচে সিঁড়ি।",
+        "path.stop_vehicle": "থামুন! গাড়ি আসছে।",
+        "path.crowded": "সামনে ভিড়ের পথ, লাঠি নিয়ে ধীরে হাঁটুন।",
+        "path.nothing": "আমি সামনে কিছু দেখছি না। লাঠি ব্যবহার করতে থাকুন।",
+        "path.hold": "ফোনটি বুকের উচ্চতায়, সামনের দিকে মুখ করে ধরুন।",
+        "path.dark": "অন্ধকার, তাই আমি কয়েক মিটারই দেখতে পাই। লাঠি ব্যবহার করতে থাকুন।",
+        "path.slow": "এই ফোনটি ধীর, তাই আমি শুধু 10 মিটার পর্যন্ত সতর্ক করতে পারি।",
+        "path.hot": "ফোনটি খুব গরম। পথ দেখা বন্ধ রাখা হয়েছে।",
+        "path.battery": "ব্যাটারি কম, তাই আপনি জিজ্ঞেস করলে তবেই পথ দেখব।",
+        "path.no_model": "এই ফোনে পথ দেখার ব্যবস্থা ইনস্টল করা নেই।",
+        "path.camera_busy": "ক্যামেরা এখন ওষুধ পড়ছে। শেষ হলে আবার জিজ্ঞেস করুন।",
+        "path.unavailable": "এই ফোন পথ দেখতে পারে না।",
+        "path.offline": "পথ দেখতে আমার ইন্টারনেট লাগবে।",
+        "path.cloud_off": "পথ দেখতে ক্লাউড সাহায্য লাগে। সেটিংসে এটি চালু করুন।",
+        "path.key_not_set": "সার্ভারে পথ দেখার ব্যবস্থা সেট করা নেই।",
+        "path.down": "পথ দেখার পরিষেবা এখন কাজ করছে না। লাঠি ব্যবহার করতে থাকুন।",
+        "path.slow_network": "সংযোগ খুব ধীর, তাই পথ দেখতে পারছি না। লাঠি ব্যবহার করতে থাকুন।",
+        "path.rate_limited": "এইমাত্র অনেক বেশি বার দেখা হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।",
+        "pathname.person": "ব্যক্তি",
+        "pathname.chair": "চেয়ার",
+        "pathname.table": "টেবিল",
+        "pathname.bench": "বেঞ্চ",
+        "pathname.couch": "সোফা",
+        "pathname.door": "দরজা",
+        "pathname.stairs": "সিঁড়ি",
+        "pathname.box": "বাক্স",
+        "pathname.bicycle": "সাইকেল",
+        "pathname.motorcycle": "মোটরসাইকেল",
+        "pathname.car": "গাড়ি",
+        "pathname.bus": "বাস",
+        "pathname.truck": "ট্রাক",
+        "pathname.dog": "কুকুর",
+        "pathname.cat": "বিড়াল",
+        "pathname.cow": "গরু",
+        "pathname.tree": "গাছ",
+        "pathname.pole": "খুঁটি",
+        "pathname.sign": "বোর্ড",
+        "pathname.bin": "ডাস্টবিন",
+        "pathname.plant": "গাছের টব",
+        "pathname.suitcase": "সুটকেস",
+        "pathname.wheelchair": "হুইলচেয়ার",
+        "pathname.something": "কিছু",
+        "pathphrase.look": "সামনে কী আছে|সামনে কি আছে",
+        "pathphrase.walk_on": "হাঁটার মোড চালু করো",
+        "pathphrase.walk_off": "হাঁটার মোড বন্ধ করো",
+        "pathphrase.again": "আবার দেখো"
       };
     }
   });
@@ -820,7 +1040,62 @@ var VoAICore = (() => {
         "aim.down": "તેને નીચે ખસેડો.",
         "aim.closer": "તેને નજીક લાવો.",
         "aim.back": "તેને થોડું પાછળ ખસેડો.",
-        "aim.steady": "ત્યાં જ પકડી રાખો."
+        "aim.steady": "ત્યાં જ પકડી રાખો.",
+        "path.walk_on": "ચાલવાનો મોડ ચાલુ છે. તમે અટકો અથવા આગળ શું છે એમ પૂછો ત્યારે હું રસ્તો જોઈશ.",
+        "path.walk_off": "ચાલવાનો મોડ બંધ છે.",
+        "path.horizon": "લગભગ {n} મીટર આગળ રસ્તો અવરોધાયેલો છે.",
+        "path.mid": "{name} લગભગ {n} મીટર આગળ છે.",
+        "path.near_left": "{name} {n} મીટર પર, ડાબી બાજુ ખસો.",
+        "path.near_right": "{name} {n} મીટર પર, જમણી બાજુ ખસો.",
+        "path.near_blocked": "{name} {n} મીટર પર, રસ્તો બંધ છે.",
+        "path.stop": "રોકાઓ! {name}.",
+        "path.stop_head": "રોકાઓ! માથાની ઊંચાઈએ કંઈક છે.",
+        "path.stop_drop": "રોકાઓ! નીચે પગથિયાં છે.",
+        "path.stop_vehicle": "રોકાઓ! વાહન આવી રહ્યું છે.",
+        "path.crowded": "આગળ ભીડવાળો રસ્તો છે, લાકડી સાથે ધીમે ચાલો.",
+        "path.nothing": "મને આગળ કંઈ દેખાતું નથી. તમારી લાકડી વાપરતા રહો.",
+        "path.hold": "ફોનને છાતીની ઊંચાઈએ, આગળ તરફ રાખીને પકડો.",
+        "path.dark": "અંધારું છે, તેથી હું થોડા મીટર જ જોઈ શકું છું. તમારી લાકડી વાપરતા રહો.",
+        "path.slow": "આ ફોન ધીમો છે, તેથી હું ફક્ત 10 મીટર સુધી ચેતવી શકું છું.",
+        "path.hot": "ફોન બહુ ગરમ છે. રસ્તાની તપાસ રોકી દીધી છે.",
+        "path.battery": "બેટરી ઓછી છે, તેથી તમે પૂછશો ત્યારે જ રસ્તો જોઈશ.",
+        "path.no_model": "આ ફોનમાં રસ્તાની તપાસ ઇન્સ્ટોલ નથી.",
+        "path.camera_busy": "કૅમેરા હમણાં દવા વાંચી રહ્યો છે. તે પૂરું થાય પછી ફરી પૂછો.",
+        "path.unavailable": "આ ફોન રસ્તો તપાસી શકતો નથી.",
+        "path.offline": "રસ્તો જોવા માટે મને ઇન્ટરનેટ જોઈએ.",
+        "path.cloud_off": "રસ્તો જોવા માટે ક્લાઉડ મદદ જોઈએ. તેને સેટિંગ્સમાં ચાલુ કરો.",
+        "path.key_not_set": "સર્વર પર રસ્તાની તપાસ સેટ નથી.",
+        "path.down": "રસ્તાની તપાસની સેવા હમણાં કામ કરતી નથી. તમારી લાકડી વાપરતા રહો.",
+        "path.slow_network": "કનેક્શન બહુ ધીમું છે, તેથી રસ્તો જોઈ શકતો નથી. તમારી લાકડી વાપરતા રહો.",
+        "path.rate_limited": "હમણાં બહુ વધારે તપાસ થઈ. એક મિનિટ પછી ફરી પ્રયત્ન કરો.",
+        "pathname.person": "વ્યક્તિ",
+        "pathname.chair": "ખુરશી",
+        "pathname.table": "ટેબલ",
+        "pathname.bench": "બેંચ",
+        "pathname.couch": "સોફા",
+        "pathname.door": "દરવાજો",
+        "pathname.stairs": "પગથિયાં",
+        "pathname.box": "ખોખું",
+        "pathname.bicycle": "સાઇકલ",
+        "pathname.motorcycle": "મોટરસાઇકલ",
+        "pathname.car": "કાર",
+        "pathname.bus": "બસ",
+        "pathname.truck": "ટ્રક",
+        "pathname.dog": "કૂતરો",
+        "pathname.cat": "બિલાડી",
+        "pathname.cow": "ગાય",
+        "pathname.tree": "ઝાડ",
+        "pathname.pole": "થાંભલો",
+        "pathname.sign": "બોર્ડ",
+        "pathname.bin": "કચરાપેટી",
+        "pathname.plant": "છોડ",
+        "pathname.suitcase": "સૂટકેસ",
+        "pathname.wheelchair": "વ્હીલચેર",
+        "pathname.something": "કંઈક",
+        "pathphrase.look": "આગળ શું છે",
+        "pathphrase.walk_on": "ચાલવાનો મોડ ચાલુ કરો",
+        "pathphrase.walk_off": "ચાલવાનો મોડ બંધ કરો",
+        "pathphrase.again": "ફરી જુઓ"
       };
     }
   });
@@ -981,7 +1256,62 @@ var VoAICore = (() => {
         "aim.down": "ഇത് താഴേക്ക് നീക്കൂ.",
         "aim.closer": "ഇത് അടുത്തേക്ക് കൊണ്ടുവരൂ.",
         "aim.back": "ഇത് അൽപ്പം പിന്നിലേക്ക് നീക്കൂ.",
-        "aim.steady": "അവിടെത്തന്നെ പിടിക്കൂ."
+        "aim.steady": "അവിടെത്തന്നെ പിടിക്കൂ.",
+        "path.walk_on": "നടത്ത മോഡ് ഓണാണ്. നിങ്ങൾ നിൽക്കുമ്പോഴോ മുന്നിൽ എന്താണെന്ന് ചോദിക്കുമ്പോഴോ ഞാൻ വഴി നോക്കും.",
+        "path.walk_off": "നടത്ത മോഡ് ഓഫാണ്.",
+        "path.horizon": "ഏകദേശം {n} മീറ്റർ മുന്നിൽ വഴി തടസ്സപ്പെട്ടിരിക്കുന്നു.",
+        "path.mid": "{name} ഏകദേശം {n} മീറ്റർ മുന്നിലുണ്ട്.",
+        "path.near_left": "{name} {n} മീറ്ററിൽ, ഇടത്തോട്ട് മാറുക.",
+        "path.near_right": "{name} {n} മീറ്ററിൽ, വലത്തോട്ട് മാറുക.",
+        "path.near_blocked": "{name} {n} മീറ്ററിൽ, വഴി അടഞ്ഞിരിക്കുന്നു.",
+        "path.stop": "നിൽക്കൂ! {name}.",
+        "path.stop_head": "നിൽക്കൂ! തലയുടെ ഉയരത്തിൽ എന്തോ ഉണ്ട്.",
+        "path.stop_drop": "നിൽക്കൂ! താഴേക്ക് പടികളുണ്ട്.",
+        "path.stop_vehicle": "നിൽക്കൂ! വാഹനം വരുന്നു.",
+        "path.crowded": "മുന്നിൽ തിരക്കുള്ള വഴിയാണ്, വടിയുമായി പതുക്കെ നടക്കുക.",
+        "path.nothing": "മുന്നിൽ എനിക്ക് ഒന്നും കാണുന്നില്ല. നിങ്ങളുടെ വടി ഉപയോഗിക്കുന്നത് തുടരുക.",
+        "path.hold": "ഫോൺ നെഞ്ചിന്റെ ഉയരത്തിൽ, മുന്നോട്ട് തിരിച്ച് പിടിക്കുക.",
+        "path.dark": "ഇരുട്ടാണ്, അതിനാൽ കുറച്ച് മീറ്റർ മാത്രമേ കാണാനാകൂ. നിങ്ങളുടെ വടി ഉപയോഗിക്കുന്നത് തുടരുക.",
+        "path.slow": "ഈ ഫോൺ വേഗത കുറഞ്ഞതാണ്, അതിനാൽ 10 മീറ്റർ വരെ മാത്രമേ മുന്നറിയിപ്പ് നൽകാനാകൂ.",
+        "path.hot": "ഫോൺ വളരെ ചൂടാണ്. വഴി പരിശോധന നിർത്തിവച്ചു.",
+        "path.battery": "ബാറ്ററി കുറവാണ്, അതിനാൽ നിങ്ങൾ ചോദിക്കുമ്പോൾ മാത്രം വഴി നോക്കും.",
+        "path.no_model": "ഈ ഫോണിൽ വഴി പരിശോധന ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല.",
+        "path.camera_busy": "ക്യാമറ ഇപ്പോൾ മരുന്ന് വായിക്കുകയാണ്. അത് കഴിഞ്ഞ് വീണ്ടും ചോദിക്കുക.",
+        "path.unavailable": "ഈ ഫോണിന് വഴി പരിശോധിക്കാൻ കഴിയില്ല.",
+        "path.offline": "വഴി നോക്കാൻ എനിക്ക് ഇന്റർനെറ്റ് വേണം.",
+        "path.cloud_off": "വഴി നോക്കാൻ ക്ലൗഡ് സഹായം വേണം. അത് സെറ്റിംഗ്സിൽ ഓണാക്കുക.",
+        "path.key_not_set": "സെർവറിൽ വഴി പരിശോധന സജ്ജമാക്കിയിട്ടില്ല.",
+        "path.down": "വഴി പരിശോധന സേവനം ഇപ്പോൾ പ്രവർത്തിക്കുന്നില്ല. നിങ്ങളുടെ വടി ഉപയോഗിക്കുന്നത് തുടരുക.",
+        "path.slow_network": "കണക്ഷൻ വളരെ മന്ദഗതിയിലാണ്, വഴി നോക്കാൻ കഴിയുന്നില്ല. നിങ്ങളുടെ വടി ഉപയോഗിക്കുന്നത് തുടരുക.",
+        "path.rate_limited": "ഇപ്പോൾ തന്നെ ധാരാളം പരിശോധനകൾ നടന്നു. ഒരു മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+        "pathname.person": "വ്യക്തി",
+        "pathname.chair": "കസേര",
+        "pathname.table": "മേശ",
+        "pathname.bench": "ബെഞ്ച്",
+        "pathname.couch": "സോഫ",
+        "pathname.door": "വാതിൽ",
+        "pathname.stairs": "പടികൾ",
+        "pathname.box": "പെട്ടി",
+        "pathname.bicycle": "സൈക്കിൾ",
+        "pathname.motorcycle": "മോട്ടോർസൈക്കിൾ",
+        "pathname.car": "കാർ",
+        "pathname.bus": "ബസ്",
+        "pathname.truck": "ലോറി",
+        "pathname.dog": "നായ",
+        "pathname.cat": "പൂച്ച",
+        "pathname.cow": "പശു",
+        "pathname.tree": "മരം",
+        "pathname.pole": "തൂൺ",
+        "pathname.sign": "ബോർഡ്",
+        "pathname.bin": "ചവറ്റുകുട്ട",
+        "pathname.plant": "ചെടി",
+        "pathname.suitcase": "സ്യൂട്ട്കേസ്",
+        "pathname.wheelchair": "വീൽചെയർ",
+        "pathname.something": "എന്തോ",
+        "pathphrase.look": "മുന്നിൽ എന്താണ്",
+        "pathphrase.walk_on": "നടത്ത മോഡ് ഓണാക്കുക",
+        "pathphrase.walk_off": "നടത്ത മോഡ് ഓഫാക്കുക",
+        "pathphrase.again": "വീണ്ടും നോക്കൂ"
       };
     }
   });
@@ -1142,7 +1472,62 @@ var VoAICore = (() => {
         "aim.down": "ते खाली सरकवा.",
         "aim.closer": "ते जवळ आणा.",
         "aim.back": "ते थोडं मागे सरकवा.",
-        "aim.steady": "तिथेच धरून ठेवा."
+        "aim.steady": "तिथेच धरून ठेवा.",
+        "path.walk_on": "चालण्याचा मोड सुरू आहे. तुम्ही थांबल्यावर किंवा पुढे काय आहे असे विचारल्यावर मी रस्ता पाहीन.",
+        "path.walk_off": "चालण्याचा मोड बंद आहे.",
+        "path.horizon": "सुमारे {n} मीटर पुढे रस्ता अडलेला आहे.",
+        "path.mid": "{name} सुमारे {n} मीटर पुढे आहे.",
+        "path.near_left": "{name} {n} मीटरवर, डावीकडे सरका.",
+        "path.near_right": "{name} {n} मीटरवर, उजवीकडे सरका.",
+        "path.near_blocked": "{name} {n} मीटरवर, रस्ता बंद आहे.",
+        "path.stop": "थांबा! {name}.",
+        "path.stop_head": "थांबा! डोक्याच्या उंचीवर काहीतरी आहे.",
+        "path.stop_drop": "थांबा! खाली पायऱ्या आहेत.",
+        "path.stop_vehicle": "थांबा! वाहन येत आहे.",
+        "path.crowded": "पुढे गर्दीचा रस्ता आहे, काठीसह हळू चाला.",
+        "path.nothing": "मला पुढे काहीही दिसत नाही. तुमची काठी वापरत राहा.",
+        "path.hold": "फोन छातीच्या उंचीवर, समोर तोंड करून धरा.",
+        "path.dark": "अंधार आहे, त्यामुळे मी फक्त काही मीटर पाहू शकतो. तुमची काठी वापरत राहा.",
+        "path.slow": "हा फोन हळू आहे, त्यामुळे मी फक्त 10 मीटरपर्यंत सावध करू शकतो.",
+        "path.hot": "फोन खूप गरम आहे. रस्त्याची तपासणी थांबवली आहे.",
+        "path.battery": "बॅटरी कमी आहे, त्यामुळे तुम्ही विचारल्यावरच रस्ता पाहीन.",
+        "path.no_model": "या फोनवर रस्त्याची तपासणी इन्स्टॉल केलेली नाही.",
+        "path.camera_busy": "कॅमेरा आत्ता औषध वाचत आहे. ते झाल्यावर पुन्हा विचारा.",
+        "path.unavailable": "हा फोन रस्ता तपासू शकत नाही.",
+        "path.offline": "रस्ता पाहण्यासाठी मला इंटरनेट हवे.",
+        "path.cloud_off": "रस्ता पाहण्यासाठी क्लाउड मदत लागते. ती सेटिंग्जमध्ये सुरू करा.",
+        "path.key_not_set": "सर्व्हरवर रस्त्याची तपासणी सेट केलेली नाही.",
+        "path.down": "रस्त्याच्या तपासणीची सेवा आत्ता काम करत नाही. तुमची काठी वापरत राहा.",
+        "path.slow_network": "कनेक्शन खूप हळू आहे, त्यामुळे रस्ता पाहू शकत नाही. तुमची काठी वापरत राहा.",
+        "path.rate_limited": "आत्ताच खूप तपासण्या झाल्या. एक मिनिटाने पुन्हा प्रयत्न करा.",
+        "pathname.person": "व्यक्ती",
+        "pathname.chair": "खुर्ची",
+        "pathname.table": "टेबल",
+        "pathname.bench": "बाक",
+        "pathname.couch": "सोफा",
+        "pathname.door": "दरवाजा",
+        "pathname.stairs": "पायऱ्या",
+        "pathname.box": "खोके",
+        "pathname.bicycle": "सायकल",
+        "pathname.motorcycle": "मोटारसायकल",
+        "pathname.car": "कार",
+        "pathname.bus": "बस",
+        "pathname.truck": "ट्रक",
+        "pathname.dog": "कुत्रा",
+        "pathname.cat": "मांजर",
+        "pathname.cow": "गाय",
+        "pathname.tree": "झाड",
+        "pathname.pole": "खांब",
+        "pathname.sign": "फलक",
+        "pathname.bin": "कचराकुंडी",
+        "pathname.plant": "रोप",
+        "pathname.suitcase": "सुटकेस",
+        "pathname.wheelchair": "व्हीलचेअर",
+        "pathname.something": "काहीतरी",
+        "pathphrase.look": "पुढे काय आहे",
+        "pathphrase.walk_on": "चालण्याचा मोड सुरू करा",
+        "pathphrase.walk_off": "चालण्याचा मोड बंद करा",
+        "pathphrase.again": "पुन्हा बघा"
       };
     }
   });
@@ -1303,7 +1688,62 @@ var VoAICore = (() => {
         "aim.down": "ଏହାକୁ ତଳକୁ ଘୁଞ୍ଚାନ୍ତୁ।",
         "aim.closer": "ଏହାକୁ ପାଖକୁ ଆଣନ୍ତୁ।",
         "aim.back": "ଏହାକୁ ଟିକେ ପଛକୁ ଘୁଞ୍ଚାନ୍ତୁ।",
-        "aim.steady": "ସେଠାରେ ହିଁ ଧରି ରଖନ୍ତୁ।"
+        "aim.steady": "ସେଠାରେ ହିଁ ଧରି ରଖନ୍ତୁ।",
+        "path.walk_on": "ଚାଲିବା ମୋଡ୍ ଚାଲୁ ଅଛି। ଆପଣ ଅଟକିଲେ କିମ୍ବା ଆଗରେ କଣ ଅଛି ପଚାରିଲେ ମୁଁ ରାସ୍ତା ଦେଖିବି।",
+        "path.walk_off": "ଚାଲିବା ମୋଡ୍ ବନ୍ଦ ଅଛି।",
+        "path.horizon": "ପ୍ରାୟ {n} ମିଟର ଆଗରେ ରାସ୍ତା ଅଟକା ଅଛି।",
+        "path.mid": "{name} ପ୍ରାୟ {n} ମିଟର ଆଗରେ ଅଛି।",
+        "path.near_left": "{name} {n} ମିଟରରେ, ବାମ ପଟକୁ ଘୁଞ୍ଚନ୍ତୁ।",
+        "path.near_right": "{name} {n} ମିଟରରେ, ଡାହାଣ ପଟକୁ ଘୁଞ୍ଚନ୍ତୁ।",
+        "path.near_blocked": "{name} {n} ମିଟରରେ, ରାସ୍ତା ବନ୍ଦ।",
+        "path.stop": "ଅଟକନ୍ତୁ! {name}।",
+        "path.stop_head": "ଅଟକନ୍ତୁ! ମୁଣ୍ଡ ଉଚ୍ଚତାରେ କିଛି ଅଛି।",
+        "path.stop_drop": "ଅଟକନ୍ତୁ! ତଳକୁ ପାହାଚ ଅଛି।",
+        "path.stop_vehicle": "ଅଟକନ୍ତୁ! ଗାଡ଼ି ଆସୁଛି।",
+        "path.crowded": "ଆଗରେ ଭିଡ଼ ରାସ୍ତା, ବାଡ଼ି ସହ ଧୀରେ ଚାଲନ୍ତୁ।",
+        "path.nothing": "ମୁଁ ଆଗରେ କିଛି ଦେଖୁନାହିଁ। ଆପଣଙ୍କ ବାଡ଼ି ବ୍ୟବହାର କରିଚାଲନ୍ତୁ।",
+        "path.hold": "ଫୋନକୁ ଛାତି ଉଚ୍ଚତାରେ, ଆଗକୁ ମୁହଁ କରି ଧରନ୍ତୁ।",
+        "path.dark": "ଅନ୍ଧାର ଅଛି, ତେଣୁ ମୁଁ କେବଳ କିଛି ମିଟର ଦେଖିପାରେ। ଆପଣଙ୍କ ବାଡ଼ି ବ୍ୟବହାର କରିଚାଲନ୍ତୁ।",
+        "path.slow": "ଏହି ଫୋନ ଧୀର, ତେଣୁ ମୁଁ କେବଳ 10 ମିଟର ପର୍ଯ୍ୟନ୍ତ ସତର୍କ କରିପାରେ।",
+        "path.hot": "ଫୋନ ବହୁତ ଗରମ। ରାସ୍ତା ଯାଞ୍ଚ ବନ୍ଦ କରାଯାଇଛି।",
+        "path.battery": "ବ୍ୟାଟେରୀ କମ୍, ତେଣୁ ଆପଣ ପଚାରିଲେ ହିଁ ରାସ୍ତା ଦେଖିବି।",
+        "path.no_model": "ଏହି ଫୋନରେ ରାସ୍ତା ଯାଞ୍ଚ ଇନଷ୍ଟଲ ହୋଇନାହିଁ।",
+        "path.camera_busy": "କ୍ୟାମେରା ଏବେ ଔଷଧ ପଢ଼ୁଛି। ତାହା ସରିଲେ ପୁଣି ପଚାରନ୍ତୁ।",
+        "path.unavailable": "ଏହି ଫୋନ ରାସ୍ତା ଯାଞ୍ଚ କରିପାରିବ ନାହିଁ।",
+        "path.offline": "ରାସ୍ତା ଦେଖିବାକୁ ମୋତେ ଇଣ୍ଟରନେଟ ଦରକାର।",
+        "path.cloud_off": "ରାସ୍ତା ଦେଖିବାକୁ କ୍ଲାଉଡ ସାହାଯ୍ୟ ଦରକାର। ଏହାକୁ ସେଟିଂସରେ ଚାଲୁ କରନ୍ତୁ।",
+        "path.key_not_set": "ସର୍ଭରରେ ରାସ୍ତା ଯାଞ୍ଚ ସେଟ ହୋଇନାହିଁ।",
+        "path.down": "ରାସ୍ତା ଯାଞ୍ଚ ସେବା ଏବେ କାମ କରୁନାହିଁ। ଆପଣଙ୍କ ବାଡ଼ି ବ୍ୟବହାର କରିଚାଲନ୍ତୁ।",
+        "path.slow_network": "ସଂଯୋଗ ବହୁତ ଧୀର, ତେଣୁ ରାସ୍ତା ଦେଖିପାରୁନାହିଁ। ଆପଣଙ୍କ ବାଡ଼ି ବ୍ୟବହାର କରିଚାଲନ୍ତୁ।",
+        "path.rate_limited": "ଏବେ ବହୁତ ଯାଞ୍ଚ ହୋଇଗଲା। ଏକ ମିନିଟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+        "pathname.person": "ବ୍ୟକ୍ତି",
+        "pathname.chair": "ଚେୟାର",
+        "pathname.table": "ଟେବୁଲ",
+        "pathname.bench": "ବେଞ୍ଚ",
+        "pathname.couch": "ସୋଫା",
+        "pathname.door": "କବାଟ",
+        "pathname.stairs": "ପାହାଚ",
+        "pathname.box": "ବାକ୍ସ",
+        "pathname.bicycle": "ସାଇକେଲ",
+        "pathname.motorcycle": "ମୋଟରସାଇକେଲ",
+        "pathname.car": "କାର",
+        "pathname.bus": "ବସ",
+        "pathname.truck": "ଟ୍ରକ",
+        "pathname.dog": "କୁକୁର",
+        "pathname.cat": "ବିଲେଇ",
+        "pathname.cow": "ଗାଈ",
+        "pathname.tree": "ଗଛ",
+        "pathname.pole": "ଖୁଣ୍ଟ",
+        "pathname.sign": "ବୋର୍ଡ",
+        "pathname.bin": "ଡଷ୍ଟବିନ",
+        "pathname.plant": "ଗଛ ଟବ",
+        "pathname.suitcase": "ସୁଟକେସ",
+        "pathname.wheelchair": "ହ୍ୱିଲଚେୟାର",
+        "pathname.something": "କିଛି",
+        "pathphrase.look": "ଆଗରେ କଣ ଅଛି",
+        "pathphrase.walk_on": "ଚାଲିବା ମୋଡ୍ ଚାଲୁ କର",
+        "pathphrase.walk_off": "ଚାଲିବା ମୋଡ୍ ବନ୍ଦ କର",
+        "pathphrase.again": "ପୁଣି ଦେଖ"
       };
     }
   });
@@ -1464,7 +1904,62 @@ var VoAICore = (() => {
         "aim.down": "ਇਸਨੂੰ ਹੇਠਾਂ ਕਰੋ।",
         "aim.closer": "ਇਸਨੂੰ ਨੇੜੇ ਲਿਆਓ।",
         "aim.back": "ਇਸਨੂੰ ਥੋੜ੍ਹਾ ਪਿੱਛੇ ਕਰੋ।",
-        "aim.steady": "ਉੱਥੇ ਹੀ ਫੜੀ ਰੱਖੋ।"
+        "aim.steady": "ਉੱਥੇ ਹੀ ਫੜੀ ਰੱਖੋ।",
+        "path.walk_on": "ਤੁਰਨ ਵਾਲਾ ਮੋਡ ਚਾਲੂ ਹੈ। ਜਦੋਂ ਤੁਸੀਂ ਰੁਕੋਗੇ ਜਾਂ ਪੁੱਛੋਗੇ ਕਿ ਅੱਗੇ ਕੀ ਹੈ, ਮੈਂ ਰਸਤਾ ਦੇਖਾਂਗਾ।",
+        "path.walk_off": "ਤੁਰਨ ਵਾਲਾ ਮੋਡ ਬੰਦ ਹੈ।",
+        "path.horizon": "ਲਗਭਗ {n} ਮੀਟਰ ਅੱਗੇ ਰਸਤਾ ਰੁਕਿਆ ਹੋਇਆ ਹੈ।",
+        "path.mid": "{name} ਲਗਭਗ {n} ਮੀਟਰ ਅੱਗੇ ਹੈ।",
+        "path.near_left": "{name} {n} ਮੀਟਰ ਤੇ, ਖੱਬੇ ਪਾਸੇ ਹਟੋ।",
+        "path.near_right": "{name} {n} ਮੀਟਰ ਤੇ, ਸੱਜੇ ਪਾਸੇ ਹਟੋ।",
+        "path.near_blocked": "{name} {n} ਮੀਟਰ ਤੇ, ਰਸਤਾ ਬੰਦ ਹੈ।",
+        "path.stop": "ਰੁਕੋ! {name}।",
+        "path.stop_head": "ਰੁਕੋ! ਸਿਰ ਦੀ ਉਚਾਈ ਤੇ ਕੁਝ ਹੈ।",
+        "path.stop_drop": "ਰੁਕੋ! ਹੇਠਾਂ ਪੌੜੀਆਂ ਹਨ।",
+        "path.stop_vehicle": "ਰੁਕੋ! ਗੱਡੀ ਆ ਰਹੀ ਹੈ।",
+        "path.crowded": "ਅੱਗੇ ਭੀੜ ਵਾਲਾ ਰਸਤਾ ਹੈ, ਸੋਟੀ ਨਾਲ ਹੌਲੀ ਤੁਰੋ।",
+        "path.nothing": "ਮੈਨੂੰ ਅੱਗੇ ਕੁਝ ਨਹੀਂ ਦਿਸ ਰਿਹਾ। ਆਪਣੀ ਸੋਟੀ ਵਰਤਦੇ ਰਹੋ।",
+        "path.hold": "ਫ਼ੋਨ ਨੂੰ ਛਾਤੀ ਦੀ ਉਚਾਈ ਤੇ, ਸਾਹਮਣੇ ਵੱਲ ਫੜੋ।",
+        "path.dark": "ਹਨੇਰਾ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਸਿਰਫ਼ ਕੁਝ ਮੀਟਰ ਦੇਖ ਸਕਦਾ ਹਾਂ। ਆਪਣੀ ਸੋਟੀ ਵਰਤਦੇ ਰਹੋ।",
+        "path.slow": "ਇਹ ਫ਼ੋਨ ਹੌਲੀ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਸਿਰਫ਼ 10 ਮੀਟਰ ਤੱਕ ਚੇਤਾਵਨੀ ਦੇ ਸਕਦਾ ਹਾਂ।",
+        "path.hot": "ਫ਼ੋਨ ਬਹੁਤ ਗਰਮ ਹੈ। ਰਸਤੇ ਦੀ ਜਾਂਚ ਰੋਕ ਦਿੱਤੀ ਹੈ।",
+        "path.battery": "ਬੈਟਰੀ ਘੱਟ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਪੁੱਛਣ ਤੇ ਰਸਤਾ ਦੇਖਾਂਗਾ।",
+        "path.no_model": "ਇਸ ਫ਼ੋਨ ਤੇ ਰਸਤੇ ਦੀ ਜਾਂਚ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ।",
+        "path.camera_busy": "ਕੈਮਰਾ ਹੁਣ ਦਵਾਈ ਪੜ੍ਹ ਰਿਹਾ ਹੈ। ਉਸ ਤੋਂ ਬਾਅਦ ਫਿਰ ਪੁੱਛੋ।",
+        "path.unavailable": "ਇਹ ਫ਼ੋਨ ਰਸਤਾ ਨਹੀਂ ਜਾਂਚ ਸਕਦਾ।",
+        "path.offline": "ਰਸਤਾ ਦੇਖਣ ਲਈ ਮੈਨੂੰ ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ ਹੈ।",
+        "path.cloud_off": "ਰਸਤਾ ਦੇਖਣ ਲਈ ਕਲਾਉਡ ਮਦਦ ਚਾਹੀਦੀ ਹੈ। ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।",
+        "path.key_not_set": "ਸਰਵਰ ਤੇ ਰਸਤੇ ਦੀ ਜਾਂਚ ਸੈੱਟ ਨਹੀਂ ਹੈ।",
+        "path.down": "ਰਸਤੇ ਦੀ ਜਾਂਚ ਵਾਲੀ ਸੇਵਾ ਹੁਣ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੀ। ਆਪਣੀ ਸੋਟੀ ਵਰਤਦੇ ਰਹੋ।",
+        "path.slow_network": "ਕਨੈਕਸ਼ਨ ਬਹੁਤ ਹੌਲੀ ਹੈ, ਇਸ ਲਈ ਰਸਤਾ ਨਹੀਂ ਦੇਖ ਸਕਦਾ। ਆਪਣੀ ਸੋਟੀ ਵਰਤਦੇ ਰਹੋ।",
+        "path.rate_limited": "ਹੁਣੇ ਬਹੁਤ ਜ਼ਿਆਦਾ ਜਾਂਚਾਂ ਹੋ ਗਈਆਂ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+        "pathname.person": "ਵਿਅਕਤੀ",
+        "pathname.chair": "ਕੁਰਸੀ",
+        "pathname.table": "ਮੇਜ਼",
+        "pathname.bench": "ਬੈਂਚ",
+        "pathname.couch": "ਸੋਫ਼ਾ",
+        "pathname.door": "ਦਰਵਾਜ਼ਾ",
+        "pathname.stairs": "ਪੌੜੀਆਂ",
+        "pathname.box": "ਡੱਬਾ",
+        "pathname.bicycle": "ਸਾਈਕਲ",
+        "pathname.motorcycle": "ਮੋਟਰਸਾਈਕਲ",
+        "pathname.car": "ਕਾਰ",
+        "pathname.bus": "ਬੱਸ",
+        "pathname.truck": "ਟਰੱਕ",
+        "pathname.dog": "ਕੁੱਤਾ",
+        "pathname.cat": "ਬਿੱਲੀ",
+        "pathname.cow": "ਗਾਂ",
+        "pathname.tree": "ਰੁੱਖ",
+        "pathname.pole": "ਖੰਭਾ",
+        "pathname.sign": "ਬੋਰਡ",
+        "pathname.bin": "ਕੂੜੇਦਾਨ",
+        "pathname.plant": "ਪੌਦਾ",
+        "pathname.suitcase": "ਸੂਟਕੇਸ",
+        "pathname.wheelchair": "ਵ੍ਹੀਲਚੇਅਰ",
+        "pathname.something": "ਕੁਝ",
+        "pathphrase.look": "ਅੱਗੇ ਕੀ ਹੈ",
+        "pathphrase.walk_on": "ਤੁਰਨ ਵਾਲਾ ਮੋਡ ਚਾਲੂ ਕਰੋ",
+        "pathphrase.walk_off": "ਤੁਰਨ ਵਾਲਾ ਮੋਡ ਬੰਦ ਕਰੋ",
+        "pathphrase.again": "ਦੁਬਾਰਾ ਦੇਖੋ"
       };
     }
   });
@@ -1625,8 +2120,432 @@ var VoAICore = (() => {
         "aim.down": "இதை கீழே நகர்த்துங்கள்.",
         "aim.closer": "இதை அருகில் கொண்டு வாருங்கள்.",
         "aim.back": "இதை சற்று பின்னால் நகர்த்துங்கள்.",
-        "aim.steady": "அங்கேயே பிடியுங்கள்."
+        "aim.steady": "அங்கேயே பிடியுங்கள்.",
+        "path.walk_on": "நடை பயன்முறை இயக்கத்தில் உள்ளது. நீங்கள் நின்றாலோ முன்னால் என்ன இருக்கிறது என்று கேட்டாலோ வழியைப் பார்ப்பேன்.",
+        "path.walk_off": "நடை பயன்முறை அணைக்கப்பட்டது.",
+        "path.horizon": "சுமார் {n} மீட்டர் முன்னால் வழி அடைபட்டுள்ளது.",
+        "path.mid": "{name} சுமார் {n} மீட்டர் முன்னால் உள்ளது.",
+        "path.near_left": "{name} {n} மீட்டரில், இடப்பக்கம் நகருங்கள்.",
+        "path.near_right": "{name} {n} மீட்டரில், வலப்பக்கம் நகருங்கள்.",
+        "path.near_blocked": "{name} {n} மீட்டரில், வழி அடைபட்டுள்ளது.",
+        "path.stop": "நில்லுங்கள்! {name}.",
+        "path.stop_head": "நில்லுங்கள்! தலை உயரத்தில் ஏதோ உள்ளது.",
+        "path.stop_drop": "நில்லுங்கள்! கீழே படிகள் உள்ளன.",
+        "path.stop_vehicle": "நில்லுங்கள்! வாகனம் வருகிறது.",
+        "path.crowded": "முன்னால் கூட்டமான வழி, கோலுடன் மெதுவாக நடங்கள்.",
+        "path.nothing": "முன்னால் எனக்கு எதுவும் தெரியவில்லை. உங்கள் கோலைப் பயன்படுத்திக்கொண்டே இருங்கள்.",
+        "path.hold": "போனை மார்பு உயரத்தில், முன்னோக்கி பிடியுங்கள்.",
+        "path.dark": "இருட்டாக உள்ளது, அதனால் சில மீட்டர் மட்டுமே பார்க்க முடியும். உங்கள் கோலைப் பயன்படுத்திக்கொண்டே இருங்கள்.",
+        "path.slow": "இந்த போன் மெதுவாக உள்ளது, அதனால் 10 மீட்டர் வரை மட்டுமே எச்சரிக்க முடியும்.",
+        "path.hot": "போன் மிகவும் சூடாக உள்ளது. வழிச் சோதனை நிறுத்தப்பட்டது.",
+        "path.battery": "பேட்டரி குறைவாக உள்ளது, அதனால் நீங்கள் கேட்கும்போது மட்டுமே வழியைப் பார்ப்பேன்.",
+        "path.no_model": "இந்த போனில் வழிச் சோதனை நிறுவப்படவில்லை.",
+        "path.camera_busy": "கேமரா இப்போது மருந்தைப் படிக்கிறது. அது முடிந்ததும் மீண்டும் கேளுங்கள்.",
+        "path.unavailable": "இந்த போனால் வழியைச் சோதிக்க முடியாது.",
+        "path.offline": "வழியைப் பார்க்க எனக்கு இணையம் தேவை.",
+        "path.cloud_off": "வழியைப் பார்க்க கிளவுட் உதவி தேவை. அதை அமைப்புகளில் இயக்குங்கள்.",
+        "path.key_not_set": "சர்வரில் வழிச் சோதனை அமைக்கப்படவில்லை.",
+        "path.down": "வழிச் சோதனை சேவை இப்போது வேலை செய்யவில்லை. உங்கள் கோலைப் பயன்படுத்திக்கொண்டே இருங்கள்.",
+        "path.slow_network": "இணைப்பு மிகவும் மெதுவாக உள்ளது, அதனால் வழியைப் பார்க்க முடியவில்லை. உங்கள் கோலைப் பயன்படுத்திக்கொண்டே இருங்கள்.",
+        "path.rate_limited": "இப்போதுதான் அதிகமான சோதனைகள் நடந்தன. ஒரு நிமிடம் கழித்து மீண்டும் முயலுங்கள்.",
+        "pathname.person": "நபர்",
+        "pathname.chair": "நாற்காலி",
+        "pathname.table": "மேசை",
+        "pathname.bench": "பெஞ்ச்",
+        "pathname.couch": "சோபா",
+        "pathname.door": "கதவு",
+        "pathname.stairs": "படிகள்",
+        "pathname.box": "பெட்டி",
+        "pathname.bicycle": "சைக்கிள்",
+        "pathname.motorcycle": "மோட்டார் சைக்கிள்",
+        "pathname.car": "கார்",
+        "pathname.bus": "பேருந்து",
+        "pathname.truck": "லாரி",
+        "pathname.dog": "நாய்",
+        "pathname.cat": "பூனை",
+        "pathname.cow": "பசு",
+        "pathname.tree": "மரம்",
+        "pathname.pole": "கம்பம்",
+        "pathname.sign": "பலகை",
+        "pathname.bin": "குப்பைத் தொட்டி",
+        "pathname.plant": "செடி",
+        "pathname.suitcase": "சூட்கேஸ்",
+        "pathname.wheelchair": "சக்கர நாற்காலி",
+        "pathname.something": "ஏதோ",
+        "pathphrase.look": "முன்னால் என்ன இருக்கிறது|முன்னால் என்ன",
+        "pathphrase.walk_on": "நடை பயன்முறையை இயக்கு",
+        "pathphrase.walk_off": "நடை பயன்முறையை அணை",
+        "pathphrase.again": "மீண்டும் பார்"
       };
+    }
+  });
+
+  // src/haptics.js
+  function patternOf(name, count) {
+    if (name !== "count") return HAPTICS[name] ?? null;
+    if (!Number.isInteger(count) || count < 1 || count > MAX_TAPS) return null;
+    const [tap] = HAPTICS.count.pulses;
+    return pattern(Array.from({ length: count }, (_, i) => ({ ...tap, pauseMs: i === count - 1 ? 0 : tap.pauseMs })));
+  }
+  function quietly(act) {
+    try {
+      Promise.resolve(act()).catch(() => {
+      });
+    } catch {
+    }
+  }
+  async function play(ports, name, count) {
+    if (!ports.haptic || !patternOf(name, count)) return;
+    quietly(() => ports.haptic(name, count ? { count } : void 0));
+    await ports.sleep(lengthOf(name, count) + (BEFORE_SPEECH_MS[name] ?? SILENCE_MS));
+  }
+  var pulse, pattern, HAPTICS, MAX_TAPS, BEFORE_SPEECH_MS, SILENCE_MS, lengthOf, stop;
+  var init_haptics = __esm({
+    "src/haptics.js"() {
+      pulse = (ms, pauseMs = 0, strength = 0.7) => ({ ms, pauseMs, strength });
+      pattern = (pulses, repeat) => ({ pulses, ...repeat });
+      HAPTICS = {
+        listening_on: pattern([pulse(17, 0, 0.4), pulse(18, 0, 1)]),
+        listening_off: pattern([pulse(15, 0, 1), pulse(15, 0, 0.4)]),
+        tilted: pattern([pulse(20, 60), pulse(20)], { everyMs: 350 }),
+        centred: pattern([pulse(20)], { everyMs: 150, forMs: 1e3 }),
+        captured: pattern([pulse(50, 60), pulse(80)]),
+        working: pattern([pulse(20, 0, 0.3)], { everyMs: 600 }),
+        move: pattern([pulse(25)], { everyMs: 600 }),
+        distance: pattern([pulse(25)], { everyMs: 500 }),
+        turn_over: pattern([pulse(60, 80), pulse(60)]),
+        several: pattern([pulse(40, 80), pulse(40)]),
+        caution: pattern([pulse(100, 100), pulse(100, 100), pulse(100)]),
+        stuck: pattern([pulse(300)]),
+        expired: pattern([pulse(90, 70, 1), pulse(90, 70, 1), pulse(90, 70, 1), pulse(120, 0, 1)]),
+        count: pattern([pulse(40, 250)]),
+        // one tap; patternOf repeats it for each pill
+        // Path screen (obstacle-alerts): strengths are the source's amplitudes / 255. The core repeats mid and near itself.
+        path_clear: pattern([pulse(25, 0, 0.47)]),
+        path_mid: pattern([pulse(30, 0, 0.51)], { everyMs: 1500 }),
+        path_near: pattern([pulse(30, 0, 0.63)], { everyMs: 500 }),
+        path_danger: pattern([pulse(90, 70, 1), pulse(90, 70, 1), pulse(120, 0, 1)])
+      };
+      MAX_TAPS = 10;
+      BEFORE_SPEECH_MS = { expired: 450, path_danger: 450 };
+      SILENCE_MS = 120;
+      lengthOf = (name, count) => (patternOf(name, count)?.pulses ?? []).reduce((ms, p) => ms + p.ms + p.pauseMs, 0);
+      stop = (ports) => quietly(() => ports.stopHaptics?.());
+    }
+  });
+
+  // src/obstacles.js
+  function tierOf({ metres, plane, kind, approaching }) {
+    if (approaching) return "danger";
+    const high = plane === "head" || plane === "ground" || kind === "drop" || kind === "overhang";
+    if (metres < (high ? 4 : 3)) return "danger";
+    if (metres < 10) return "near";
+    if (metres < 15) return "mid";
+    return "horizon";
+  }
+  function stopLine(h) {
+    if (h.approaching) return { say: "path.stop_vehicle" };
+    if (h.kind === "drop") return { say: "path.stop_drop" };
+    if (h.kind === "overhang" || h.plane === "head") return { say: "path.stop_head" };
+    return { say: "path.stop", vars: { name: nameKey(h.label) } };
+  }
+  function tierLine(tier, h) {
+    const n = spokenMetres(h.metres);
+    if (tier === "horizon") return { say: "path.horizon", vars: { n } };
+    const name = nameKey(h.label);
+    if (tier === "mid") return { say: "path.mid", vars: { name, n } };
+    const id = h.free === "left" ? "path.near_left" : h.free === "right" ? "path.near_right" : "path.near_blocked";
+    return { say: id, vars: { name, n } };
+  }
+  function createPathWatch() {
+    let w = blankWindow();
+    const tell = (id, out) => {
+      if (w.told.has(id)) return;
+      w.told.add(id);
+      out.push({ say: `path.${id}` });
+    };
+    function frame({ t, why = "look", hazards = [], limits = {}, source = "device" }) {
+      const out = [];
+      w.why = why;
+      if (limits.pose) tell("hold", out);
+      if (limits.pocket && why === "look") tell("hold", out);
+      if (limits.dark) tell("dark", out);
+      if (limits.maxMetres) tell("slow", out);
+      const valid2 = (Array.isArray(hazards) ? hazards : []).filter((h2) => h2 && Number.isFinite(h2.metres) && h2.metres > 0 && h2.metres <= MAX_METRES);
+      w.frames.push(new Set(valid2.map((h2) => h2.track)));
+      if (w.frames.length > 3) w.frames.shift();
+      const counted = source === "cloud" ? valid2 : valid2.filter((h2) => w.frames.filter((f) => f.has(h2.track)).length >= 2);
+      for (const [id, track2] of w.tracks) if (t - track2.seen > FORGET_TRACK_MS) w.tracks.delete(id);
+      for (const h2 of counted) {
+        const raw = tierOf(h2);
+        let track2 = w.tracks.get(h2.track);
+        if (!track2) {
+          track2 = { tier: raw, far: null, stop: null, crowded: false, closer: true };
+          w.tracks.set(h2.track, track2);
+        } else if (RANK[raw] < RANK[track2.tier]) Object.assign(track2, { tier: raw, far: null, closer: true });
+        else if (RANK[raw] > RANK[track2.tier]) {
+          if (track2.far?.tier !== raw) track2.far = { tier: raw, since: t };
+          else if (t - track2.far.since >= FARTHER_AFTER_MS) Object.assign(track2, { tier: raw, far: null });
+        } else track2.far = null;
+        if (track2.tier !== "danger") track2.stop = null;
+        Object.assign(track2, { hazard: h2, seen: t });
+        if (!track2.crowded && ["mid", "near"].includes(track2.tier)) {
+          track2.crowded = true;
+          w.crowd.push(t);
+        }
+      }
+      w.crowd = w.crowd.filter((at2) => t - at2 <= CROWD.windowMs);
+      if (!counted.length) {
+        if (t - w.lastHazardAt >= CLEARED_AFTER_MS) {
+          out.push({ cue: null });
+          if (!w.clearTicked) {
+            w.clearTicked = true;
+            out.push({ cue: "path_clear" }, { view: { state: limits.pose ? "hold" : "watching", nearest: null } });
+          }
+        }
+        if (limits.pose && !out.some((a) => a.view)) out.push({ view: { state: "hold" } });
+        return out;
+      }
+      w.had = true;
+      w.lastHazardAt = t;
+      w.clearTicked = false;
+      const [nearest] = counted.map((h2) => ({ h: h2, track: w.tracks.get(h2.track) })).sort((a, b) => RANK[a.track.tier] - RANK[b.track.tier] || a.h.metres - b.h.metres);
+      const { h, track } = nearest;
+      const tier = track.tier;
+      out.push({ view: { state: "watching", nearest: { name: nameKey(h.label), metres: spokenMetres(h.metres), tier, side: h.side ?? "centre" } } });
+      if (tier === "danger") {
+        const again = track.stop && h.metres <= track.stop.metres - STOP_AGAIN.closerBy && t - track.stop.t >= STOP_AGAIN.afterMs;
+        if (!track.stop || again) {
+          track.stop = { t, metres: h.metres };
+          out.push({ ...stopLine(h), urgent: true });
+        }
+        out.push({ cue: null });
+      } else if (w.crowd.length > CROWD.more && t - w.lastCrowded >= CROWD.repeatMs && tier !== "horizon") {
+        w.lastCrowded = t;
+        w.holdUntil = t + CROWD.holdMs;
+        out.push({ say: "path.crowded" }, { cue: null });
+      } else if (t < w.holdUntil && tier !== "horizon") {
+        out.push({ cue: null });
+      } else {
+        if (track.closer || t - (w.lastSay[tier] ?? -Infinity) >= SAY_GAP_MS[tier]) {
+          w.lastSay[tier] = t;
+          out.push(tierLine(tier, h));
+        }
+        out.push(CUE[tier] ? { cue: CUE[tier][0], everyMs: CUE[tier][1] } : { cue: null });
+      }
+      w.alerted = true;
+      for (const tr of w.tracks.values()) tr.closer = false;
+      return out;
+    }
+    function end({ why = w.why, reason = "done" } = {}) {
+      const out = [{ cue: null }];
+      if (reason === "done" && !w.had) {
+        out.push({ cue: "path_clear" });
+        if (why === "look") out.push({ say: "path.nothing" });
+      } else if (reason === "pose" || reason === "pocket" && why === "look") tell("hold", out);
+      else if (REASONS.has(reason)) tell(reason, out);
+      else if (reason === "off") tell("key_not_set", out);
+      out.push({ view: { state: reason === "hot" ? "paused" : "resting", nearest: null } });
+      w = blankWindow();
+      return out;
+    }
+    const reset = () => {
+      w = blankWindow();
+    };
+    return { frame, end, reset };
+  }
+  var RANK, SAY_GAP_MS, CUE, MAX_METRES, FARTHER_AFTER_MS, CLEARED_AFTER_MS, FORGET_TRACK_MS, CROWD, STOP_AGAIN, REASONS, NAMES, nameKey, spokenMetres, blankWindow;
+  var init_obstacles = __esm({
+    "src/obstacles.js"() {
+      RANK = { danger: 0, near: 1, mid: 2, horizon: 3 };
+      SAY_GAP_MS = { horizon: 8e3, mid: 5e3, near: 3e3 };
+      CUE = { mid: ["path_mid", 1500], near: ["path_near", 500] };
+      MAX_METRES = 20;
+      FARTHER_AFTER_MS = 1e3;
+      CLEARED_AFTER_MS = 1e3;
+      FORGET_TRACK_MS = 5e3;
+      CROWD = { more: 5, windowMs: 15e3, holdMs: 5e3, repeatMs: 3e4 };
+      STOP_AGAIN = { closerBy: 0.5, afterMs: 2e3 };
+      REASONS = /* @__PURE__ */ new Set(["hot", "battery", "no_model", "camera_busy", "offline", "cloud_off", "key_not_set", "down", "slow_network", "rate_limited"]);
+      NAMES = {
+        person: "person",
+        man: "person",
+        woman: "person",
+        boy: "person",
+        girl: "person",
+        child: "person",
+        chair: "chair",
+        table: "table",
+        desk: "table",
+        "coffee table": "table",
+        bench: "bench",
+        couch: "couch",
+        sofa: "couch",
+        door: "door",
+        stairs: "stairs",
+        box: "box",
+        bicycle: "bicycle",
+        motorcycle: "motorcycle",
+        car: "car",
+        van: "car",
+        taxi: "car",
+        bus: "bus",
+        truck: "truck",
+        dog: "dog",
+        cat: "cat",
+        cow: "cow",
+        cattle: "cow",
+        tree: "tree",
+        "street light": "pole",
+        "traffic light": "pole",
+        "parking meter": "pole",
+        "fire hydrant": "pole",
+        pole: "pole",
+        "traffic sign": "sign",
+        "stop sign": "sign",
+        "waste container": "bin",
+        flowerpot: "plant",
+        houseplant: "plant",
+        "potted plant": "plant",
+        suitcase: "suitcase",
+        wheelchair: "wheelchair"
+      };
+      nameKey = (label) => NAMES[String(label ?? "").trim().toLowerCase()] ?? "something";
+      spokenMetres = (m) => m >= 10 ? 5 * Math.round(m / 5) : Math.max(1, Math.floor(m));
+      blankWindow = () => ({
+        frames: [],
+        tracks: /* @__PURE__ */ new Map(),
+        lastSay: {},
+        crowd: [],
+        holdUntil: -Infinity,
+        lastCrowded: -Infinity,
+        told: /* @__PURE__ */ new Set(),
+        had: false,
+        alerted: false,
+        lastHazardAt: -Infinity,
+        clearTicked: true,
+        why: "look"
+      });
+    }
+  });
+
+  // src/path-live.js
+  var path_live_exports = {};
+  __export(path_live_exports, {
+    createPathLive: () => createPathLive
+  });
+  function createPathLive(hub, text) {
+    const { ports, state } = hub;
+    const watch = createPathWatch();
+    let why = null;
+    let cue = null;
+    let lastFrameAt = -Infinity;
+    let speaking = 0;
+    let held = null;
+    const onPath = () => state.view.screen === "path";
+    const showPath = (patch) => onPath() && hub.update({ path: { ...state.view.path, ...patch } });
+    function stopCue() {
+      cue?.cancel?.();
+      cue = null;
+    }
+    function tick() {
+      if (!cue) return;
+      if (ports.now() - lastFrameAt > CUE_STOPS_AFTER_MS || !onPath()) return stopCue();
+      if (!speaking && !hub.busyNow()) play(ports, cue.name);
+      cue.cancel = ports.timer(cue.everyMs, tick);
+    }
+    function startCue(name, everyMs) {
+      if (cue?.name === name) return;
+      stopCue();
+      if (!everyMs) {
+        if (!speaking && !hub.busyNow()) play(ports, name);
+        return;
+      }
+      cue = { name, everyMs, cancel: null };
+      tick();
+    }
+    async function sayPath(id, vars, { urgent = false } = {}) {
+      const line = text(id, vars);
+      showPath({ said: line });
+      speaking += 1;
+      try {
+        if (urgent) {
+          stopCue();
+          ports.stopSpeaking();
+          await play(ports, "path_danger");
+        }
+        return await ports.say(line, state.lang);
+      } finally {
+        speaking -= 1;
+      }
+    }
+    async function carryOut(actions) {
+      for (const action of actions) {
+        if (action.view) {
+          const { nearest } = action.view;
+          showPath(nearest ? { ...action.view, nearest: { ...nearest, name: text(`pathname.${nearest.name}`) } } : action.view);
+        } else if ("cue" in action) {
+          if (action.cue === null) stopCue();
+          else startCue(action.cue, action.everyMs);
+        } else if (action.say) {
+          if (action.urgent && hub.busyNow()) held = action;
+          else if (action.urgent) await sayPath(action.say, action.vars, { urgent: true });
+          else if (!speaking && !hub.busyNow()) sayPath(action.say, action.vars);
+        }
+      }
+    }
+    function leaving() {
+      if (!why) return;
+      why = null;
+      held = null;
+      stopCue();
+      stop(ports);
+      watch.reset();
+      Promise.resolve().then(() => ports.watchPath?.("walk_off")).catch(() => {
+      });
+    }
+    async function start(mode, turn) {
+      const sayNow = (id) => hub.sayText(text(id));
+      if (!onPath()) hub.show({ screen: "path", path: { state: "watching", nearest: null, said: null } });
+      why = mode === "walk_on" ? "walk" : "look";
+      watch.reset();
+      let ok = false;
+      try {
+        ok = await ports.watchPath(mode);
+      } catch {
+        ok = false;
+      }
+      if (hub.stale(turn) || !onPath()) return void 0;
+      if (!ok) {
+        showPath({ state: "resting" });
+        return sayNow("path.unavailable");
+      }
+      if (mode === "walk_on") return sayNow("path.walk_on");
+      return void 0;
+    }
+    function frame(input = {}) {
+      if (!onPath() || !why) return Promise.resolve();
+      lastFrameAt = ports.now();
+      const t = Number.isFinite(input.t) ? input.t : lastFrameAt;
+      return carryOut(watch.frame({ ...input, t, why: input.why ?? why }));
+    }
+    function end(input = {}) {
+      if (!onPath() || !why) return Promise.resolve();
+      return carryOut(watch.end({ why: input.why ?? why, reason: input.reason ?? "done" }));
+    }
+    async function flushHeld() {
+      const action = held;
+      held = null;
+      if (action && onPath()) await sayPath(action.say, action.vars, { urgent: true });
+    }
+    return { start, frame, end, leaving, flushHeld, held: () => Boolean(held) };
+  }
+  var CUE_STOPS_AFTER_MS;
+  var init_path_live = __esm({
+    "src/path-live.js"() {
+      init_haptics();
+      init_obstacles();
+      CUE_STOPS_AFTER_MS = 2e3;
     }
   });
 
@@ -2814,7 +3733,64 @@ var VoAICore = (() => {
     "aim.down": "Move it down.",
     "aim.closer": "Bring it closer.",
     "aim.back": "Move it back a little.",
-    "aim.steady": "Hold it there."
+    "aim.steady": "Hold it there.",
+    "path.walk_on": "Walking mode is on. I'll check the path when you stop, or when you ask what's ahead.",
+    "path.walk_off": "Walking mode is off.",
+    "path.horizon": "Path blocked about {n} metres ahead.",
+    "path.mid": "{name} about {n} metres ahead.",
+    "path.near_left": "{name} {n} metres, step left.",
+    "path.near_right": "{name} {n} metres, step right.",
+    "path.near_blocked": "{name} {n} metres, path blocked.",
+    "path.stop": "Stop! {name}.",
+    "path.stop_head": "Stop! Something at head height.",
+    "path.stop_drop": "Stop! Steps down.",
+    "path.stop_vehicle": "Stop! Vehicle approaching.",
+    "path.crowded": "Crowded path ahead, walk slowly with your cane.",
+    "path.nothing": "I don't see anything ahead. Keep using your cane.",
+    "path.hold": "Hold the phone at chest level, facing forward.",
+    "path.dark": "It's dark, so I can only see a few metres. Keep using your cane.",
+    "path.slow": "This phone is slow, so I can only warn up to 10 metres.",
+    "path.hot": "The phone is too hot. Path checks are paused.",
+    "path.battery": "Battery is low, so I check the path only when you ask.",
+    "path.no_model": "Path checks aren't installed on this phone.",
+    "path.camera_busy": "The camera is reading a medicine. Ask again when it's done.",
+    "path.unavailable": "This phone can't check the path.",
+    "path.offline": "I need the internet to check the path.",
+    "path.cloud_off": "Checking the path uses cloud help. Turn it on in settings to use it.",
+    "path.key_not_set": "Path checks are not set up on the server.",
+    "path.down": "The path check service isn't working right now. Keep using your cane.",
+    "path.slow_network": "The connection is too slow to check the path. Keep using your cane.",
+    "path.rate_limited": "Too many path checks just now. Try again in a minute.",
+    "pathname.person": "Person",
+    "pathname.chair": "Chair",
+    "pathname.table": "Table",
+    "pathname.bench": "Bench",
+    "pathname.couch": "Sofa",
+    "pathname.door": "Door",
+    "pathname.stairs": "Stairs",
+    "pathname.box": "Box",
+    "pathname.bicycle": "Bicycle",
+    "pathname.motorcycle": "Motorcycle",
+    "pathname.car": "Car",
+    "pathname.bus": "Bus",
+    "pathname.truck": "Truck",
+    "pathname.dog": "Dog",
+    "pathname.cat": "Cat",
+    "pathname.cow": "Cow",
+    "pathname.tree": "Tree",
+    "pathname.pole": "Pole",
+    "pathname.sign": "Sign board",
+    "pathname.bin": "Dustbin",
+    "pathname.plant": "Plant",
+    "pathname.suitcase": "Suitcase",
+    "pathname.wheelchair": "Wheelchair",
+    "pathname.something": "Something",
+    // Whole sentences that start or stop a path check ('|' between them), compared after clean(). Each language's own
+    // script is in its reply text, loaded when the user speaks it; English and romanised forms are here.
+    "pathphrase.look": "what's ahead|what is ahead|whats ahead|anything ahead|is anything ahead|anything in my way|is anything in my way|what's in my way|what is in my way|check the path|check my path|check path|aage kya hai|age kya hai|rasta dekho|mundu emundi|mundu emundhi|daari chudu|dari chudu|munde enide|daari nodu",
+    "pathphrase.walk_on": "start walking mode|open walking mode|walking mode on|turn on walking mode|switch on walking mode|walking mode|walking mode chalu karo|walking mode on cheyyi|walking mode on maadu",
+    "pathphrase.walk_off": "stop walking mode|walking mode off|turn off walking mode|switch off walking mode|close walking mode|exit walking mode|walking mode band karo|walking mode off cheyyi|walking mode off maadu",
+    "pathphrase.again": "check again|look again|again|once more|phir se dekho|malli chudu|matte nodu"
   };
   var TEMPLATES = { en };
   var LAZY = {
@@ -3187,7 +4163,7 @@ var VoAICore = (() => {
   var isMedicalAdvice = (text) => MEDICAL_ADVICE.test(text);
 
   // src/contract.js
-  var SCREENS = ["1", "1b", "reading", "2", "3", "4", "5", "5b", "5c", "5d", "6"];
+  var SCREENS = ["1", "1b", "reading", "2", "3", "4", "5", "5b", "5c", "5d", "6", "path"];
   var blankView = (lang = "en") => ({
     screen: "1",
     lang,
@@ -3210,7 +4186,9 @@ var VoAICore = (() => {
   function checkView(view) {
     const problems = [];
     const expected = Object.keys(blankView()).sort().join();
-    if (Object.keys(view).sort().join() !== expected) problems.push(`keys: ${Object.keys(view).sort().join()}`);
+    const keys = Object.keys(view).filter((k) => !(k === "path" && view.screen === "path"));
+    if (keys.sort().join() !== expected) problems.push(`keys: ${Object.keys(view).sort().join()}`);
+    if (view.screen === "path" && !view.path) problems.push("path");
     if (!SCREENS.includes(view.screen)) problems.push("screen");
     if (!Object.keys(LANGUAGES).includes(view.lang)) problems.push("lang");
     if (!["ok", "warn", "blur", "emergency"].includes(view.tone)) problems.push("tone");
@@ -3222,49 +4200,11 @@ var VoAICore = (() => {
     return problems;
   }
 
-  // src/haptics.js
-  var pulse = (ms, pauseMs = 0, strength = 0.7) => ({ ms, pauseMs, strength });
-  var pattern = (pulses, repeat) => ({ pulses, ...repeat });
-  var HAPTICS = {
-    listening_on: pattern([pulse(17, 0, 0.4), pulse(18, 0, 1)]),
-    listening_off: pattern([pulse(15, 0, 1), pulse(15, 0, 0.4)]),
-    tilted: pattern([pulse(20, 60), pulse(20)], { everyMs: 350 }),
-    centred: pattern([pulse(20)], { everyMs: 150, forMs: 1e3 }),
-    captured: pattern([pulse(50, 60), pulse(80)]),
-    working: pattern([pulse(20, 0, 0.3)], { everyMs: 600 }),
-    move: pattern([pulse(25)], { everyMs: 600 }),
-    distance: pattern([pulse(25)], { everyMs: 500 }),
-    turn_over: pattern([pulse(60, 80), pulse(60)]),
-    several: pattern([pulse(40, 80), pulse(40)]),
-    caution: pattern([pulse(100, 100), pulse(100, 100), pulse(100)]),
-    stuck: pattern([pulse(300)]),
-    expired: pattern([pulse(90, 70, 1), pulse(90, 70, 1), pulse(90, 70, 1), pulse(120, 0, 1)]),
-    count: pattern([pulse(40, 250)])
-    // one tap; patternOf repeats it for each pill
-  };
-  var MAX_TAPS = 10;
-  var BEFORE_SPEECH_MS = { expired: 450 };
-  var SILENCE_MS = 120;
-  function patternOf(name, count) {
-    if (name !== "count") return HAPTICS[name] ?? null;
-    if (!Number.isInteger(count) || count < 1 || count > MAX_TAPS) return null;
-    const [tap] = HAPTICS.count.pulses;
-    return pattern(Array.from({ length: count }, (_, i) => ({ ...tap, pauseMs: i === count - 1 ? 0 : tap.pauseMs })));
-  }
-  var lengthOf = (name, count) => (patternOf(name, count)?.pulses ?? []).reduce((ms, p) => ms + p.ms + p.pauseMs, 0);
-  function quietly(act) {
-    try {
-      Promise.resolve(act()).catch(() => {
-      });
-    } catch {
-    }
-  }
-  async function play(ports, name, count) {
-    if (!ports.haptic || !patternOf(name, count)) return;
-    quietly(() => ports.haptic(name, count ? { count } : void 0));
-    await ports.sleep(lengthOf(name, count) + (BEFORE_SPEECH_MS[name] ?? SILENCE_MS));
-  }
-  var stop = (ports) => quietly(() => ports.stopHaptics?.());
+  // src/assistant.js
+  init_haptics();
+
+  // src/turns.js
+  init_haptics();
 
   // src/label.js
   var MIN_SCORE = 0.6;
@@ -3636,6 +4576,7 @@ var VoAICore = (() => {
         if (turn === state.turn) {
           busy = null;
           state.warning = null;
+          if (hub.pathHeld?.()) await hub.flushHeld();
           await next();
         }
       }
@@ -3725,7 +4666,7 @@ var VoAICore = (() => {
       if (moving === turn) moving = null;
     }
     const otherVoice = () => Boolean(asking()?.speaker && heard && heard !== asking().speaker);
-    return { hear, whileBusy, moveWait, dropQueue, heardOut, otherVoice, questionsWaiting: () => questionsQueue.length > 0 };
+    return { hear, whileBusy, moveWait, dropQueue, heardOut, otherVoice, questionsWaiting: () => questionsQueue.length > 0, busyNow: () => busy === state.turn };
   }
 
   // src/agent.js
@@ -4286,6 +5227,75 @@ var VoAICore = (() => {
     return { shelfEntries, shelfQuestion, sayUnseen };
   }
 
+  // src/path-phrases.js
+  var EVERYWHERE = { "pathphrase.look": "look", "pathphrase.walk_on": "walk_on", "pathphrase.walk_off": "walk_off" };
+  var ON_PATH = { "pathphrase.again": "look" };
+  var built = /* @__PURE__ */ new WeakMap();
+  var phrases = (table, key) => String(table[key] ?? "").split("|").map(clean).filter(Boolean);
+  function tablesOf(table) {
+    if (!built.has(table)) {
+      const map = (keys) => new Map(Object.entries(keys).flatMap(([key, mode]) => phrases(table, key).map((p) => [p, mode])));
+      built.set(table, { everywhere: map(EVERYWHERE), here: map(ON_PATH) });
+    }
+    return built.get(table);
+  }
+  function pathRequest(text, screen) {
+    const t = clean(text);
+    if (!t) return null;
+    for (const table of Object.values(TEMPLATES)) {
+      const { everywhere, here } = tablesOf(table);
+      const mode = everywhere.get(t) ?? (screen === "path" ? here.get(t) : void 0);
+      if (mode) return mode;
+    }
+    return null;
+  }
+
+  // src/path-session.js
+  var CAMERA_IN_USE = ["reading", "2", "5", "5b", "5c"];
+  function createPathSession(hub) {
+    const { ports, state } = hub;
+    let live = null;
+    const text = (id, vars = {}) => {
+      const slots = { ...vars };
+      if (slots.name) slots.name = render({ id: `pathname.${slots.name}` }, state.lang);
+      return render({ id, slots }, state.lang);
+    };
+    const pathMode = (said) => pathRequest(said, state.view.screen);
+    function offPath(view) {
+      delete view.path;
+      if (state.view.screen === "path") live?.leaving();
+    }
+    async function pathTurn(said, turn) {
+      const mode = pathMode(said);
+      hub.remember("user", said);
+      const sayNow = (id) => hub.sayText(text(id));
+      if (mode === "walk_off") {
+        hub.dropQueue();
+        if (state.view.screen === "path") hub.show({ screen: "1" }, { remember: false });
+        return sayNow("path.walk_off");
+      }
+      if (!ports.watchPath) return sayNow("path.unavailable");
+      if (state.task || !state.view.final && CAMERA_IN_USE.includes(state.view.screen)) {
+        await sayNow("path.camera_busy");
+        if (state.task && !hub.stale(turn)) return hub.retry(state.task, turn);
+        return void 0;
+      }
+      hub.dropQueue();
+      live ??= (await Promise.resolve().then(() => (init_path_live(), path_live_exports))).createPathLive(hub, text);
+      if (hub.stale(turn)) return void 0;
+      return live.start(mode, turn);
+    }
+    return {
+      pathMode,
+      pathTurn,
+      offPath,
+      pathFrame: (input = {}) => live ? live.frame(input) : Promise.resolve(),
+      pathEnd: (input = {}) => live ? live.end(input) : Promise.resolve(),
+      flushHeld: () => live?.flushHeld(),
+      pathHeld: () => Boolean(live?.held())
+    };
+  }
+
   // src/assistant.js
   var MEMORY_SIZE = 20;
   var TASK_SCREENS = ["reading", "2", "3", "4", "5", "5b", "5c"];
@@ -4361,7 +5371,8 @@ var VoAICore = (() => {
     const today = () => ports.today();
     function show(patch, { remember: remember2 = true } = {}) {
       const view = { ...blankView(state.lang), ...patch, lang: state.lang };
-      if (remember2 && view.screen !== state.view.screen && !["1b", "5d", "reading"].includes(state.view.screen)) state.history.push(state.view);
+      if (view.screen !== "path") hub.offPath(view);
+      if (remember2 && view.screen !== state.view.screen && !["1b", "5d", "reading", "path"].includes(state.view.screen)) state.history.push(state.view);
       state.view = view;
       ports.onView({ ...view });
     }
@@ -4395,7 +5406,7 @@ var VoAICore = (() => {
     };
     const agentOn = () => Boolean(ports.agent) && state.agentDownTurn !== state.turn;
     const hub = { ports, state, stale, today, show, update, remember, sayText, sayCued, agentOn };
-    Object.assign(hub, createAgentClient(hub), createLabelSession(hub), createOffers(hub), createRiskCheck(hub), createTaskFlows(hub), createShelfAnswers(hub));
+    Object.assign(hub, createAgentClient(hub), createLabelSession(hub), createOffers(hub), createRiskCheck(hub), createTaskFlows(hub), createShelfAnswers(hub), createPathSession(hub));
     const { askRisk, capture, countInBackground, countOnce, decide, labelNow, newStrip, noteTold, offerNext, prompt, readAll, readWithBudget, glance, readyOffer, remembered, rememberedCount, repeatRisk, resumeTask, retry, sayUnseen, shelfQuestion, speak, takePhoto, words: words2 } = hub;
     function look(asked) {
       if (OWN_CAMERA.includes(state.view.screen) && !state.view.final) return;
@@ -4664,7 +5675,7 @@ var VoAICore = (() => {
       if (name === "stop") {
         state.task = null;
         state.offer = null;
-        if (OWN_CAMERA.includes(state.view.screen) || state.view.screen === "reading") show({ screen: "1" }, { remember: false });
+        if (OWN_CAMERA.includes(state.view.screen) || ["reading", "path"].includes(state.view.screen)) show({ screen: "1" }, { remember: false });
         return;
       }
       if (name === "start_over") {
@@ -4761,6 +5772,7 @@ var VoAICore = (() => {
         }
         if (notice.length) state.notice = [state.notice, renderSegments(notice, state.lang)].filter(Boolean).join(" ");
       }
+      if (!urgent2 && hub.pathMode(said)) return hub.pathTurn(said, turn);
       const decision = urgent2 || !said ? null : await decide(said);
       state.heard = said;
       remember("user", said);
@@ -4829,7 +5841,9 @@ var VoAICore = (() => {
       allowCloud,
       say: (id) => state.warning === state.turn ? Promise.resolve() : speak([seg2(id)]),
       view: () => state.view,
-      memorySize: () => state.memory.length
+      memorySize: () => state.memory.length,
+      pathFrame: hub.pathFrame,
+      pathEnd: hub.pathEnd
     };
   }
 
@@ -4860,6 +5874,9 @@ var VoAICore = (() => {
       onChange(shown);
     };
   }
+
+  // src/index.js
+  init_haptics();
 
   // src/echo.js
   function isEcho(heard, speaking) {
