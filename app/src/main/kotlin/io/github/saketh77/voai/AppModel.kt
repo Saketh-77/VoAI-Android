@@ -496,7 +496,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private suspend fun guideAim() {
         if (!haptics.supported || !cameraOn) return
         while (speaker.speaking) delay(100)
-        aim.run(camera, every = { patterns[it]?.everyMs }, cue = ::cue, lost = { session?.launch { engine?.say("aim.hint") } })
+        aim.run(camera, every = { patterns[it]?.everyMs }, cue = ::cue, lost = { session?.launch { engine?.say("aim.hint") } }, say = { id -> session?.launch { engine?.say(id) } })
     }
 
     /** Repeats until the reading is done. */
@@ -560,6 +560,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             record("""{"stage":"capture","durationMs":${now() - started},"detail":{"aimMs":${started - aiming},"picturesMs":${taken - started},"readMs":${now() - taken}}}""")
             return JsonObject(seen + mapOf("quality" to json.encodeToJsonElement(Quality.serializer(), photos.quality), "frontCamera" to JsonPrimitive(false))).toString()
         } finally {
+            camera.setZoom(1.0) // aiming may have zoomed in for a far strip
             working?.cancel()
             haptics.stop()
             notices -= "reading"

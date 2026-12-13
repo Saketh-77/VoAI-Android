@@ -1,7 +1,7 @@
 # Design: core-bridge
 
 ## Context
-The app pins `VoAI-core` v1.5.0, the same release as iOS. It publishes `voai-core.js`, one script that defines `VoAICore`, and `SHA256SUMS`. It needs ES2022, Unicode property patterns and `Intl` (list, date and relative-time formats in Indian locales), and has no DOM, network or timers.
+The app pins `VoAI-core` v1.6.0, the same release as iOS. It publishes `voai-core.js`, one script that defines `VoAICore`, and `SHA256SUMS`. It needs ES2022, Unicode property patterns and `Intl` (list, date and relative-time formats in Indian locales), and has no DOM, network or timers.
 
 ## Design decisions
 
