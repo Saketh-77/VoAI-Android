@@ -2,6 +2,7 @@
 package io.github.saketh77.voai
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 class Haptics(context: Context, private val scope: CoroutineScope) {
     @Suppress("DEPRECATION") // the newer service needs Android 12
     private val motor = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+    private val usage = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).build()
     private val gate = CueGate()
     private var later: Job? = null // a cue waiting for the silence after speech
 
@@ -35,7 +37,9 @@ class Haptics(context: Context, private val scope: CoroutineScope) {
         // Each pulse, then its silence. A phone without strength control plays every pulse at full.
         val timings = pulses.flatMap { listOf(it.ms.toLong(), it.pauseMs.toLong()) }.toLongArray()
         val strengths = pulses.flatMap { listOf((it.strength * 255).roundToInt().coerceIn(1, 255), 0) }.toIntArray()
-        runCatching { motor?.vibrate(VibrationEffect.createWaveform(timings, strengths, -1)) } // a cue that fails changes nothing that is said or shown
+        // Sent as accessibility feedback, so that battery saver or muted touch vibration does not drop it.
+        @Suppress("DEPRECATION") // the newer call needs Android 13
+        runCatching { motor?.vibrate(VibrationEffect.createWaveform(timings, strengths, -1), usage) } // a cue that fails changes nothing that is said or shown
     }
 
     /** Waits until the microphone or the voice may start. */

@@ -1,6 +1,7 @@
 // One screen per screen of the core's View. Every fact and sentence comes from the View or the core's screen text.
 package io.github.saketh77.voai
 
+import androidx.activity.compose.BackHandler
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -49,6 +50,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -70,7 +72,9 @@ fun VoAIScreen(model: AppModel) {
     MaterialTheme(colorScheme = colours) {
         Surface(Modifier.fillMaxSize()) {
             Column(
-                Modifier.safeDrawingPadding().padding(16.dp).pointerInput(Unit) { detectTapGestures { model.wake() } },
+                Modifier.safeDrawingPadding().padding(16.dp).pointerInput(Unit) { detectTapGestures { model.wake() } }
+                    // TalkBack's double tap is not a touch: offer it the same, only while muted.
+                    .then(if (model.resting) Modifier.semantics { onClick { model.wake(); true } } else Modifier),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (model.failed) {
@@ -90,6 +94,9 @@ private fun ColumnScope.Content(model: AppModel) {
     val name = view?.screen ?: "1"
     fun text(key: String, values: Map<String, String> = emptyMap()) =
         values.entries.fold(model.strings[key].orEmpty()) { result, (placeholder, value) -> result.replace("{$placeholder}", value) }
+
+    // Android's back button and gesture go back inside the app, as its own back button does; from home they leave.
+    BackHandler(enabled = name != "1") { model.command("back") }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text("VoAI", Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -144,7 +151,7 @@ private fun Body(model: AppModel, view: CoreView?, name: String, text: (String, 
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val label = t("micLabel")
             IconButton(model::microphone, Modifier.size(140.dp).background(Accent.copy(alpha = 0.15f), CircleShape)) {
-                Icon(painterResource(R.drawable.ic_mic), label, Modifier.size(56.dp), tint = if (model.listening) Accent else MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(painterResource(if (model.listening) R.drawable.ic_mic else R.drawable.ic_mic_outline), label, Modifier.size(56.dp), tint = if (model.listening) Accent else MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(t(if (model.resting) "muted" else "waiting"), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         }

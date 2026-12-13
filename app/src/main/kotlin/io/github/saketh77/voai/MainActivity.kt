@@ -2,6 +2,7 @@ package io.github.saketh77.voai
 
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -23,9 +24,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // bar icons that follow the light or dark screen
         super.onCreate(savedInstanceState)
+        volumeControlStream = AudioManager.STREAM_MUSIC // the volume keys set how loud the replies are
         model.allowed = { name ->
             asking.withLock {
                 if (checkSelfPermission(name) == PackageManager.PERMISSION_GRANTED) return@withLock true
+                model.explain(name)
                 val reply = CompletableDeferred<Boolean>()
                 answer = reply
                 permission.launch(name)

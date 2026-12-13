@@ -69,6 +69,23 @@ class SensesTest {
         }
     }
 
+    @Test fun aCallWaitsForTheSentenceThatFollowsIt() {
+        val dialled = mutableListOf<String>()
+        val call = HeldCall { dialled.add(it) }
+        val earlier = call.waiting() // a sentence already being said
+        call.hold("108")
+        call.release(earlier) // cut off by the emergency: the dialler stays closed
+        assertEquals(emptyList<String>(), dialled)
+        val instructions = call.waiting()
+        call.release(instructions)
+        call.release(instructions)
+        assertEquals(listOf("108"), dialled)
+        call.hold("108")
+        call.drop() // the person pressed the button, or left
+        call.release("108")
+        assertEquals(1, dialled.size)
+    }
+
     @Test fun settingsAreKeptAndCloudHelpStartsOff() {
         assertFalse(AppSettings.decode(null).cloudHelp)
         val settings = AppSettings(speechRate = 1.25, cloudHelp = true)

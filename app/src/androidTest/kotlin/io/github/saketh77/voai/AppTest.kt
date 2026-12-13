@@ -26,5 +26,11 @@ class AppTest {
         app.waitUntilAtLeastOneExists(hasText("Speaking speed", substring = true), 10_000)
         app.onNodeWithContentDescription("Start over").performClick()
         app.waitUntilDoesNotExist(hasText("Speaking speed", substring = true), 10_000)
+        // Android's own back leaves a screen of the app, not the app.
+        app.onNodeWithContentDescription("Settings").performClick()
+        app.waitUntilAtLeastOneExists(hasText("Speaking speed", substring = true), 10_000)
+        app.runOnUiThread { app.activity.onBackPressedDispatcher.onBackPressed() }
+        app.waitUntilDoesNotExist(hasText("Speaking speed", substring = true), 10_000)
+        app.onNodeWithContentDescription("Settings").assertExists()
     }
 }

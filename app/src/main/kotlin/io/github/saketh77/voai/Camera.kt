@@ -7,11 +7,13 @@ import android.util.Size
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.Executors
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CompletableDeferred
@@ -23,12 +25,15 @@ class Camera(private val context: Context) {
     private val worker = Executors.newSingleThreadExecutor()
     private var provider: ProcessCameraProvider? = null
     private var camera: androidx.camera.core.Camera? = null
-    @Volatile private var wanted: CompletableDeferred<Bitmap>? = null
-    private val preview = Preview.Builder().build()
+    private val waiting = ConcurrentLinkedQueue<CompletableDeferred<Bitmap>>()
+    // 16:9, as on iOS: the core's and the aim's limits were tried against that shape.
+    private val wide = AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY
+    private val preview = Preview.Builder().setResolutionSelector(ResolutionSelector.Builder().setAspectRatioStrategy(wide).build()).build()
     private val analysis = ImageAnalysis.Builder()
         .setResolutionSelector(
             // Small stamped dates need the pixels.
             ResolutionSelector.Builder()
+                .setAspectRatioStrategy(wide)
                 .setResolutionStrategy(ResolutionStrategy(Size(1920, 1080), ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER))
                 .build(),
         )
@@ -39,8 +44,10 @@ class Camera(private val context: Context) {
             // A frame is turned into a picture only when one is asked for.
             analysis.setAnalyzer(worker) { image ->
                 image.use {
-                    val asked = wanted
-                    if (asked != null && !asked.isCompleted) asked.complete(turned(it.toBitmap(), it.imageInfo.rotationDegrees))
+                    if (waiting.isNotEmpty()) {
+                        val picture = turned(it.toBitmap(), it.imageInfo.rotationDegrees)
+                        while (true) (waiting.poll() ?: break).complete(picture)
+                    }
                 }
             }
         }
@@ -71,15 +78,15 @@ class Camera(private val context: Context) {
     /** Up to `count` frames, a moment apart. Empty when the camera is not running. */
     suspend fun frames(count: Int = 5): List<Bitmap> {
         val frames = mutableListOf<Bitmap>()
-        // The first frame can take a moment after the camera starts.
-        for (attempt in 0 until count * 4) {
-            if (frames.size >= count || camera == null) break
-            val next = CompletableDeferred<Bitmap>()
-            wanted = next
-            withTimeoutOrNull(500) { next.await() }?.let { frames.add(it) }
-            delay(80)
+        // The first frame can take a moment after the camera starts; a camera that gives none is not waited on for long.
+        withTimeoutOrNull(2_500) {
+            while (frames.size < count && camera != null) {
+                val next = CompletableDeferred<Bitmap>()
+                waiting.add(next)
+                frames.add(next.await())
+                delay(80)
+            }
         }
-        wanted = null
         return frames
     }
 

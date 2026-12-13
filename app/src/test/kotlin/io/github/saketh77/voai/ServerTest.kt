@@ -84,6 +84,14 @@ class ServerTest {
         assertEquals(2, stub.asked.size)
     }
 
+    @Test fun aFailedAskOnComingBackKeepsWhatWasKnown() = runBlocking {
+        val known = ServerStatus(voice = true, agent = true, cloud = true, visionFallback = true, textReader = "google")
+        val applied = mutableListOf<ServerStatus>()
+        watchServer(Stub { 500 to "" }.client, flowOf(true, false, true), known) { applied.add(it) }
+        // Only the first ask falls back on it: after the network has been away, nothing is assumed.
+        assertEquals(listOf(known, ServerStatus.NOTHING, ServerStatus.NOTHING), applied)
+    }
+
     @Test fun failuresAreToldApart() {
         fun speaking(code: Int, body: String) = failure { Stub { code to body }.client.speech("hi", "en") }
         assertTrue(speaking(401, "") is ServerError.Refused)

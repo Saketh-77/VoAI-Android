@@ -17,6 +17,10 @@ The apps look alike.
 `adaptive icon: white mic on accent`
 The same icon as on iOS, as vector resources.
 
+### D4. Android's back is the app's back (Agreed)
+`BackHandler(screen != 1) -> hear("back")`
+iOS has no system back. Without this a swipe from the edge closes the session and loses the answer.
+
 ## High-level architecture flow
 ```
 core.onView(view) --> ViewModel state --> composable for view.screen

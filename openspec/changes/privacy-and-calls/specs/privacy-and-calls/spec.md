@@ -37,3 +37,7 @@ The app SHALL start a call to the number the core gives when asked, and SHALL te
 #### Scenario: Cannot call
 - **WHEN** the device cannot make calls
 - **THEN** the core is told no call started and says the number
+
+#### Scenario: Said before the dialler
+- **WHEN** the core asks for a call and then speaks
+- **THEN** the dialler opens after that sentence

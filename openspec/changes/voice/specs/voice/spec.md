@@ -35,6 +35,18 @@ The app SHALL speak the core's words unchanged, with the server's voice and, whe
 - **WHEN** a reply is played while the app is listening
 - **THEN** echo cancellation turns it down as little as the phone allows
 
+#### Scenario: Other sound
+- **WHEN** another app is playing
+- **THEN** it pauses while VoAI is on screen
+
+#### Scenario: Sound taken
+- **WHEN** a phone call or another app takes the sound
+- **THEN** VoAI stops speaking and listening until it has it back or the screen is tapped
+
+#### Scenario: Volume keys
+- **WHEN** a volume key is pressed
+- **THEN** the replies' volume changes
+
 ### Requirement: Stops when the user speaks
 The app SHALL stop speaking when the core asks it to, not merely because the user starts to speak, and SHALL not take its own voice for a question.
 
@@ -83,3 +95,7 @@ The app SHALL keep the speech stream open as the web app does: asking for the la
 #### Scenario: Key missing
 - **WHEN** the server says its speech key is missing or wrong
 - **THEN** it is not tried again, and the app says voice input is unavailable
+
+#### Scenario: Microphone stops
+- **WHEN** the microphone stops by itself
+- **THEN** the app no longer says it is listening, and a tap starts it again

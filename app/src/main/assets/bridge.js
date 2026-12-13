@@ -8,6 +8,10 @@ globalThis.voai = ((make) => {
     get: (name, json) => AndroidHost.get(name, json),
     call: (name, json, resolve, onStart) => { const id = ++nextId; waiting.set(id, { resolve, onStart }); AndroidHost.call(name, json, id); },
   };
+  // A fault inside the core is reported, as iOS's exception handler does.
+  const report = (what) => AndroidHost.get('log', JSON.stringify({ stage: 'core', outcome: 'error', code: String(what).slice(0, 120) }));
+  globalThis.addEventListener('error', (event) => report(event.message));
+  globalThis.addEventListener('unhandledrejection', (event) => report(event.reason));
   const host = make(native);
   let assistant;
 

@@ -99,7 +99,8 @@ class ServerClient(private val config: ServerConfig?, client: OkHttpClient = OkH
 
     fun speechStream(language: String = "auto"): SpeechStream {
         val config = config ?: throw ServerError.NotSetUp()
-        return SpeechStream(http, config.request("/ws/stt?language_code=$language").build())
+        // A ping notices a network that died without a word.
+        return SpeechStream(http.newBuilder().pingInterval(20, TimeUnit.SECONDS).build(), config.request("/ws/stt?language_code=$language").build())
     }
 
     private fun base64(bytes: ByteArray) = Base64.getEncoder().encodeToString(bytes)

@@ -23,6 +23,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -77,11 +78,14 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private var readingSaid = false
     private var statusKnown = false
     private var status = ServerStatus.NOTHING
+    private var lastStatus = ServerStatus.NOTHING // kept when the app is left
     @Volatile private var cloudState = CloudState() // read on the WebView's thread
     private var lastHeard = now()
     private var cameraOn = false
     private var opening = false // the microphone is being opened
+    private var soundTaken = false // another app took the sound while the app was listening
     private var readRequested = false
+    private val heldCall = HeldCall(::call)
     private val logs = ArrayDeque<String>()
 
     private val link: SpeechLink = SpeechLink(
@@ -99,9 +103,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         session = scope
         lastHeard = now()
         keepAwake = true
+        listener.takeSound(::soundChanged)
         scope.launch {
             val engine = startEngine(scope, owner) ?: return@launch
-            scope.launch { watchServer(server, networkChanges(getApplication())) { apply(it) } }
+            scope.launch { watchServer(server, networkChanges(getApplication()), lastStatus) { apply(it) } }
             scope.launch { holdScreenWhileUsed() }
             scope.launch { sendLogs() }
             cameraOn = allowed(Manifest.permission.CAMERA) && camera.start(owner)
@@ -138,6 +143,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         session = null
         stopListening()
         ending.cancel()
+        heldCall.drop()
+        listener.giveSound()
+        soundTaken = false
         engine?.end()
         engine = null
         link.setLanguage("auto")
@@ -154,7 +162,6 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         statusKnown = false
         status = ServerStatus.NOTHING
         view = null
-        logs.clear()
         notices = emptySet()
     }
 
@@ -165,6 +172,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun apply(next: ServerStatus) {
         status = next
+        lastStatus = next
         statusKnown = true
         engine?.apply(next)
         updateCloudState()
@@ -176,11 +184,22 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Android's permission question carries no reason of ours, so the app says it first, once (privacy-and-calls D3). */
+    suspend fun explain(permission: String) {
+        val key = "explained:$permission"
+        if (store.getBoolean(key, false)) return
+        val why = if (permission == Manifest.permission.CAMERA) R.string.why_camera else R.string.why_microphone
+        // A phone voice that never reports back must not keep the question from being asked.
+        withTimeoutOrNull(10_000) { speaker.say(getApplication<Application>().getString(why), "en", 1.0, null) {} }
+        store.edit().putBoolean(key, true).apply()
+    }
+
     // MARK: - what the person does
 
     /** A tap anywhere starts listening again. */
     fun wake() {
         lastHeard = now()
+        if (session != null) listener.takeSound(::soundChanged) // it may have been taken for good
         if (!listening) session?.launch { listen() }
     }
 
@@ -221,6 +240,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     /** Opens the dialler with the number; the person presses call (privacy-and-calls D2). */
     fun call(number: String) {
+        heldCall.drop()
         if (canCall) getApplication<Application>().startActivity(dialIntent(number))
     }
 
@@ -261,7 +281,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             // The cue ends, then silence, then the microphone: the motor would be heard.
             cue("listening_on")
             haptics.quiet()
-            val opened = listener.start { piece -> scope.launch { link.send(piece) } }
+            val opened = listener.start(failed = { scope.launch { rest() } }) { piece -> scope.launch { link.send(piece) } }
             if (!opened) return
             // For a report of quiet replies: how loud the phone is set.
             record("""{"stage":"speech","detail":{"volume":${listener.volume()}}}""")
@@ -271,6 +291,24 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             lastHeard = now()
         } finally {
             opening = false
+        }
+    }
+
+    /** Listening stops until a tap. */
+    private fun rest() {
+        if (!listening) return
+        resting = true
+        stopListening()
+    }
+
+    private fun soundChanged(ours: Boolean) {
+        if (!ours) {
+            speaker.stop()
+            soundTaken = listening
+            rest()
+        } else if (soundTaken) {
+            soundTaken = false
+            wake()
         }
     }
 
@@ -472,7 +510,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     /** `mine`: the session these belong to. Nothing from it reaches the screen or the speaker once it has ended. */
     private fun ports(mine: CoroutineScope) = HostPorts().also { ports ->
         // The functions that do not suspend are called on the WebView's thread; screen work goes to the main thread, in order.
-        fun onMain(work: () -> Unit) {
+        fun onMain(work: suspend () -> Unit) {
             mine.launch(Dispatchers.Main) { work() }
         }
         ports.capture = ::capture
@@ -481,13 +519,26 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             engine?.countPills(photos) ?: throw Unavailable()
         }
         ports.agent = server::agent
-        ports.say = { text, language, started -> say(text, language, started) }
+        ports.say = { text, language, started ->
+            val held = heldCall.waiting()
+            try {
+                say(text, language, started)
+            } finally {
+                heldCall.release(held)
+            }
+        }
         ports.stopSpeaking = { onMain { speaker.stop() } }
         ports.setSpeechLanguage = { code -> onMain { link.setLanguage(code) } }
         ports.cloud = ::cloud
         ports.cloudState = { cloudState }
         ports.dial = { number ->
-            if (canCall) onMain { call(number) }
+            if (canCall) {
+                onMain {
+                    heldCall.hold(number)
+                    delay(3000) // nothing was said: call anyway
+                    if (!speaker.speaking) heldCall.release(number)
+                }
+            }
             canCall
         }
         ports.onView = { next ->

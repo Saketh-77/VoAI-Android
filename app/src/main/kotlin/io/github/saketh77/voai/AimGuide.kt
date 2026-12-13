@@ -30,7 +30,7 @@ class AimGuide(context: Context) : SensorEventListener {
     /** Returns when the strip has been centred for a second, after 10 seconds, or when cancelled. */
     suspend fun run(camera: Camera, every: (String) -> Double?, cue: (String) -> Unit) = coroutineScope {
         val mine = ++turn
-        sensors.getDefaultSensor(Sensor.TYPE_GRAVITY)?.let { sensors.registerListener(this@AimGuide, it, SensorManager.SENSOR_DELAY_UI) }
+        (sensors.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER))?.let { sensors.registerListener(this@AimGuide, it, SensorManager.SENSOR_DELAY_UI) }
         var current: String? = null
         // Repeats apart from the looking: a frame takes longer to read than the gap between two ticks.
         val ticker = launch {

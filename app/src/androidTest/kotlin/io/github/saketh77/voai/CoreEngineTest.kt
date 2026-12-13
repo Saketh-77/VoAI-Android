@@ -193,6 +193,18 @@ class CoreEngineTest {
         assertEquals("$events", "buzz:caution", events.takeLast(2).first())
     }
 
+    /** Why the app holds a call until the next sentence ends (HeldCall). */
+    @Test fun theCoreDialsBeforeItSpeaks() = runBlocking {
+        val events = Record()
+        val ports = phone(events)
+        ports.dial = { events.add("dial:$it") }
+        val engine = engine(ports)
+        engine.heard("I can not breathe please help")
+        assertEquals("$events", "dial:108", events.first())
+        assertTrue("$events", events.size > 1)
+        engine.end()
+    }
+
     @Test fun screenTextCuesAndLanguageComeFromTheCore() = runBlocking {
         val asked = Record()
         val ports = phone(Record())

@@ -26,15 +26,20 @@ fun networkChanges(context: Context): Flow<Boolean> = callbackFlow {
     awaitClose { manager.unregisterNetworkCallback(callback) }
 }
 
-/** `apply` gets what is available: nothing while offline or when the server cannot be asked. */
-suspend fun watchServer(client: ServerClient, online: Flow<Boolean>, apply: suspend (ServerStatus) -> Unit) {
+/**
+ * `apply` gets what is available: nothing while offline or when the server cannot be asked. If the first ask
+ * fails, `remembered` holds: what the server could do before the app was last left, which iOS keeps.
+ */
+suspend fun watchServer(client: ServerClient, online: Flow<Boolean>, remembered: ServerStatus = ServerStatus.NOTHING, apply: suspend (ServerStatus) -> Unit) {
+    var fallback = remembered
     online.distinctUntilChanged().collect { isOnline ->
         apply(
             if (!isOnline) ServerStatus.NOTHING else try {
                 client.status()
             } catch (_: ServerError) {
-                ServerStatus.NOTHING
+                fallback
             },
         )
+        fallback = ServerStatus.NOTHING
     }
 }
