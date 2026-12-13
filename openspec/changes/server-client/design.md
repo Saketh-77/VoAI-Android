@@ -43,6 +43,7 @@ None.
 ## Open decisions
 - How a shipped app signs in. A release build has no token, so it says it is not set up. Decide before the app is given to anyone.
 - A domain in place of `sslip.io`, for the same reason.
+- Two scenarios ask the app to say "cannot sign in" and "not set up". The core has no such sentences, so this app, like VoAI-iOS, only says voice input is unavailable. The wording belongs in `VoAI-core`.
 
 ## Risks
 - Anyone who takes a debug APK apart gets the token and can spend on the server's keys. Enough for testing, not for a public release.

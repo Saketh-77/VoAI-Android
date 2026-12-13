@@ -39,6 +39,10 @@ The app SHALL call the server only over HTTPS and WSS, send the token on every r
 - **WHEN** the app starts or the network returns
 - **THEN** it asks `/api/status` and turns off what is not available
 
+#### Scenario: Back again
+- **WHEN** the app is opened again and the first status call fails
+- **THEN** what the server could do before still holds
+
 ### Requirement: Every failure has a fallback
 The app SHALL treat a refused, slow, failed or unreachable call as the contract's `unavailable`, within the contract's waiting times, and SHALL never be left silent.
 

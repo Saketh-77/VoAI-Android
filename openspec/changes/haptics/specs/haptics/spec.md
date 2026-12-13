@@ -24,6 +24,10 @@ The app SHALL play each cue of the `VoAI-core` vocabulary with that cue's patter
 - **WHEN** the device cannot vibrate
 - **THEN** the app works as before
 
+#### Scenario: Saving battery
+- **WHEN** battery saver is on or touch vibration is off
+- **THEN** the cues are sent as accessibility feedback
+
 ### Requirement: Never over the microphone or the voice
 The app SHALL not vibrate while it speaks, SHALL wait 120 ms after a vibration before opening the microphone or speaking and 150 ms after speaking before vibrating, and SHALL stop vibrating when the user speaks.
 
