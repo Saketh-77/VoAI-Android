@@ -37,6 +37,10 @@ As on iOS. After 2.5 s with no text the core's hint is spoken once. Shortened fr
 `box small & not zoomed -> zoom 0.4/size (max 2x) ; direction(box) changed & 1.5 s since last -> say aim.<dir> ; centred after a direction -> say aim.steady ; after photo -> zoom 1`
 Asked for by the owner on 2026-12-13, on top of the vibration, which stays. Directions are for the medicine, as the core's guidance gives them; "up" means toward the top of the screen, which is unclear with the phone held flat and is to be tried by hand.
 
+### D9. A strip cut off by the window (Agreed)
+`text box within 2% of an edge -> not centred ; say aim.<away from edge> + arrow over camera ; still cut 3 s later -> photo now`
+Asked for by the owner on 2026-12-13, add-only, as on iOS: the arrow shows every spoken direction, and the reading after the photo is unchanged, so a strip that never fits is answered with what was read. Off both sides means "back".
+
 ## High-level architecture flow
 ```
 core: haptic(cue) ----\

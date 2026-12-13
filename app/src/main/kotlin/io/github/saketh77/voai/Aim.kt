@@ -12,7 +12,7 @@ fun aimCue(tilt: Double?, box: Box?): String? {
     val size = maxOf(box.w, box.h)
     // shortcut: first guesses for the limits, copied from iOS; tune on the phone.
     if (size < 0.2 || size > 0.85) return "distance"
-    if (kotlin.math.abs(box.x + box.w / 2 - 0.5) > 0.15 || kotlin.math.abs(box.y + box.h / 2 - 0.5) > 0.15) return "move"
+    if (kotlin.math.abs(box.x + box.w / 2 - 0.5) > 0.15 || kotlin.math.abs(box.y + box.h / 2 - 0.5) > 0.15 || aimCut(box) != null) return "move"
     return "centred"
 }
 
@@ -30,6 +30,23 @@ fun aimDirection(box: Box): String? {
     if (maxOf(kotlin.math.abs(across), kotlin.math.abs(downward)) <= 0.15) return null
     if (kotlin.math.abs(across) >= kotlin.math.abs(downward)) return if (across < 0) "right" else "left"
     return if (downward < 0) "down" else "up"
+}
+
+/**
+ * Which way to move the medicine when its text runs off an edge of the window, so part of the strip is outside it
+ * (haptics D9). The picture counts from the top left. `null`: the text is whole in the window.
+ */
+fun aimCut(box: Box): String? {
+    val edge = 0.02 // shortcut: a first guess at "touching the edge", copied from iOS; tune on the phone.
+    val left = box.x < edge
+    val right = box.x + box.w > 1 - edge
+    val top = box.y < edge
+    val bottom = box.y + box.h > 1 - edge
+    if ((left && right) || (top && bottom)) return "back"
+    if (left) return "right"
+    if (right) return "left"
+    if (top) return "down"
+    return if (bottom) "up" else null
 }
 
 /**

@@ -62,6 +62,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "एक एंटीबायोटिक",
         "purpose.sugar": "ब्लड शुगर की गोली",
         "purpose.pressure": "ब्लड प्रेशर की गोली",
+        "usual.fever": "ऐसी दवा आमतौर पर बुखार उतारने और हल्के दर्द में ली जाती है।",
+        "usual.allergy": "ऐसी दवा आमतौर पर छींक, बहती नाक या खुजली जैसी एलर्जी में ली जाती है।",
+        "usual.acidity": "ऐसी दवा आमतौर पर पेट का एसिड कम करने, सीने में जलन या एसिडिटी में ली जाती है।",
+        "usual.pain": "ऐसी दवा आमतौर पर दर्द और सूजन में राहत के लिए ली जाती है।",
+        "usual.antibiotic": "ऐसी दवा आमतौर पर बैक्टीरिया के संक्रमण में, और केवल डॉक्टर के कहने पर ली जाती है।",
+        "usual.sugar": "ऐसी दवा आमतौर पर डायबिटीज़ में ब्लड शुगर नियंत्रित करने के लिए ली जाती है।",
+        "usual.pressure": "ऐसी दवा आमतौर पर हाई ब्लड प्रेशर कम करने के लिए ली जाती है।",
         "expiry.in": "{n} महीने में एक्सपायर होगी।",
         "expiry.in_one": "एक महीने में एक्सपायर होगी।",
         "expiry.date": "एक्सपायरी तारीख {date} है।",
@@ -216,6 +223,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "ఒక యాంటీబయాటిక్",
         "purpose.sugar": "షుగర్ మాత్ర",
         "purpose.pressure": "బీపీ మాత్ర",
+        "usual.fever": "ఇలాంటి మందులు సాధారణంగా జ్వరం తగ్గించడానికి, తేలికపాటి నొప్పులకు వాడతారు.",
+        "usual.allergy": "ఇలాంటి మందులు సాధారణంగా తుమ్ములు, ముక్కు కారడం, దురద వంటి అలర్జీలకు వాడతారు.",
+        "usual.acidity": "ఇలాంటి మందులు సాధారణంగా కడుపులో ఆమ్లం తగ్గించడానికి, గుండెల్లో మంట లేదా అసిడిటీకి వాడతారు.",
+        "usual.pain": "ఇలాంటి మందులు సాధారణంగా నొప్పి, వాపు తగ్గించడానికి వాడతారు.",
+        "usual.antibiotic": "ఇలాంటి మందులు సాధారణంగా బ్యాక్టీరియా ఇన్ఫెక్షన్లకు, డాక్టర్ రాసినప్పుడు మాత్రమే వాడతారు.",
+        "usual.sugar": "ఇలాంటి మందులు సాధారణంగా డయాబెటిస్‌లో రక్తంలో చక్కెర నియంత్రణకు వాడతారు.",
+        "usual.pressure": "ఇలాంటి మందులు సాధారణంగా అధిక రక్తపోటు తగ్గించడానికి వాడతారు.",
         "expiry.in": "{n} నెలల్లో గడువు ముగుస్తుంది.",
         "expiry.in_one": "ఒక నెలలో గడువు ముగుస్తుంది.",
         "expiry.date": "గడువు తేదీ {date}.",
@@ -370,6 +384,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "ಒಂದು ಆಂಟಿಬಯಾಟಿಕ್",
         "purpose.sugar": "ಸಕ್ಕರೆ ಕಾಯಿಲೆಯ ಮಾತ್ರೆ",
         "purpose.pressure": "ರಕ್ತದೊತ್ತಡದ ಮಾತ್ರೆ",
+        "usual.fever": "ಇಂತಹ ಔಷಧಿಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಜ್ವರ ಇಳಿಸಲು ಮತ್ತು ಸಣ್ಣ ನೋವುಗಳಿಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
+        "usual.allergy": "ಇಂತಹ ಔಷಧಿಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಸೀನು, ಮೂಗು ಸೋರುವಿಕೆ ಅಥವಾ ತುರಿಕೆಯಂತಹ ಅಲರ್ಜಿಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
+        "usual.acidity": "ಇಂತಹ ಔಷಧಿಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಹೊಟ್ಟೆಯ ಆಮ್ಲ ಕಡಿಮೆ ಮಾಡಲು, ಎದೆಯುರಿ ಅಥವಾ ಆಸಿಡಿಟಿಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
+        "usual.pain": "ಇಂತಹ ಔಷಧಿಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ನೋವು ಮತ್ತು ಊತ ಕಡಿಮೆ ಮಾಡಲು ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
+        "usual.antibiotic": "ಇಂತಹ ಔಷಧಿಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕಿಗೆ, ವೈದ್ಯರು ಬರೆದಾಗ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
+        "usual.sugar": "ಇಂತಹ ಔಷಧಿಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಮಧುಮೇಹದಲ್ಲಿ ರಕ್ತದ ಸಕ್ಕರೆ ನಿಯಂತ್ರಿಸಲು ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
+        "usual.pressure": "ಇಂತಹ ಔಷಧಿಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಅಧಿಕ ರಕ್ತದೊತ್ತಡ ಕಡಿಮೆ ಮಾಡಲು ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.",
         "expiry.in": "{n} ತಿಂಗಳಲ್ಲಿ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ.",
         "expiry.in_one": "ಒಂದು ತಿಂಗಳಲ್ಲಿ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ.",
         "expiry.date": "ಅವಧಿ ಮುಗಿಯುವ ದಿನಾಂಕ {date}.",
@@ -512,6 +533,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "একটি অ্যান্টিবায়োটিক",
         "purpose.sugar": "ব্লাড সুগারের ট্যাবলেট",
         "purpose.pressure": "ব্লাড প্রেসারের ট্যাবলেট",
+        "usual.fever": "এ ধরনের ওষুধ সাধারণত জ্বর কমাতে ও হালকা ব্যথায় খাওয়া হয়।",
+        "usual.allergy": "এ ধরনের ওষুধ সাধারণত হাঁচি, নাক দিয়ে জল পড়া বা চুলকানির মতো অ্যালার্জিতে খাওয়া হয়।",
+        "usual.acidity": "এ ধরনের ওষুধ সাধারণত পেটের অ্যাসিড কমাতে, বুকজ্বালা বা অম্বলে খাওয়া হয়।",
+        "usual.pain": "এ ধরনের ওষুধ সাধারণত ব্যথা ও ফোলা কমাতে খাওয়া হয়।",
+        "usual.antibiotic": "এ ধরনের ওষুধ সাধারণত ব্যাকটেরিয়ার সংক্রমণে, শুধু ডাক্তার লিখে দিলে খাওয়া হয়।",
+        "usual.sugar": "এ ধরনের ওষুধ সাধারণত ডায়াবেটিসে রক্তে শর্করা নিয়ন্ত্রণে খাওয়া হয়।",
+        "usual.pressure": "এ ধরনের ওষুধ সাধারণত উচ্চ রক্তচাপ কমাতে খাওয়া হয়।",
         "expiry.in": "{n} মাসে মেয়াদ শেষ হবে।",
         "expiry.in_one": "এক মাসে মেয়াদ শেষ হবে।",
         "expiry.date": "মেয়াদ শেষের তারিখ {date}।",
@@ -666,6 +694,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "એક એન્ટિબાયોટિક",
         "purpose.sugar": "બ્લડ શુગરની ગોળી",
         "purpose.pressure": "બ્લડ પ્રેશરની ગોળી",
+        "usual.fever": "આવી દવા સામાન્ય રીતે તાવ ઉતારવા અને હળવા દુખાવામાં લેવાય છે.",
+        "usual.allergy": "આવી દવા સામાન્ય રીતે છીંક, વહેતું નાક કે ખંજવાળ જેવી એલર્જીમાં લેવાય છે.",
+        "usual.acidity": "આવી દવા સામાન્ય રીતે પેટનો એસિડ ઘટાડવા, છાતીમાં બળતરા કે એસિડિટીમાં લેવાય છે.",
+        "usual.pain": "આવી દવા સામાન્ય રીતે દુખાવો અને સોજો ઘટાડવા લેવાય છે.",
+        "usual.antibiotic": "આવી દવા સામાન્ય રીતે બેક્ટેરિયાના ચેપમાં, અને ફક્ત ડૉક્ટર લખે ત્યારે લેવાય છે.",
+        "usual.sugar": "આવી દવા સામાન્ય રીતે ડાયાબિટીસમાં બ્લડ શુગર કાબૂમાં રાખવા લેવાય છે.",
+        "usual.pressure": "આવી દવા સામાન્ય રીતે હાઈ બ્લડ પ્રેશર ઘટાડવા લેવાય છે.",
         "expiry.in": "{n} મહિનામાં એક્સપાયર થશે.",
         "expiry.in_one": "એક મહિનામાં એક્સપાયર થશે.",
         "expiry.date": "એક્સપાયરીની તારીખ {date} છે.",
@@ -820,6 +855,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "ഒരു ആന്റിബയോട്ടിക്",
         "purpose.sugar": "ബ്ലഡ് ഷുഗറിനുള്ള ഗുളിക",
         "purpose.pressure": "ബ്ലഡ് പ്രഷറിനുള്ള ഗുളിക",
+        "usual.fever": "ഇത്തരം മരുന്നുകൾ സാധാരണയായി പനി കുറയ്ക്കാനും നേരിയ വേദനയ്ക്കും കഴിക്കുന്നു.",
+        "usual.allergy": "ഇത്തരം മരുന്നുകൾ സാധാരണയായി തുമ്മൽ, മൂക്കൊലിപ്പ്, ചൊറിച്ചിൽ പോലുള്ള അലർജിക്ക് കഴിക്കുന്നു.",
+        "usual.acidity": "ഇത്തരം മരുന്നുകൾ സാധാരണയായി വയറ്റിലെ ആസിഡ് കുറയ്ക്കാൻ, നെഞ്ചെരിച്ചിലിനോ അസിഡിറ്റിക്കോ കഴിക്കുന്നു.",
+        "usual.pain": "ഇത്തരം മരുന്നുകൾ സാധാരണയായി വേദനയും നീരും കുറയ്ക്കാൻ കഴിക്കുന്നു.",
+        "usual.antibiotic": "ഇത്തരം മരുന്നുകൾ സാധാരണയായി ബാക്ടീരിയ അണുബാധയ്ക്ക്, ഡോക്ടർ നിർദ്ദേശിക്കുമ്പോൾ മാത്രം കഴിക്കുന്നു.",
+        "usual.sugar": "ഇത്തരം മരുന്നുകൾ സാധാരണയായി പ്രമേഹത്തിൽ രക്തത്തിലെ പഞ്ചസാര നിയന്ത്രിക്കാൻ കഴിക്കുന്നു.",
+        "usual.pressure": "ഇത്തരം മരുന്നുകൾ സാധാരണയായി ഉയർന്ന രക്തസമ്മർദ്ദം കുറയ്ക്കാൻ കഴിക്കുന്നു.",
         "expiry.in": "{n} മാസത്തിൽ കാലാവധി തീരും.",
         "expiry.in_one": "ഒരു മാസത്തിൽ കാലാവധി തീരും.",
         "expiry.date": "കാലാവധി തീരുന്ന തീയതി {date} ആണ്.",
@@ -974,6 +1016,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "एक अँटिबायोटिक",
         "purpose.sugar": "ब्लड शुगरची गोळी",
         "purpose.pressure": "ब्लड प्रेशरची गोळी",
+        "usual.fever": "अशी औषधं सहसा ताप उतरवण्यासाठी आणि हलक्या दुखण्यासाठी घेतली जातात.",
+        "usual.allergy": "अशी औषधं सहसा शिंका, नाक वाहणं किंवा खाज यांसारख्या अ‍ॅलर्जीसाठी घेतली जातात.",
+        "usual.acidity": "अशी औषधं सहसा पोटातील आम्ल कमी करण्यासाठी, छातीत जळजळ किंवा अ‍ॅसिडिटीसाठी घेतली जातात.",
+        "usual.pain": "अशी औषधं सहसा वेदना आणि सूज कमी करण्यासाठी घेतली जातात.",
+        "usual.antibiotic": "अशी औषधं सहसा जिवाणूंच्या संसर्गासाठी, आणि फक्त डॉक्टरांनी लिहून दिल्यावर घेतली जातात.",
+        "usual.sugar": "अशी औषधं सहसा मधुमेहात रक्तातील साखर नियंत्रित करण्यासाठी घेतली जातात.",
+        "usual.pressure": "अशी औषधं सहसा उच्च रक्तदाब कमी करण्यासाठी घेतली जातात.",
         "expiry.in": "{n} महिन्यांत मुदत संपेल.",
         "expiry.in_one": "एका महिन्यात मुदत संपेल.",
         "expiry.date": "मुदत संपण्याची तारीख {date} आहे.",
@@ -1128,6 +1177,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "ଏକ ଆଣ୍ଟିବାୟୋଟିକ୍",
         "purpose.sugar": "ବ୍ଲଡ୍ ସୁଗରର ଟାବଲେଟ୍",
         "purpose.pressure": "ବ୍ଲଡ୍ ପ୍ରେସରର ଟାବଲେଟ୍",
+        "usual.fever": "ଏପରି ଔଷଧ ସାଧାରଣତଃ ଜ୍ୱର କମାଇବା ଓ ହାଲୁକା ଯନ୍ତ୍ରଣା ପାଇଁ ଖିଆଯାଏ।",
+        "usual.allergy": "ଏପରି ଔଷଧ ସାଧାରଣତଃ ଛିଙ୍କ, ନାକରୁ ପାଣି ବହିବା କିମ୍ବା କୁଣ୍ଡେଇ ହେବା ପରି ଆଲର୍ଜି ପାଇଁ ଖିଆଯାଏ।",
+        "usual.acidity": "ଏପରି ଔଷଧ ସାଧାରଣତଃ ପେଟର ଏସିଡ୍ କମାଇବା, ଛାତି ଜଳା କିମ୍ବା ଏସିଡିଟି ପାଇଁ ଖିଆଯାଏ।",
+        "usual.pain": "ଏପରି ଔଷଧ ସାଧାରଣତଃ ଯନ୍ତ୍ରଣା ଓ ଫୁଲା କମାଇବା ପାଇଁ ଖିଆଯାଏ।",
+        "usual.antibiotic": "ଏପରି ଔଷଧ ସାଧାରଣତଃ ବ୍ୟାକ୍ଟେରିଆ ସଂକ୍ରମଣ ପାଇଁ, କେବଳ ଡାକ୍ତର ଲେଖିଲେ ଖିଆଯାଏ।",
+        "usual.sugar": "ଏପରି ଔଷଧ ସାଧାରଣତଃ ମଧୁମେହରେ ରକ୍ତ ଶର୍କରା ନିୟନ୍ତ୍ରଣ ପାଇଁ ଖିଆଯାଏ।",
+        "usual.pressure": "ଏପରି ଔଷଧ ସାଧାରଣତଃ ଉଚ୍ଚ ରକ୍ତଚାପ କମାଇବା ପାଇଁ ଖିଆଯାଏ।",
         "expiry.in": "{n} ମାସରେ ମିଆଦ ଶେଷ ହେବ।",
         "expiry.in_one": "ଏକ ମାସରେ ମିଆଦ ଶେଷ ହେବ।",
         "expiry.date": "ମିଆଦ ଶେଷ ତାରିଖ {date}।",
@@ -1282,6 +1338,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "ਇੱਕ ਐਂਟੀਬਾਇਓਟਿਕ",
         "purpose.sugar": "ਬਲੱਡ ਸ਼ੂਗਰ ਦੀ ਗੋਲੀ",
         "purpose.pressure": "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦੀ ਗੋਲੀ",
+        "usual.fever": "ਅਜਿਹੀ ਦਵਾਈ ਆਮ ਤੌਰ ਤੇ ਬੁਖ਼ਾਰ ਉਤਾਰਨ ਅਤੇ ਹਲਕੇ ਦਰਦ ਲਈ ਲਈ ਜਾਂਦੀ ਹੈ।",
+        "usual.allergy": "ਅਜਿਹੀ ਦਵਾਈ ਆਮ ਤੌਰ ਤੇ ਛਿੱਕਾਂ, ਵਗਦੇ ਨੱਕ ਜਾਂ ਖੁਜਲੀ ਵਰਗੀ ਐਲਰਜੀ ਲਈ ਲਈ ਜਾਂਦੀ ਹੈ।",
+        "usual.acidity": "ਅਜਿਹੀ ਦਵਾਈ ਆਮ ਤੌਰ ਤੇ ਪੇਟ ਦਾ ਤੇਜ਼ਾਬ ਘਟਾਉਣ, ਛਾਤੀ ਦੀ ਜਲਨ ਜਾਂ ਐਸੀਡਿਟੀ ਲਈ ਲਈ ਜਾਂਦੀ ਹੈ।",
+        "usual.pain": "ਅਜਿਹੀ ਦਵਾਈ ਆਮ ਤੌਰ ਤੇ ਦਰਦ ਅਤੇ ਸੋਜ ਘਟਾਉਣ ਲਈ ਲਈ ਜਾਂਦੀ ਹੈ।",
+        "usual.antibiotic": "ਅਜਿਹੀ ਦਵਾਈ ਆਮ ਤੌਰ ਤੇ ਬੈਕਟੀਰੀਆ ਦੀ ਲਾਗ ਲਈ, ਅਤੇ ਸਿਰਫ਼ ਡਾਕਟਰ ਦੇ ਲਿਖਣ ਤੇ ਲਈ ਜਾਂਦੀ ਹੈ।",
+        "usual.sugar": "ਅਜਿਹੀ ਦਵਾਈ ਆਮ ਤੌਰ ਤੇ ਸ਼ੂਗਰ ਵਿੱਚ ਖ਼ੂਨ ਦੀ ਸ਼ੱਕਰ ਕਾਬੂ ਕਰਨ ਲਈ ਲਈ ਜਾਂਦੀ ਹੈ।",
+        "usual.pressure": "ਅਜਿਹੀ ਦਵਾਈ ਆਮ ਤੌਰ ਤੇ ਹਾਈ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਘਟਾਉਣ ਲਈ ਲਈ ਜਾਂਦੀ ਹੈ।",
         "expiry.in": "{n} ਮਹੀਨਿਆਂ ਵਿੱਚ ਮਿਆਦ ਪੁੱਗੇਗੀ।",
         "expiry.in_one": "ਇੱਕ ਮਹੀਨੇ ਵਿੱਚ ਮਿਆਦ ਪੁੱਗੇਗੀ।",
         "expiry.date": "ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਤਾਰੀਖ਼ {date} ਹੈ।",
@@ -1436,6 +1499,13 @@ var VoAICore = (() => {
         "purpose.antibiotic": "ஒரு ஆன்டிபயாடிக்",
         "purpose.sugar": "ரத்த சர்க்கரைக்கான மாத்திரை",
         "purpose.pressure": "ரத்த அழுத்தத்திற்கான மாத்திரை",
+        "usual.fever": "இது போன்ற மருந்துகள் பொதுவாக காய்ச்சலைக் குறைக்கவும் லேசான வலிக்கும் எடுக்கப்படுகின்றன.",
+        "usual.allergy": "இது போன்ற மருந்துகள் பொதுவாக தும்மல், மூக்கு ஒழுகுதல், அரிப்பு போன்ற ஒவ்வாமைக்கு எடுக்கப்படுகின்றன.",
+        "usual.acidity": "இது போன்ற மருந்துகள் பொதுவாக வயிற்று அமிலத்தைக் குறைக்க, நெஞ்செரிச்சல் அல்லது அசிடிட்டிக்கு எடுக்கப்படுகின்றன.",
+        "usual.pain": "இது போன்ற மருந்துகள் பொதுவாக வலி மற்றும் வீக்கத்தைக் குறைக்க எடுக்கப்படுகின்றன.",
+        "usual.antibiotic": "இது போன்ற மருந்துகள் பொதுவாக பாக்டீரியா தொற்றுக்கு, மருத்துவர் எழுதும்போது மட்டும் எடுக்கப்படுகின்றன.",
+        "usual.sugar": "இது போன்ற மருந்துகள் பொதுவாக நீரிழிவில் இரத்த சர்க்கரையைக் கட்டுப்படுத்த எடுக்கப்படுகின்றன.",
+        "usual.pressure": "இது போன்ற மருந்துகள் பொதுவாக உயர் இரத்த அழுத்தத்தைக் குறைக்க எடுக்கப்படுகின்றன.",
         "expiry.in": "{n} மாதங்களில் காலாவதியாகும்.",
         "expiry.in_one": "ஒரு மாதத்தில் காலாவதியாகும்.",
         "expiry.date": "காலாவதி தேதி {date}.",
@@ -2618,6 +2688,13 @@ var VoAICore = (() => {
     "purpose.antibiotic": "an antibiotic",
     "purpose.sugar": "a tablet for blood sugar",
     "purpose.pressure": "a tablet for blood pressure",
+    "usual.fever": "Medicines like this are usually taken to bring down a fever and ease mild aches.",
+    "usual.allergy": "Medicines like this are usually taken to ease allergy signs such as sneezing, a runny nose or itching.",
+    "usual.acidity": "Medicines like this are usually taken to reduce stomach acid, for heartburn or acidity.",
+    "usual.pain": "Medicines like this are usually taken to relieve pain and swelling.",
+    "usual.antibiotic": "Medicines like this are usually taken for bacterial infections, and only when a doctor prescribes them.",
+    "usual.sugar": "Medicines like this are usually taken to control blood sugar in diabetes.",
+    "usual.pressure": "Medicines like this are usually taken to lower high blood pressure.",
     "expiry.in": "Expires in {n} months.",
     "expiry.in_one": "Expires in one month.",
     "expiry.date": "The expiry is on {date}.",
@@ -3090,6 +3167,7 @@ var VoAICore = (() => {
     if (window === "expired") {
       drop((s) => DROP_WHEN_EXPIRED.has(s.id));
       segments = segments.map((s) => s.id === "id.purpose" ? seg("id.name", { name: s.slots.name }) : s);
+      drop((s) => s.id.startsWith("usual."));
       if (plan.aspect === "took" || plan.aspect === "took_more") segments.unshift(seg("doctor.now"));
       const lead = segments.filter((s) => FIRST.has(s.id));
       segments = [...lead, seg("warn.expired"), ...segments.filter((s) => !FIRST.has(s.id))];
@@ -3503,7 +3581,8 @@ var VoAICore = (() => {
         ...label.maker ? [seg2("desc.maker", { text: label.maker })] : [],
         expirySegment(label, today),
         ...label.packCount ? [seg2("qty.pack", { n: label.packCount })] : [],
-        ...purposeKey ? [seg2("id.confirm_doctor")] : []
+        // In one line, what medicines like this are usually taken for: general information, not advice.
+        ...purposeKey ? [seg2(`usual.${purposeKey}`), seg2("id.confirm_doctor")] : []
       ];
     } else {
       const purposeKey = label.name ? purposeFor(label.ingredient) : null;
@@ -3511,7 +3590,8 @@ var VoAICore = (() => {
         purposeKey ? seg2("id.purpose", { name: label.name, purposeKey }) : name,
         expirySegment(label, today),
         ...label.packCount ? [seg2("qty.pack", { n: label.packCount })] : [],
-        ...purposeKey ? [seg2("id.confirm_doctor")] : []
+        // In one line, what medicines like this are usually taken for: general information, not advice.
+        ...purposeKey ? [seg2(`usual.${purposeKey}`), seg2("id.confirm_doctor")] : []
       ];
     }
     return plan;
@@ -3524,7 +3604,6 @@ var VoAICore = (() => {
   }
 
   // src/turns.js
-  var MAX_WAITING = 3;
   var MOVE_WAIT_MS = 3e3;
   var isReply = (said) => Boolean(isConfirm(said) || acknowledgement(said)) || clean(said).split(" ").length <= 2 && isNo(said) && route(said).name === "unknown";
   var goesFirst = (said) => ["identify", "dose", "safety"].includes(route(said).name);
@@ -3536,7 +3615,6 @@ var VoAICore = (() => {
     let serving = null;
     let heard = null;
     let reply = null;
-    let overflow = false;
     let busy = null;
     let moving = null;
     let after = null;
@@ -3549,7 +3627,6 @@ var VoAICore = (() => {
       questionsQueue.length = 0;
       reply = null;
       after = null;
-      overflow = false;
     }
     async function whileBusy(turn, work) {
       busy = turn;
@@ -3595,10 +3672,6 @@ var VoAICore = (() => {
       reply = null;
       if (held && held.asked === asking()) return take(held.entry);
       if (!questionsQueue.length) return void 0;
-      if (overflow) {
-        overflow = false;
-        state.notice = [state.notice, renderSegments([seg2("queue.full")], state.lang)].filter(Boolean).join(" ");
-      }
       let at2 = questionsQueue.findIndex((entry3) => goesFirst(entry3.utterance.text));
       const jumped = at2 >= 0;
       if (!jumped) at2 = Math.max(0, questionsQueue.findIndex((entry3) => entry3.speaker === current));
@@ -3642,13 +3715,6 @@ var VoAICore = (() => {
         if (state.risk ? state.risk.asked : state.offer) reply = { entry: entry2, asked: asking() };
         return void 0;
       }
-      const mine = questionsQueue.filter((e) => e.speaker === entry2.speaker);
-      if (mine.length >= MAX_WAITING) {
-        overflow = true;
-        const other = goesFirst(said) && mine.findLast((e) => !goesFirst(e.utterance.text));
-        if (!other) return void 0;
-        questionsQueue.splice(questionsQueue.indexOf(other), 1);
-      }
       questionsQueue.push(entry2);
       return void 0;
     }
@@ -3682,6 +3748,7 @@ var VoAICore = (() => {
     "safety.cannot_tell",
     "more.advise",
     "took.ack",
+    ...["fever", "allergy", "acidity", "pain", "antibiotic", "sugar", "pressure"].map((k) => `usual.${k}`),
     "risk.question",
     "risk.reask",
     "retry.final",

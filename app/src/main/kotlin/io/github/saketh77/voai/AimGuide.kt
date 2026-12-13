@@ -17,6 +17,7 @@ private const val LONGEST = 6_000L
 private const val STEADY = 500L
 private const val HINT = 2_500L
 private const val BETWEEN = 1_500L // the least time between two spoken directions
+private const val CUT_WAIT = 3_000L // a strip still cut off this long after being asked is taken as it is (haptics D9)
 
 class AimGuide(context: Context) : SensorEventListener {
     private val sensors = context.getSystemService(SensorManager::class.java)
@@ -33,8 +34,9 @@ class AimGuide(context: Context) : SensorEventListener {
      * Returns when the strip has been centred for half a second, after 6 seconds, or when cancelled. `lost` runs
      * once if no text has been found after 2.5 seconds, so the person is told what to do. `say` gets the core's
      * direction lines (haptics D8); a far strip is zoomed into first. The caller sets the zoom back after the photo.
+     * `arrow` gets the way the medicine should move, for the arrow on the camera window, and `null` when it is right.
      */
-    suspend fun run(camera: Camera, every: (String) -> Double?, cue: (String) -> Unit, lost: () -> Unit, say: (String) -> Unit) = coroutineScope {
+    suspend fun run(camera: Camera, every: (String) -> Double?, cue: (String) -> Unit, lost: () -> Unit, say: (String) -> Unit, arrow: (String?) -> Unit = {}) = coroutineScope {
         val mine = ++turn
         (sensors.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER))?.let { sensors.registerListener(this@AimGuide, it, SensorManager.SENSOR_DELAY_UI) }
         var current: String? = null
@@ -61,6 +63,7 @@ class AimGuide(context: Context) : SensorEventListener {
             var spoken: String? = null
             var spokenAt = 0L
             var steadySaid = false
+            var cutSince: Long? = null
             while (mine == turn) {
                 if (SystemClock.elapsedRealtime() - started >= LONGEST) return@coroutineScope cue("stuck")
                 val frame = camera.frames(1).firstOrNull() ?: break
@@ -68,7 +71,14 @@ class AimGuide(context: Context) : SensorEventListener {
                 if (mine != turn) break
                 current = aimCue(tilt, box)
                 if (box != null && current != "tilted") {
-                    val direction = aimDirection(box)
+                    val cut = aimCut(box)
+                    // Part of the strip is outside the window: bring it in before anything else. Not fixed after
+                    // asking: the photo is taken and the reading says what it saw, as before.
+                    val since = cutSince
+                    if (cut != null && since != null && SystemClock.elapsedRealtime() - since >= CUT_WAIT) break
+                    cutSince = if (cut == null) null else since ?: SystemClock.elapsedRealtime()
+                    val direction = cut ?: aimDirection(box)
+                    arrow(direction)
                     if (direction == "closer" && !zoomed) {
                         // A far strip: zoom in before asking for it to be brought closer. The next frame is the zoomed one.
                         zoomed = true
@@ -100,6 +110,7 @@ class AimGuide(context: Context) : SensorEventListener {
                 delay(50)
             }
         } finally {
+            arrow(null)
             ticker.cancel()
             sensors.unregisterListener(this@AimGuide)
             tilt = null

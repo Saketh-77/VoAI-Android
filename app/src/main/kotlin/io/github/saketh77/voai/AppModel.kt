@@ -51,6 +51,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         private set
     var partial by mutableStateOf("")
         private set
+    /** While aiming, the way the medicine should move, for the arrow over the camera window (haptics D9). */
+    var aimArrow by mutableStateOf<String?>(null)
+        private set
     var keepAwake by mutableStateOf(false)
         private set
     /** Sound goes to a Bluetooth headset, so the volume keys set the call's loudness. */
@@ -496,7 +499,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private suspend fun guideAim() {
         if (!haptics.supported || !cameraOn) return
         while (speaker.speaking) delay(100)
-        aim.run(camera, every = { patterns[it]?.everyMs }, cue = ::cue, lost = { session?.launch { engine?.say("aim.hint") } }, say = { id -> session?.launch { engine?.say(id) } })
+        aim.run(camera, every = { patterns[it]?.everyMs }, cue = ::cue, lost = { session?.launch { engine?.say("aim.hint") } }, say = { id -> session?.launch { engine?.say(id) } }, arrow = { aimArrow = it })
     }
 
     /** Repeats until the reading is done. */
