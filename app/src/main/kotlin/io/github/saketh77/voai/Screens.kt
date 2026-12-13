@@ -56,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.viewinterop.AndroidView
 
 // docs/design/voai/tokens.css in voice-for-eyes
@@ -106,7 +107,7 @@ private fun ColumnScope.Content(model: AppModel) {
         }
         HeaderIcon(R.drawable.ic_settings, text("settings")) { model.command("open settings") }
     }
-    if (name in listOf("1", "reading", "5", "5b", "5c")) CameraPane(model.camera, text("cameraLabel"))
+    if (name in listOf("1", "reading", "5", "5b", "5c")) CameraPane(model.camera, text("cameraLabel"), model.aimArrow)
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         model.notices.sorted().forEach { key -> Note(text(key)) }
         Body(model, view, name, ::text)
@@ -231,7 +232,7 @@ private fun Body(model: AppModel, view: CoreView?, name: String, text: (String, 
 }
 
 @Composable
-private fun CameraPane(camera: Camera, label: String) {
+private fun CameraPane(camera: Camera, label: String, arrow: String?) = androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
     AndroidView(
         factory = { context ->
             PreviewView(context).also {
@@ -242,6 +243,15 @@ private fun CameraPane(camera: Camera, label: String) {
         onRelease = { camera.show(null) },
         modifier = Modifier.fillMaxWidth().height(240.dp).clip(Round).semantics { contentDescription = label },
     )
+    // The way the medicine should move while aiming (haptics D9). The voice says the same, so readers skip it.
+    val symbol = mapOf("left" to "←", "right" to "→", "up" to "↑", "down" to "↓", "closer" to "⤢", "back" to "⤡")[arrow]
+    if (symbol != null) {
+        Text(
+            symbol,
+            Modifier.background(Color.Black.copy(alpha = 0.55f), CircleShape).padding(horizontal = 24.dp).clearAndSetSemantics {},
+            color = Color.White, fontSize = 72.sp, fontWeight = FontWeight.Bold,
+        )
+    }
 }
 
 @Composable

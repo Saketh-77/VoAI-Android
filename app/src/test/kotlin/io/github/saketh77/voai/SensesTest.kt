@@ -42,6 +42,16 @@ class SensesTest {
         assertEquals("up", aimDirection(Box(0.3, 0.75, 0.4, 0.2)))
     }
 
+    @Test fun aimCutOff() {
+        assertEquals(null, aimCut(Box(0.3, 0.4, 0.4, 0.2))) // whole
+        assertEquals("down", aimCut(Box(0.3, 0.0, 0.4, 0.4))) // runs off the top of the picture
+        assertEquals("up", aimCut(Box(0.3, 0.7, 0.4, 0.3)))
+        assertEquals("right", aimCut(Box(0.0, 0.4, 0.4, 0.2)))
+        assertEquals("left", aimCut(Box(0.7, 0.4, 0.3, 0.2)))
+        assertEquals("back", aimCut(Box(0.0, 0.4, 1.0, 0.2))) // off both sides
+        assertEquals("move", aimCue(0.0, Box(0.3, 0.0, 0.4, 0.55))) // near the middle but cut off: not centred
+    }
+
     @Test fun aimCues() {
         val centred = Box(0.3, 0.4, 0.4, 0.2)
         assertEquals("centred", aimCue(0.0, centred))

@@ -82,6 +82,14 @@ While reading, the app SHALL vibrate for the aim signals it can detect, no more 
 - **WHEN** the text is too small while aiming
 - **THEN** the camera zooms in, up to two times, before the app asks for the medicine to be brought closer, and the zoom is undone after the photo
 
+#### Scenario: Cut off
+- **WHEN** the printed text runs off an edge of the camera window while aiming
+- **THEN** it does not count as centred, an arrow over the camera window and the core's spoken line show which way to move the medicine, and once it is whole the aiming goes on as before
+
+#### Scenario: Still cut off
+- **WHEN** the text is still cut off 3 seconds after the app asked to move it
+- **THEN** the photo is taken at once and the core says what it could read, as before
+
 #### Scenario: Follow-up photos
 - **WHEN** the app takes a further photo of the same view, checks a label again after answering, or has counted down to the photo
 - **THEN** it takes the photo at once, without aim cues
