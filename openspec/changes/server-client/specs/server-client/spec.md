@@ -39,6 +39,10 @@ The app SHALL call the server only over HTTPS and WSS, send the token on every r
 - **WHEN** the app starts or the network returns
 - **THEN** it asks `/api/status` and turns off what is not available
 
+#### Scenario: Missed at start
+- **WHEN** the status call fails while the phone is online
+- **THEN** it is asked again after 2, 4, 8, 16 and 32 seconds until it answers
+
 #### Scenario: Back again
 - **WHEN** the app is opened again and the first status call fails
 - **THEN** what the server could do before still holds

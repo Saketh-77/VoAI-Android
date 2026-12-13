@@ -48,7 +48,7 @@ Every control SHALL have a spoken label for TalkBack and a target of at least 56
 - **THEN** the microphone is drawn filled, and as an outline when it is not
 
 ### Requirement: Settings are kept
-The app SHALL offer speech speed, cloud help, always listening and the torch at start, keep them between runs and leave cloud help off until the user turns it on.
+The app SHALL offer speech speed, cloud help and the torch at start, keep them between runs and leave cloud help off until the user turns it on.
 
 #### Scenario: Kept
 - **WHEN** the app is closed and opened again

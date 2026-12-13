@@ -9,9 +9,9 @@ The contract's speech stream takes 16 kHz, 16-bit mono PCM in frames of about 10
 `AudioRecord(VOICE_COMMUNICATION, 16 kHz) + AcousticEchoCanceler`
 It records in the server's format and cancels the app's own voice where the phone supports it.
 
-### D2. Listening stops after 2 quiet minutes (Agreed)
-`now - lastUse >= 120s -> stop stream, say "muted" once, allow lock`
-Blind users seldom close an app, and an open stream is billed by time.
+### D2. Listening lasts as long as the screen (Agreed)
+`on screen -> listening ; now - lastUse >= 120s -> allow lock -> background -> microphone closed`
+The owner asked on 2026-12-13 for questions always to be taken. The 2-minute mute and the "Always listening" setting are gone. A phone set never to lock goes on streaming, which is billed by time.
 
 ### D3. The phone's own voice as fallback (Agreed)
 `tts(server) ?? TextToSpeech`

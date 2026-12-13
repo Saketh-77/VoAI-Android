@@ -17,6 +17,10 @@ The model is built into the app, so it works offline and on first run. The Devan
 `pick max(laplacianVariance(frames))`
 A blurred frame is never sent. Measured on a copy 960 px wide, as on iOS.
 
+### D4. The torch before the photo (Agreed)
+`mean(frame) < 60 -> torch on, settle 400 ms, aim, photos ; 5 s idle -> torch off`
+Torch after a dark photo wasted that photo. A torch on every photo would glare off foil strips.
+
 ## High-level architecture flow
 ```
 core: capture() --> camera frames --> sharpest two --> /api/ocr  (else ML Kit) --> core combine --> {reading, quality}

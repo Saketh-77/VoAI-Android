@@ -8,6 +8,22 @@ How the app listens and speaks, and when it stops listening.
 ### Requirement: Listens and passes on what was said
 The app SHALL stream microphone audio to the server while listening and give the core each finished sentence with its language.
 
+#### Scenario: At launch
+- **WHEN** the app is opened
+- **THEN** it listens without a tap
+
+#### Scenario: Greeting
+- **WHEN** the app first listens after being opened, other than for the read shortcut
+- **THEN** it says the core's greeting
+
+#### Scenario: Microphone not ready
+- **WHEN** the microphone does not open
+- **THEN** it is tried again three times, and the log says so if it still will not
+
+#### Scenario: Wait traced
+- **WHEN** a spoken question is answered
+- **THEN** the log says how long it was until the voice started
+
 #### Scenario: A question
 - **WHEN** the user asks something
 - **THEN** the core receives the words and the language
@@ -78,8 +94,8 @@ The app SHALL stop speaking when the core asks it to, not merely because the use
 - **WHEN** TalkBack speaks into a headset
 - **THEN** the app goes on listening
 
-### Requirement: Does not listen when unused
-The app SHALL stop listening when it leaves the screen, and after 2 quiet minutes on screen, so that an app left open calls no paid service.
+### Requirement: Listens while on screen
+The app SHALL listen for as long as it is on screen and has the sound, with no setting to turn that off, and SHALL close the microphone when it leaves the screen.
 
 #### Scenario: Left the screen
 - **WHEN** the app is in the background or the phone is locked
@@ -87,10 +103,10 @@ The app SHALL stop listening when it leaves the screen, and after 2 quiet minute
 
 #### Scenario: Quiet
 - **WHEN** nothing is said for 2 minutes
-- **THEN** the stream is closed, the app says once that the microphone is muted, and the phone may lock
+- **THEN** the app goes on listening, and the phone may lock as usual, which closes the microphone
 
 #### Scenario: Start again
-- **WHEN** listening has stopped and the user taps the screen or a button
+- **WHEN** another app took the sound and the user taps the screen or a button
 - **THEN** it listens again
 
 ### Requirement: Keeps listening between questions

@@ -7,7 +7,6 @@ import kotlinx.serialization.Serializable
 data class AppSettings(
     val speechRate: Double = 1.0,
     val cloudHelp: Boolean = false, // off until the user turns it on
-    val alwaysListening: Boolean = true,
     val torchAtStart: Boolean = false,
 ) {
     fun encode(): String = json.encodeToString(serializer(), this)

@@ -44,7 +44,7 @@ The app SHALL not vibrate while it speaks, SHALL wait 120 ms after a vibration b
 - **THEN** the vibration stops at once
 
 ### Requirement: Guides the aim
-While reading, the app SHALL vibrate for the aim signals it can detect, no more than 10 seconds in a row, and SHALL play no cue for a signal it cannot detect.
+While reading, the app SHALL vibrate for the aim signals it can detect, no more than 6 seconds in a row, and SHALL play no cue for a signal it cannot detect.
 
 #### Scenario: Tilted
 - **WHEN** the phone roughly faces down and is tilted 15 to 45 degrees from flat
@@ -60,11 +60,15 @@ While reading, the app SHALL vibrate for the aim signals it can detect, no more 
 
 #### Scenario: Centred
 - **WHEN** the strip is centred and no tilt cue applies
-- **THEN** the fast ticks play for one second and then the photo is taken
+- **THEN** the fast ticks play for half a second and then the photo is taken
 
 #### Scenario: Stuck
-- **WHEN** 10 seconds pass without a good picture
+- **WHEN** 6 seconds pass without a good picture
 - **THEN** the ticks stop, the stuck cue plays, the photo is taken and the core says what to do if it cannot be read
+
+#### Scenario: Nothing found
+- **WHEN** no printed text has been found for 2.5 seconds of aiming
+- **THEN** the app says the core's aiming hint, once
 
 #### Scenario: Follow-up photos
 - **WHEN** the app takes a further photo of the same view, checks a label again after answering, or has counted down to the photo

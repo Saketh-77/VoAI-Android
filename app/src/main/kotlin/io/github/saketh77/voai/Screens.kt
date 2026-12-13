@@ -224,7 +224,6 @@ private fun Body(model: AppModel, view: CoreView?, name: String, text: (String, 
             }
             BigButton(t("hearSample"), filled = false) { model.hearSample() }
             Toggle(t("cloudHelp"), t("cloudHint"), model.settings.cloudHelp) { on -> model.change { it.copy(cloudHelp = on) } }
-            Toggle(t("alwaysListening"), t("alwaysHint"), model.settings.alwaysListening) { on -> model.change { it.copy(alwaysListening = on) } }
             Toggle(t("torchAtStart"), t("torchHint"), model.settings.torchAtStart) { on -> model.change { it.copy(torchAtStart = on) } }
         }
         else -> Card(view?.spoken.orEmpty())
