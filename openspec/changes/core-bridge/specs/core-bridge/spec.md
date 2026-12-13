@@ -47,7 +47,7 @@ The app SHALL keep its screen and controls responsive while the core waits for a
 - **THEN** it is handled as the core decides: a question waits its turn and both are answered
 
 ### Requirement: Closing ends the session
-When the app leaves the screen for the background it SHALL end the session: nothing more is shown, said or done for it, and the next open SHALL start on the home screen with nothing remembered, as reloading the web app does. Settings are kept.
+When the app leaves the screen for the background it SHALL end the session: nothing more is shown, said or done for it, and the next open SHALL start on the home screen with nothing remembered, as reloading the web app does. Settings are kept. Leaving for a call the app was asked to make SHALL NOT end the session: it waits, silent, for up to 30 minutes.
 
 #### Scenario: Opened again
 - **WHEN** the app is opened after being in the background or after the phone was locked
@@ -60,3 +60,15 @@ When the app leaves the screen for the background it SHALL end the session: noth
 #### Scenario: A glance away
 - **WHEN** a system prompt or the notification list covers the app
 - **THEN** the session goes on
+
+#### Scenario: Back from a call
+- **WHEN** the user comes back within 30 minutes of the app opening the dialler
+- **THEN** it shows the screen it was on
+
+#### Scenario: Away for the call
+- **WHEN** the dialler or the call is in front
+- **THEN** the app neither speaks, listens nor uses the camera
+
+#### Scenario: Call still going
+- **WHEN** the user returns to the app while the call is on
+- **THEN** it shows the screen and neither speaks nor listens

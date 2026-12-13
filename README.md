@@ -2,7 +2,7 @@
 
 The Android app of [Voice for Eyes](https://github.com/sowmya-dev/voice-for-eyes), a voice assistant that reads medicine strips for blind and low-vision people. It does what [VoAI-iOS](https://github.com/Saketh-77/VoAI-iOS) does.
 
-**Status:** first version. Tested on an Android emulator; **not yet run on a real phone**, so the camera, microphone, voice, vibration and TalkBack are untried. What each spec still needs is noted in its `tasks.md` under [openspec/changes/](openspec/changes/).
+**Status:** first version. Tested on an Android emulator; **not yet run on a real phone**, so the camera, microphone, voice, vibration, TalkBack, a Bluetooth headset and an emergency call are untried. What each spec still needs is noted in its `tasks.md` under [openspec/changes/](openspec/changes/).
 
 | File or folder | What it holds |
 |---|---|

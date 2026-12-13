@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaDataSource
 import android.media.MediaPlayer
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import java.util.Locale
@@ -18,7 +19,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-class Speaker(context: Context, private val haptics: Haptics, private val scope: CoroutineScope) {
+class Speaker(context: Context, private val haptics: Haptics, private val scope: CoroutineScope, private val onHeadset: () -> Boolean) {
     private val ready = CompletableDeferred<Boolean>()
     private val voice = TextToSpeech(context.applicationContext) { ready.complete(it == TextToSpeech.SUCCESS) }
     private var player: MediaPlayer? = null
@@ -26,6 +27,8 @@ class Speaker(context: Context, private val haptics: Haptics, private val scope:
     private var turn = 0
     private var beep: AudioTrack? = null
     private var sounding = false
+    private var beepOnHeadset = false
+    private var loudness = 1f
 
     /** What the microphone could be hearing from the speaker right now. */
     var audible = ""
@@ -33,10 +36,19 @@ class Speaker(context: Context, private val haptics: Haptics, private val scope:
     var speaking = false
         private set
 
-    private val speech = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+    // Only call sound reaches a Bluetooth headset while its microphone is in use.
+    private fun attributes(contentType: Int = AudioAttributes.CONTENT_TYPE_SPEECH) = AudioAttributes.Builder()
+        .setUsage(if (onHeadset()) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_MEDIA)
+        .setContentType(contentType)
+        .build()
+
+    /** The app's voice is turned down while the screen reader talks, as VoiceOver turns it down on iOS. */
+    fun duck(under: Boolean) {
+        loudness = if (under) 0.3f else 1f
+        runCatching { player?.setVolume(loudness, loudness) }
+    }
 
     init {
-        voice.setAudioAttributes(speech)
         voice.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String) = Unit
             override fun onDone(utteranceId: String) = ended(utteranceId, SpeechResult.END)
@@ -84,7 +96,7 @@ class Speaker(context: Context, private val haptics: Haptics, private val scope:
     private fun play(wav: ByteArray, done: CompletableDeferred<SpeechResult>): Boolean {
         val next = MediaPlayer()
         return runCatching {
-            next.setAudioAttributes(speech)
+            next.setAudioAttributes(attributes())
             next.setDataSource(object : MediaDataSource() {
                 override fun readAt(position: Long, buffer: ByteArray, offset: Int, size: Int): Int {
                     if (position >= wav.size) return -1
@@ -99,6 +111,7 @@ class Speaker(context: Context, private val haptics: Haptics, private val scope:
             next.setOnCompletionListener { done.complete(SpeechResult.END) }
             next.setOnErrorListener { _, _, _ -> done.complete(SpeechResult.UNSPOKEN) }
             next.prepare()
+            next.setVolume(loudness, loudness)
             next.start()
             player = next
         }.onFailure { next.release() }.isSuccess
@@ -111,15 +124,22 @@ class Speaker(context: Context, private val haptics: Haptics, private val scope:
         if (voice.isLanguageAvailable(locale) < TextToSpeech.LANG_AVAILABLE) return false
         voice.setLanguage(locale)
         voice.setSpeechRate(rate.toFloat())
-        return voice.speak(text, TextToSpeech.QUEUE_FLUSH, null, mine.toString()) == TextToSpeech.SUCCESS
+        voice.setAudioAttributes(attributes())
+        val volume = Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, loudness) }
+        return voice.speak(text, TextToSpeech.QUEUE_FLUSH, volume, mine.toString()) == TextToSpeech.SUCCESS
     }
 
     /** A soft tone, so a few seconds of reading do not feel like a freeze (the web app's `readingTone`). */
     fun tone() {
+        if (beepOnHeadset != onHeadset()) {
+            beep?.release()
+            beep = null
+            beepOnHeadset = onHeadset()
+        }
         val track = beep ?: runCatching {
             val samples = ShortArray(16_000 * 12 / 100) { (sin(2 * PI * 660 * it / 16_000) * 0.04 * 32767).toInt().toShort() }
             AudioTrack.Builder()
-                .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                .setAudioAttributes(attributes(AudioAttributes.CONTENT_TYPE_SONIFICATION))
                 .setAudioFormat(AudioFormat.Builder().setSampleRate(16_000).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .setBufferSizeInBytes(samples.size * 2)

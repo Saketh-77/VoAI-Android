@@ -17,12 +17,18 @@ import kotlin.concurrent.thread
 private const val RATE = 16_000
 private const val PIECE = RATE / 10 * 2 // bytes in 100 ms
 
-class Listener(private val context: Context) {
+class Listener(context: Context, headsetChanged: () -> Unit) {
     @Volatile private var record: AudioRecord? = null
     private var echo: AcousticEchoCanceler? = null
     private var reader: Thread? = null
     private val audio = context.getSystemService(AudioManager::class.java)
     private var focus: AudioFocusRequest? = null
+    private val headset = Headset(context, headsetChanged)
+
+    val onHeadset get() = headset.active
+    /** Headphones of any kind: the microphone cannot hear what plays in them. */
+    fun inEars() = headset.inEars()
+    fun inCall() = audio.mode == AudioManager.MODE_IN_CALL
 
     /**
      * Other apps' sound pauses while VoAI is on screen, as it does on iOS. `changed(false)` when something else,
@@ -41,9 +47,11 @@ class Listener(private val context: Context) {
             .build()
         focus = request
         audio.requestAudioFocus(request)
+        if (!inCall()) headset.take() // a call's sound is left where it is
     }
 
     fun giveSound() {
+        headset.give()
         focus?.let(audio::abandonAudioFocusRequest)
         focus = null
     }
@@ -88,6 +96,7 @@ class Listener(private val context: Context) {
 
     /** For a report of quiet replies: how loud the phone is set. */
     fun volume(): Int {
-        return audio.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / maxOf(1, audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC))
+        val stream = if (onHeadset) AudioManager.STREAM_VOICE_CALL else AudioManager.STREAM_MUSIC
+        return audio.getStreamVolume(stream) * 100 / maxOf(1, audio.getStreamMaxVolume(stream))
     }
 }

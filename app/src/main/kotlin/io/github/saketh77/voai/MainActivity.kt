@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.SideEffect
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -24,7 +25,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge() // bar icons that follow the light or dark screen
         super.onCreate(savedInstanceState)
-        volumeControlStream = AudioManager.STREAM_MUSIC // the volume keys set how loud the replies are
         model.allowed = { name ->
             asking.withLock {
                 if (checkSelfPermission(name) == PackageManager.PERMISSION_GRANTED) return@withLock true
@@ -35,7 +35,12 @@ class MainActivity : ComponentActivity() {
                 reply.await()
             }
         }
-        setContent { VoAIScreen(model) }
+        model.openDialler = ::startActivity
+        setContent {
+            // The volume keys set how loud the replies are, which in a Bluetooth headset is the call's loudness.
+            SideEffect { volumeControlStream = if (model.onHeadset) AudioManager.STREAM_VOICE_CALL else AudioManager.STREAM_MUSIC }
+            VoAIScreen(model)
+        }
         if (savedInstanceState == null) take(intent)
     }
 
@@ -45,8 +50,13 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        model.disappear()
+        model.leave()
         super.onStop()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        model.dialling = false
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -7,6 +7,7 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -31,6 +32,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 private const val QUIET_MS = 120_000L // after this long unused, listening stops and the phone may lock (voice D2)
+private const val CALL_MS = 30 * 60_000L // how long a session waits for the person to come back from a call (core-bridge D6)
 
 private val APP_CUES = listOf("listening_on", "listening_off", "tilted", "move", "distance", "centred", "stuck", "captured", "working")
 
@@ -51,6 +53,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         private set
     var keepAwake by mutableStateOf(false)
         private set
+    /** Sound goes to a Bluetooth headset, so the volume keys set the call's loudness. */
+    var onHeadset by mutableStateOf(false)
+        private set
     /** The core did not start: there is nothing to say but this. */
     var failed by mutableStateOf(false)
         private set
@@ -60,12 +65,15 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     /** Asks the person for a permission. Set by the activity. */
     var allowed: suspend (permission: String) -> Boolean = { false }
+    /** Opens the dialler over the app, in the app's own task, so that Back returns here. Set by the activity. */
+    var openDialler: (Intent) -> Unit = {}
 
     val camera = Camera(app)
     private val server = ServerClient(ServerConfig.of(BuildConfig.SERVER_HOST, BuildConfig.APP_TOKEN))
     private val haptics = Haptics(app, viewModelScope)
-    private val speaker = Speaker(app, haptics, viewModelScope)
-    private val listener = Listener(app)
+    private val listener: Listener = Listener(app) { onHeadset = listener.onHeadset }
+    private val speaker = Speaker(app, haptics, viewModelScope) { listener.onHeadset }
+    private val screenReader = ScreenReader(app) { speaker.duck(it) }
     private val aim = AimGuide(app)
     private val canCall = dialIntent("108").resolveActivity(app.packageManager) != null
 
@@ -86,6 +94,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private var soundTaken = false // another app took the sound while the app was listening
     private var readRequested = false
     private val heldCall = HeldCall(::call)
+    /** The dialler was just opened: leaving for it does not end the session. */
+    var dialling = false
+    private var away = false // the dialler or the call is in front
+    private var leftAt = 0L
     private val logs = ArrayDeque<String>()
 
     private val link: SpeechLink = SpeechLink(
@@ -98,31 +110,79 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     // MARK: - coming and going
 
     fun appear(owner: LifecycleOwner) {
-        if (session != null) return
+        session?.let { running ->
+            if (!away) return
+            // elapsedRealtime also counts the time the phone slept.
+            if (SystemClock.elapsedRealtime() - leftAt < CALL_MS) return comeBack(running, owner)
+            disappear()
+        }
         val scope = CoroutineScope(SupervisorJob(viewModelScope.coroutineContext.job) + Dispatchers.Main.immediate)
         session = scope
-        lastHeard = now()
-        keepAwake = true
-        listener.takeSound(::soundChanged)
+        takeScreen()
         scope.launch {
             val engine = startEngine(scope, owner) ?: return@launch
             scope.launch { watchServer(server, networkChanges(getApplication()), lastStatus) { apply(it) } }
             scope.launch { holdScreenWhileUsed() }
             scope.launch { sendLogs() }
-            cameraOn = allowed(Manifest.permission.CAMERA) && camera.start(owner)
-            if (cameraOn) notices -= "cameraDenied" else warn("cameraDenied")
-            if (cameraOn && settings.torchAtStart) camera.setTorch(true)
-            if (settings.alwaysListening) listen()
+            open(owner)
             if (this@AppModel.engine === engine) readIfAsked()
         }
+    }
+
+    private fun takeScreen() {
+        lastHeard = now()
+        keepAwake = true
+        listener.takeSound(::soundChanged)
+        screenReader.watch()
+    }
+
+    private suspend fun open(owner: LifecycleOwner) {
+        cameraOn = allowed(Manifest.permission.CAMERA) && camera.start(owner)
+        if (cameraOn) notices -= "cameraDenied" else warn("cameraDenied")
+        if (cameraOn && settings.torchAtStart) camera.setTorch(true)
+        if (settings.alwaysListening && !resting) listen()
+    }
+
+    /** The screen is no longer in front. The dialler leaves the session waiting; anything else ends it. */
+    fun leave() {
+        if (!dialling || session == null) return disappear()
+        away = true
+        leftAt = SystemClock.elapsedRealtime()
+        quieten()
+    }
+
+    private fun comeBack(running: CoroutineScope, owner: LifecycleOwner) {
+        away = false
+        takeScreen()
+        running.launch {
+            open(owner)
+            readIfAsked()
+        }
+    }
+
+    /** Lets go of the microphone, the voice, the motor and the camera. */
+    private fun quieten() {
+        stopListening()
+        listener.giveSound()
+        screenReader.stop()
+        soundTaken = false
+        speaker.stop()
+        stopHaptics()
+        camera.stop()
+        cameraOn = false
+        keepAwake = false
+        partial = ""
+        opening = false
+        announcing = false
     }
 
     /** A new core on the home screen, with nothing remembered. */
     private suspend fun startEngine(scope: CoroutineScope, owner: LifecycleOwner): CoreEngine? = try {
         val next = CoreEngine.start(getApplication(), ports(scope), gone = {
-            // Android stopped the WebView: start the session afresh.
+            // Android stopped the WebView: start the session afresh, but not behind a call.
+            val wasAway = away
             disappear()
-            appear(owner)
+            if (!wasAway) appear(owner)
         })
         engine = next
         failed = false
@@ -141,23 +201,15 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun disappear() {
         val ending = session ?: return
         session = null
-        stopListening()
         ending.cancel()
-        heldCall.drop()
-        listener.giveSound()
-        soundTaken = false
+        heldCall.drop() // before the voice stops, so that a sentence cut off here dials nothing
+        quieten()
         engine?.end()
         engine = null
         link.setLanguage("auto")
-        speaker.stop()
-        stopHaptics()
-        camera.stop()
-        cameraOn = false
-        keepAwake = false
-        partial = ""
+        away = false
+        dialling = false
         resting = false
-        opening = false
-        announcing = false
         readingSaid = false
         statusKnown = false
         status = ServerStatus.NOTHING
@@ -241,11 +293,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     /** Opens the dialler with the number; the person presses call (privacy-and-calls D2). */
     fun call(number: String) {
         heldCall.drop()
-        if (canCall) getApplication<Application>().startActivity(dialIntent(number))
+        if (!canCall) return
+        dialling = true
+        openDialler(dialIntent(number))
     }
 
-    private fun dialIntent(number: String) =
-        Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    private fun dialIntent(number: String) = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
 
     private fun hear(utterance: Utterance) {
         session?.launch { engine?.hear(utterance) }
@@ -273,7 +326,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun listen() {
         val scope = session ?: return
-        if (listening || opening || !status.voice) return
+        if (listening || opening || !status.voice || away || listener.inCall()) return
         opening = true
         try {
             if (!allowed(Manifest.permission.RECORD_AUDIO)) return warn("micDenied")
@@ -281,10 +334,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             // The cue ends, then silence, then the microphone: the motor would be heard.
             cue("listening_on")
             haptics.quiet()
-            val opened = listener.start(failed = { scope.launch { rest() } }) { piece -> scope.launch { link.send(piece) } }
+            val opened = listener.start(failed = { scope.launch { rest() } }) { piece ->
+                // Over the screen reader's voice the stream gets silence, so its words are not taken as the person's.
+                scope.launch { link.send(if (screenReader.heard() && !listener.inEars()) ByteArray(piece.size) else piece) }
+            }
             if (!opened) return
             // For a report of quiet replies: how loud the phone is set.
-            record("""{"stage":"speech","detail":{"volume":${listener.volume()}}}""")
+            record("""{"stage":"speech","detail":{"volume":${listener.volume()},"headset":$onHeadset}}""")
             link.listen()
             listening = true
             resting = false
@@ -447,6 +503,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun say(text: String, language: String, started: () -> Unit): SpeechResult {
+        if (away || listener.inCall()) return SpeechResult.CANCELLED // nothing is said into a call
         val result = speaker.say(text, language, settings.speechRate, server.takeIf { status.voice }, started)
         if (result == SpeechResult.UNSPOKEN) notices += "noVoice" else notices -= "noVoice"
         return result
@@ -553,6 +610,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         if (haptics.supported) {
             ports.haptic = { _, _, pattern ->
                 onMain {
+                    if (away) return@onMain
                     // A cue of the core's goes before its own sentence, which would cut off the app's note anyway.
                     if (announcing) speaker.stop()
                     haptics.play(pattern.pulses)

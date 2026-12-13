@@ -25,6 +25,10 @@ A WebView is used from the main thread only. Slow host functions run in coroutin
 `background -> engine.end(); engine = CoreEngine(ports)`
 The web app starts afresh on a reload. A new core is the same, with nothing to clear by hand.
 
+### D6. A call does not end the session (Agreed)
+`dial (in the app's task) -> onStop keeps core and View, stops mic, camera, voice ; return < 30 min -> resume`
+iOS lays its call prompt over the running app. Android's dialler replaces the app, so the app waits for the person instead of starting again, and opens the dialler in its own task so that Back leads here.
+
 ## High-level architecture flow
 ```
 Kotlin: camera, speech, network, screen  <-- host functions -->  hidden WebView: voai-core.js

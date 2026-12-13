@@ -37,7 +37,7 @@ Every control SHALL have a spoken label for TalkBack and a target of at least 56
 
 #### Scenario: Two voices
 - **WHEN** TalkBack is speaking
-- **THEN** the app's reply is not read twice or over it
+- **THEN** the app's reply is not read twice, and is turned down under TalkBack
 
 #### Scenario: Work in progress
 - **WHEN** the app starts to read a label or count tablets
